@@ -8,6 +8,10 @@ const SHEET_ID = '1_VJfmEBSbDN3FtCDAAtFavrQUP5SBVrx7dEBtrUo3us';
 const SITE = 'https://mikikovner-spec.github.io/the-edge/';
 const TRIAL_DAYS = 30;
 const INACTIVE_DAYS = 7;
+const OWNER = 'mikikovner@gmail.com';
+const PILOT_LABEL = 'פיילוט · חינם לכל החיים';
+const FEEDBACK = 'הערות והארות';
+const FB_HEAD = ['זמן', 'מייל', 'שם', 'סוג', 'הערה', 'מסך', 'מכשיר', 'גרסה', 'טופל?'];
 const USERS = 'משתמשים';
 const VISITS = 'כניסות';
 const HEAD = ['מייל','שם','טלפון','ניסיון','סוג מסחר','חברות מימון','איך הגיעה','מאשר/ת עדכונים','נרשמ/ה','כניסה אחרונה','מספר כניסות','ימים פעילים','יום פעיל אחרון','מכשיר','גרסה','עסקאות ביומן','ימים עם סיכום','מזהה','סוף תקופת ניסיון','סטטוס','מייל ברוכים הבאים'];
@@ -29,8 +33,9 @@ function findRow_(s, email) {
 }
 function status_(row, now) {
   const last = row[C['כניסה אחרונה']] instanceof Date ? row[C['כניסה אחרונה']] : new Date(row[C['כניסה אחרונה']] || now);
-  const end = row[C['סוף תקופת ניסיון']] instanceof Date ? row[C['סוף תקופת ניסיון']] : new Date(row[C['סוף תקופת ניסיון']] || now);
   const idle = Math.floor((now - last) / 86400000);
+  if (!(row[C['סוף תקופת ניסיון']] instanceof Date)) return idle >= INACTIVE_DAYS ? 'לא נכנס/ה ' + idle + ' ימים' : 'פיילוט · פעיל/ה';
+  const end = row[C['סוף תקופת ניסיון']];
   const left = Math.ceil((end - now) / 86400000);
   if (left < 0) return 'ניסיון הסתיים';
   if (idle >= INACTIVE_DAYS) return 'לא נכנס/ה ' + idle + ' ימים';
@@ -42,6 +47,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
     const email = String(d.email || '').trim().toLowerCase();
+    if (d.a === 'feedback') return feedback_(d, email);
     if (!email || email.indexOf('@') < 1) return out_({ ok: false, err: 'email' });
     const s = sh_(USERS, HEAD), v = sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']);
     const now = new Date(), today = day_(now);
@@ -51,7 +57,7 @@ function doPost(e) {
       isNew = true;
       row = HEAD.map(function () { return ''; });
       row[C['מייל']] = email; row[C['נרשמ/ה']] = now; row[C['מספר כניסות']] = 1; row[C['ימים פעילים']] = 1; row[C['יום פעיל אחרון']] = today;
-      row[C['סוף תקופת ניסיון']] = new Date(now.getTime() + TRIAL_DAYS * 86400000);
+      row[C['סוף תקופת ניסיון']] = d.pilot ? PILOT_LABEL : new Date(now.getTime() + TRIAL_DAYS * 86400000);
     } else {
       row = s.getRange(r, 1, 1, HEAD.length).getValues()[0];
       row[C['מספר כניסות']] = Number(row[C['מספר כניסות']] || 0) + 1;
@@ -77,6 +83,13 @@ function doPost(e) {
     return out_({ ok: false, err: String(err) });
   } finally { lock.releaseLock(); }
 }
+function feedback_(d, email) {
+  const f = sh_(FEEDBACK, FB_HEAD), now = new Date();
+  f.appendRow([now, email, d.name || '', d.ftype || '', String(d.text || '').slice(0, 3000), d.screen || '', d.device || '', d.ver || '', '']);
+  if (String(d.ftype || '').indexOf('באג') >= 0) f.getRange(f.getLastRow(), 1, 1, FB_HEAD.length).setBackground('#ffe0e6');
+  try { MailApp.sendEmail({ to: OWNER, subject: 'THE EDGE · ' + (d.ftype || 'הערה') + ' מ' + (d.name || email || 'משתמש/ת'), htmlBody: '<div dir="rtl" style="font-family:Arial">' + '<b>' + (d.ftype || '') + '</b> · ' + (d.name || '') + ' (' + email + ')<br>מסך: ' + (d.screen || '') + '<p style="white-space:pre-wrap">' + String(d.text || '').replace(/</g, '&lt;') + '</p></div>', name: 'THE EDGE' }); } catch (e) {}
+  return out_({ ok: true });
+}
 function doGet() { return out_({ ok: true, app: 'THE EDGE' }); }
 
 function color_(s, r, st) {
@@ -91,7 +104,7 @@ function dailyCheck() {
 }
 /** מריצים פעם אחת: יוצר את הגיליונות ואת הבדיקה היומית */
 function setup() {
-  sh_(USERS, HEAD); sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']);
+  sh_(USERS, HEAD); sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']); sh_(FEEDBACK, FB_HEAD);
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'dailyCheck') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('dailyCheck').timeBased().atHour(8).everyDays(1).inTimezone('Asia/Jerusalem').create();
   MailApp.getRemainingDailyQuota();
@@ -101,11 +114,11 @@ function sendWelcome_(email, name) {
   const html = '<div dir="rtl" style="font-family:Arial,sans-serif;background:#141230;color:#F2F2F7;padding:28px;border-radius:18px;max-width:560px;margin:auto">'
     + '<div style="color:#FFC24A;font-weight:bold">היתרון שלך על השוק. עכשיו בידיים שלך.</div>'
     + '<h1 style="font-size:26px;margin:10px 0">' + (first ? first + ', ' : '') + 'ברוכים הבאים ל־THE EDGE</h1>'
-    + '<p style="color:#c9c9d8;line-height:1.7">נרשמת לפיילוט של THE EDGE: המערכת ששומרת עליך מעצמך, מודדת כל עסקה ואומרת לך מתי בדיוק הזמן לגדול. יש לך 30 ימי שימוש מלא בחינם.</p>'
+    + '<p style="color:#c9c9d8;line-height:1.7">נרשמת לפיילוט של THE EDGE: המערכת ששומרת עליך מעצמך, מודדת כל עסקה ואומרת לך מתי בדיוק הזמן לגדול. כמשתתף/ת בפיילוט יש לך גישה מלאה, בחינם, לכל החיים, בתמורה לשיתוף פעולה מלא. מטרת הפיילוט: לשדרג את המערכת ולמצוא באגים, ביחד.</p>'
     + '<p style="line-height:1.7"><b>איך מתחילים:</b><br>1. בונים תכנית (כ־10 דקות)<br>2. מוסיפים תיק, ובנוסטרו בוחרים חברת מימון<br>3. בכל יום מסחר: פותחים סשן, ובבוקר 3 דקות בלשונית "מנטליות"</p>'
     + '<p style="margin:22px 0"><a href="' + SITE + '" style="background:#FFC24A;color:#141230;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:bold">כניסה למערכת</a></p>'
     + '<p style="line-height:1.9"><a href="' + SITE + 'welcome/" style="color:#5ED3C3">הקונספט של הפיילוט ומדיניות הפרטיות</a><br><a href="' + SITE + 'landing/" style="color:#5ED3C3">ההסבר המלא על המערכת</a></p>'
-    + '<p style="color:#a9a9c0;font-size:13px;line-height:1.6">יש הערה, באג או שאלה? פשוט עונים למייל הזה.<br>הפרטים שלך נשמרים אצלנו בלבד ולא מועברים לאף אחד. תוכן היומן שלך נשאר רק במכשיר שלך. כדי להסיר את הפרטים או להפסיק לקבל מיילים, עונים למייל ומבקשים.</p>'
+    + '<p style="color:#a9a9c0;font-size:13px;line-height:1.6">יש הערה, באג או תובנה? לוחצים על כפתור 💬 הערות בכל מסך במערכת, או פשוט עונים למייל הזה.<br>הפרטים שלך נשמרים אצלנו בלבד ולא מועברים לאף אחד. תוכן היומן שלך נשאר רק במכשיר שלך. כדי להסיר את הפרטים או להפסיק לקבל מיילים, עונים למייל ומבקשים.</p>'
     + '<p style="color:#8A8AA0;font-size:12px">THE EDGE · לכולם יש אסטרטגיה. למעטים יש סיסטם.</p></div>';
   MailApp.sendEmail({ to: email, subject: 'ברוכים הבאים ל־THE EDGE · מתחילים את הפיילוט', htmlBody: html, name: 'THE EDGE' });
 }

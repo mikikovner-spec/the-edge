@@ -490,7 +490,14 @@ svg.area{display:block;width:100%;height:150px}
 .yg-grid i.on,.yg-k.on{background:#5ED3C3;box-shadow:0 0 6px rgba(94,211,195,.6)}.yg-grid i.half,.yg-k.half{background:#5b3fa0}.yg-grid i.t,.yg-k.t{outline:2px solid #FFC24A}.yg-grid i.fut{opacity:.35}
 .sos{display:flex;flex-direction:column;gap:12px}.sos-ring{position:relative;height:200px;display:grid;place-items:center}.sos-b{width:170px;height:170px;position:absolute;animation-duration:8s}
 .sos-t{position:relative;display:flex;flex-direction:column;align-items:center;color:#fff;text-shadow:0 2px 8px #0008}.sos-t b{font-size:40px}.sos-why{text-align:center;font-size:28px;color:#FFC24A;line-height:1.3}
-.sos-btn{background:linear-gradient(135deg,#5ED3C3,#4B8BFF)!important;color:#141230!important;font-weight:900!important;min-width:56px;height:56px;border-radius:50%!important;padding:0!important;box-shadow:0 5px 0 #1d6f66!important}
+.sos-btn{background:radial-gradient(circle at 35% 30%,#FF7A7A,#E8344E 60%,#B3123A)!important;color:#fff!important;font-weight:900!important;font-size:15px!important;letter-spacing:.5px;width:56px;min-width:56px;height:56px;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center;text-align:center;line-height:1;gap:0!important;box-shadow:0 5px 0 #7a0e2a,0 0 18px rgba(255,60,90,.45)!important;flex:none}
+.sos-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0e2a!important}
+.fb-fab{position:fixed;left:16px;bottom:96px;z-index:31;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#FFC24A,#FF9F43);box-shadow:0 4px 0 #8a5a10,0 0 16px rgba(255,194,74,.4);font-size:24px}
+.fb-fab span{position:absolute;bottom:-18px;font-size:11px;font-weight:700;color:#FFC24A;white-space:nowrap}
+body.reg-on .fb-fab{display:none}
+.fb-types{display:flex;gap:8px;flex-wrap:wrap}.fb-t{border:1px solid #3A3570;background:#221F4A;color:#F2F2F7;border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}.fb-t.on{background:#FFC24A;color:#141230;border-color:#FFC24A}
+.fb-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}.fb-i{background:#1B1840;border-radius:10px;padding:8px 10px;font-size:13px}
+.reg-pilot{background:linear-gradient(135deg,rgba(155,92,255,.18),rgba(94,211,195,.12));border:1px solid #3A3570;border-radius:14px;padding:12px 14px;line-height:1.6}.reg-pilot b{color:#FFC24A}
 @media (max-width:640px){.mi-parts{grid-template-columns:1fr}.mw-big{font-size:28px}.yg-grid{grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:3px}}
 .reg{min-height:80vh;display:grid;place-items:center;padding:20px 0}
 .reg-card{max-width:720px;width:100%;background:radial-gradient(circle at 85% 0,rgba(155,92,255,.22),transparent 55%),#1D1A42;border:1px solid #2A2654;border-radius:28px;padding:28px;box-shadow:0 8px 0 #0D0B24;display:flex;flex-direction:column;gap:14px}
@@ -511,7 +518,7 @@ svg.area{display:block;width:100%;height:150px}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11b</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11c</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -809,7 +816,7 @@ function render(){
   const app=$('#app');
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
   if(!state.ready){app.innerHTML='<div class="empty">טוען את המערכת…</div>';return}
-  if(IS_STANDALONE&&!regGet()){app.innerHTML=viewRegister();const d=$('#dock');if(d)d.style.display='none';return}{const d=$('#dock');if(d&&d.style.display==='none')d.style.display=''}
+  document.body.classList.toggle('reg-on',IS_STANDALONE&&!regGet());if(IS_STANDALONE&&!regGet()){app.innerHTML=viewRegister();const d=$('#dock');if(d)d.style.display='none';return}{const d=$('#dock');if(d&&d.style.display==='none')d.style.display=''}
   const p=state.plan;
   $('#planTitle').innerHTML=esc(p?.name||'THE EDGE')+`<small>${p?({personal:'תיק אישי',nostro:'תיק נוסטרו',both:'תיק אישי + נוסטרו'}[p.type]||'יש לבחור סוג תיק'):'הגדרה ראשונית'}</small>`;
   const dk=$('#dock');if(dk){dk.hidden=!p;if(p)dk.innerHTML=dockHTML()}
@@ -2281,7 +2288,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11b';
+const APPV='26.11c';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2722,6 +2729,7 @@ async function regSend(payload){if(!EDGE_REG_URL)return false;try{const r=await 
 function regStats(){return{trades:state.trades.length,days:Object.values(state.days).filter(d=>d&&(d.adhered!==null&&d.adhered!==undefined||d.mind)).length}}
 async function regHeartbeat(){const r=regGet();if(!r||!r.email)return;
   if(r.pending){const ok=await regSend({...r.pending,...regStats()});if(ok){delete r.pending;regSet(r)}return}
+  if(r.fbPending&&r.fbPending.length){const left=[];for(const x of r.fbPending){const ok=await regSend({a:'feedback',email:r.email,name:r.name,uid:r.uid,ftype:(FB_TYPES.find(t=>t[0]===x.type)||[,''])[1],text:x.text,screen:x.view,device:regDevice(),ver:x.ver});if(!ok)left.push(x)}r.fbPending=left;regSet(r)}
   const k='edge_seen_'+todayStr();try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   regSend({a:'seen',email:r.email,uid:r.uid,device:regDevice(),ver:APPV,...regStats()})}
 function viewRegister(){const r=regGet()||{};
@@ -2730,6 +2738,7 @@ function viewRegister(){const r=regGet()||{};
     <span class="eyebrow-s">היתרון שלך על השוק. עכשיו בידיים שלך.</span>
     <h1>לכולם יש אסטרטגיה.<br><span>למעטים יש סיסטם.</span></h1>
     <p class="muted">הרשמה קצרה ומתחילים. הנתונים של המסחר נשארים אצלך במכשיר.</p>
+    <div class="reg-pilot"><b>פיילוט THE EDGE</b><br>מטרת הפיילוט: לשדרג את המערכת ולמצוא באגים לפני ההשקה, ביחד איתך.<br>משתתפי ומשתתפות הפיילוט מקבלים <b>גישה מלאה, בחינם, לכל החיים</b>, בתמורה לשיתוף פעולה מלא: שימוש בכל יום מסחר, דיווח על באגים, ומשוב דרך כפתור "הערות והארות" שזמין בכל מסך.</div>
     <div class="grid g2">
       <label class="f">שם מלא *<input type="text" id="rg_name" value="${esc(r.name||'')}" autocomplete="name"></label>
       <label class="f">מייל *<input type="email" id="rg_email" value="${esc(r.email||'')}" autocomplete="email" dir="ltr"></label>
@@ -2738,20 +2747,42 @@ function viewRegister(){const r=regGet()||{};
       <label class="f">סוג המסחר<select id="rg_kind"><option value="">בחירה…</option><option>תיק אישי</option><option>נוסטרו (חברות מימון)</option><option>גם וגם</option></select></label>
       <label class="f">איך הגעת אלינו?<select id="rg_src"><option value="">בחירה…</option><option>אינסטגרם</option><option>חבר/ה המליצו</option><option>קבוצת וואטסאפ</option><option>קורס / מנטור</option><option>אחר</option></select></label>
     </div>
-    <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label><label class="reg-ck"><input type="checkbox" id="rg_terms"> קראתי ואני מסכים/ה ל<a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ולתנאי השימוש</a></label>
+    <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label><label class="reg-ck"><input type="checkbox" id="rg_pilot"> אני משתתף/ת בפיילוט ומתחייב/ת לשיתוף פעולה מלא: שימוש, דיווח על באגים ומשוב</label><label class="reg-ck"><input type="checkbox" id="rg_terms"> קראתי ואני מסכים/ה ל<a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ולתנאי השימוש</a></label>
     <div class="row"><button class="btn primary xl" id="rg_go">כניסה למערכת ←</button><span class="hint" id="rg_msg"></span></div>
     <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום. <a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ותנאי השימוש</a></p>
   </div></div>`}
 document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))return;e.preventDefault();e.stopPropagation();const g=id=>document.getElementById(id);
   const name=g('rg_name').value.trim(),email=g('rg_email').value.trim().toLowerCase();const msg=g('rg_msg');
-  if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}if(!g('rg_terms').checked){msg.textContent='צריך לאשר את מדיניות הפרטיות';return}
+  if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}if(!g('rg_pilot').checked){msg.textContent='צריך לאשר את ההתחייבות לפיילוט';return}if(!g('rg_terms').checked){msg.textContent='צריך לאשר את מדיניות הפרטיות';return}
   const old=regGet()||{};const uid=old.uid||uid_();
-  const payload={a:'register',uid,email,name,phone:g('rg_phone').value.trim(),exp:g('rg_exp').value,kind:g('rg_kind').value,source:g('rg_src').value,consent:g('rg_consent').checked,device:regDevice(),ver:APPV,...regStats()};
+  const payload={a:'register',uid,email,name,phone:g('rg_phone').value.trim(),exp:g('rg_exp').value,kind:g('rg_kind').value,source:g('rg_src').value,consent:g('rg_consent').checked,pilot:true,device:regDevice(),ver:APPV,...regStats()};
   g('rg_go').disabled=true;msg.textContent='רגע…';const ok=await regSend(payload);
   regSet({uid,email,name,at:Date.now(),...(ok?{}:{pending:payload})});try{sessionStorage.setItem('edge_seen_'+todayStr(),'1')}catch(_){}
   toast('ברוך/ה הבא/ה, '+name.split(' ')[0]+'!');render()},true);
 function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
+
+/* ============ feedback: הערות והארות ============ */
+const FB_TYPES=[['bug','🐞 באג'],['idea','💡 רעיון לשיפור'],['insight','✨ הארה'],['unclear','❓ לא ברור']];
+function fbGet(){try{return JSON.parse(localStorage.getItem('edge_fb')||'[]')}catch(_){return []}}
+function fbSet(a){try{localStorage.setItem('edge_fb',JSON.stringify(a.slice(-50)))}catch(_){}}
+function fbMount(){if(document.getElementById('fbFab'))return;const b=document.createElement('button');b.id='fbFab';b.className='fb-fab';b.setAttribute('aria-label','הערות והארות');b.innerHTML='💬<span>הערות</span>';b.onclick=openFeedback;document.body.appendChild(b)}
+function openFeedback(){let type='bug';const mine=fbGet().slice().reverse();
+  modal(`<div class="row"><h2>הערות והארות</h2><span class="spacer"></span><button class="btn ghost sm" data-close>סגירה</button></div>
+  <p class="small muted" style="margin-top:0">כל מה שעולה לך תוך כדי שימוש: באג, משהו לא ברור, רעיון או תובנה. זו בדיוק מטרת הפיילוט. כל הערה נקראת.</p>
+  <div class="fb-types">${FB_TYPES.map(([k,l],i)=>`<button type="button" class="fb-t ${i?'':'on'}" data-fbt="${k}">${l}</button>`).join('')}</div>
+  <textarea id="fb_txt" rows="5" placeholder="מה קרה? איפה במערכת? מה ציפית שיקרה?" style="margin-top:10px"></textarea>
+  <div class="row"><button class="btn primary" id="fb_send">שליחה</button><span class="hint" id="fb_msg">המסך הנוכחי מצורף אוטומטית</span></div>
+  ${mine.length?`<h3 style="margin:14px 0 6px">ההערות ששלחתי</h3><div class="fb-list">${mine.map(x=>`<div class="fb-i"><b>${(FB_TYPES.find(t=>t[0]===x.type)||[,''])[1]}</b> · <span class="muted">${new Date(x.t).toLocaleDateString('he-IL')}</span><div>${esc(x.text)}</div></div>`).join('')}</div>`:''}`,m=>{
+    m.querySelectorAll('[data-fbt]').forEach(b=>b.onclick=()=>{type=b.dataset.fbt;m.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))});
+    m.querySelector('#fb_send').onclick=async()=>{const text=m.querySelector('#fb_txt').value.trim();if(!text){m.querySelector('#fb_msg').textContent='מה רצית לכתוב?';return}
+      const item={t:Date.now(),type,text,view:String(location.hash||view||''),ver:APPV};const btn=m.querySelector('#fb_send');btn.disabled=true;
+      fbSet([...fbGet(),item]);let ok=false;
+      if(IS_STANDALONE){const r=regGet()||{};ok=await regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:(FB_TYPES.find(t=>t[0]===type)||[,''])[1],text,screen:item.view,device:regDevice(),ver:APPV});
+        if(!ok){const r2=regGet()||{};r2.fbPending=[...(r2.fbPending||[]),item];regSet(r2)}}
+      else{try{diag('feedback',type+' | '+item.view+' | '+text);ok=true}catch(_){}}
+      closeModal();toast(ok?'תודה! ההערה התקבלה ✨':'נשמר אצלך, יישלח בחיבור הבא')}})}
+setTimeout(fbMount,500);
 
 /* ============ modal ============ */
 function modal(html,onMount){closeModal();const bg=document.createElement('div');bg.className='modal-bg';bg.id='modalBg';bg.innerHTML=`<div class="modal fade" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(bg);
