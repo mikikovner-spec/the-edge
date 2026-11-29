@@ -2713,7 +2713,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('input',e=>{if(e.target.id==='mw_lvl'&&mindDraft){mindDraft.lvl=+e.target.value;const b=$('#mw_lv');if(b)b.textContent=e.target.value}},true);
 
 /* ============ registration (standalone / GitHub version only) ============ */
-const EDGE_REG_URL='';
+const EDGE_REG_URL='https://script.google.com/macros/s/AKfycbwt_354_veYkMRuwW0-MiC0IFcEWYYbv69UvKGuMPqwpzwk4_eJkrv7ZcfAOjS8ACQIwA/exec';
 const IS_STANDALONE=!(window.claude&&typeof window.claude.use==='function');
 function regGet(){try{return JSON.parse(localStorage.getItem('edge_reg')||'null')}catch(e){return null}}
 function regSet(r){try{localStorage.setItem('edge_reg',JSON.stringify(r))}catch(e){}}
