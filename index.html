@@ -492,6 +492,14 @@ svg.area{display:block;width:100%;height:150px}
 .sos-t{position:relative;display:flex;flex-direction:column;align-items:center;color:#fff;text-shadow:0 2px 8px #0008}.sos-t b{font-size:40px}.sos-why{text-align:center;font-size:28px;color:#FFC24A;line-height:1.3}
 .sos-btn{background:linear-gradient(135deg,#5ED3C3,#4B8BFF)!important;color:#141230!important;font-weight:900!important;min-width:56px;height:56px;border-radius:50%!important;padding:0!important;box-shadow:0 5px 0 #1d6f66!important}
 @media (max-width:640px){.mi-parts{grid-template-columns:1fr}.mw-big{font-size:28px}.yg-grid{grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:3px}}
+.reg{min-height:80vh;display:grid;place-items:center;padding:20px 0}
+.reg-card{max-width:720px;width:100%;background:radial-gradient(circle at 85% 0,rgba(155,92,255,.22),transparent 55%),#1D1A42;border:1px solid #2A2654;border-radius:28px;padding:28px;box-shadow:0 8px 0 #0D0B24;display:flex;flex-direction:column;gap:14px}
+.reg-logo svg{width:64px;height:64px;border-radius:18px}
+.reg h1{margin:0;font-size:34px;line-height:1.2}.reg h1 span{background:linear-gradient(90deg,#FF4FA0,#9B5CFF,#4B8BFF,#5ED3C3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
+.reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
+.reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
+.reg input[type=email],.reg input[type=tel]{background:#17153A;border:1px solid #2A2654;color:#F2F2F7;border-radius:14px;padding:12px 14px;font:inherit;width:100%}
 </style>
 </head>
 <body>
@@ -801,6 +809,7 @@ function render(){
   const app=$('#app');
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
   if(!state.ready){app.innerHTML='<div class="empty">טוען את המערכת…</div>';return}
+  if(IS_STANDALONE&&!regGet()){app.innerHTML=viewRegister();const d=$('#dock');if(d)d.style.display='none';return}{const d=$('#dock');if(d&&d.style.display==='none')d.style.display=''}
   const p=state.plan;
   $('#planTitle').innerHTML=esc(p?.name||'THE EDGE')+`<small>${p?({personal:'תיק אישי',nostro:'תיק נוסטרו',both:'תיק אישי + נוסטרו'}[p.type]||'יש לבחור סוג תיק'):'הגדרה ראשונית'}</small>`;
   const dk=$('#dock');if(dk){dk.hidden=!p;if(p)dk.innerHTML=dockHTML()}
@@ -2702,6 +2711,47 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#mind_why_save')){const v=$('#mind_why').value.trim();state.plan.why=v;savePlan();toast('נשמר. זה יופיע לך ב־SOS.')}
 },true);
 document.addEventListener('input',e=>{if(e.target.id==='mw_lvl'&&mindDraft){mindDraft.lvl=+e.target.value;const b=$('#mw_lv');if(b)b.textContent=e.target.value}},true);
+
+/* ============ registration (standalone / GitHub version only) ============ */
+const EDGE_REG_URL='';
+const IS_STANDALONE=!(window.claude&&typeof window.claude.use==='function');
+function regGet(){try{return JSON.parse(localStorage.getItem('edge_reg')||'null')}catch(e){return null}}
+function regSet(r){try{localStorage.setItem('edge_reg',JSON.stringify(r))}catch(e){}}
+function regDevice(){return /Mobi|Android|iPhone/i.test(navigator.userAgent)?'טלפון':'מחשב'}
+async function regSend(payload){if(!EDGE_REG_URL)return false;try{const r=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();return !!j.ok}catch(e){return false}}
+function regStats(){return{trades:state.trades.length,days:Object.values(state.days).filter(d=>d&&(d.adhered!==null&&d.adhered!==undefined||d.mind)).length}}
+async function regHeartbeat(){const r=regGet();if(!r||!r.email)return;
+  if(r.pending){const ok=await regSend({...r.pending,...regStats()});if(ok){delete r.pending;regSet(r)}return}
+  const k='edge_seen_'+todayStr();try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+  regSend({a:'seen',email:r.email,uid:r.uid,device:regDevice(),ver:APPV,...regStats()})}
+function viewRegister(){const r=regGet()||{};
+  return `<div class="reg"><div class="reg-card">
+    <div class="reg-logo">${(document.querySelector('.logo-svg svg')||{}).outerHTML||''}</div>
+    <span class="eyebrow-s">היתרון שלך על השוק. עכשיו בידיים שלך.</span>
+    <h1>לכולם יש אסטרטגיה.<br><span>למעטים יש סיסטם.</span></h1>
+    <p class="muted">הרשמה קצרה ומתחילים. הנתונים של המסחר נשארים אצלך במכשיר.</p>
+    <div class="grid g2">
+      <label class="f">שם מלא *<input type="text" id="rg_name" value="${esc(r.name||'')}" autocomplete="name"></label>
+      <label class="f">מייל *<input type="email" id="rg_email" value="${esc(r.email||'')}" autocomplete="email" dir="ltr"></label>
+      <label class="f">טלפון (לא חובה)<input type="tel" id="rg_phone" autocomplete="tel" dir="ltr"></label>
+      <label class="f">כמה זמן את/ה סוחר/ת?<select id="rg_exp"><option value="">בחירה…</option><option>פחות משנה</option><option>1–3 שנים</option><option>יותר מ־3 שנים</option></select></label>
+      <label class="f">סוג המסחר<select id="rg_kind"><option value="">בחירה…</option><option>תיק אישי</option><option>נוסטרו (חברות מימון)</option><option>גם וגם</option></select></label>
+      <label class="f">איך הגעת אלינו?<select id="rg_src"><option value="">בחירה…</option><option>אינסטגרם</option><option>חבר/ה המליצו</option><option>קבוצת וואטסאפ</option><option>קורס / מנטור</option><option>אחר</option></select></label>
+    </div>
+    <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label>
+    <div class="row"><button class="btn primary xl" id="rg_go">כניסה למערכת ←</button><span class="hint" id="rg_msg"></span></div>
+    <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום.</p>
+  </div></div>`}
+document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))return;e.preventDefault();e.stopPropagation();const g=id=>document.getElementById(id);
+  const name=g('rg_name').value.trim(),email=g('rg_email').value.trim().toLowerCase();const msg=g('rg_msg');
+  if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}
+  const old=regGet()||{};const uid=old.uid||uid_();
+  const payload={a:'register',uid,email,name,phone:g('rg_phone').value.trim(),exp:g('rg_exp').value,kind:g('rg_kind').value,source:g('rg_src').value,consent:g('rg_consent').checked,device:regDevice(),ver:APPV,...regStats()};
+  g('rg_go').disabled=true;msg.textContent='רגע…';const ok=await regSend(payload);
+  regSet({uid,email,name,at:Date.now(),...(ok?{}:{pending:payload})});try{sessionStorage.setItem('edge_seen_'+todayStr(),'1')}catch(_){}
+  toast('ברוך/ה הבא/ה, '+name.split(' ')[0]+'!');render()},true);
+function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
 
 /* ============ modal ============ */
 function modal(html,onMount){closeModal();const bg=document.createElement('div');bg.className='modal-bg';bg.id='modalBg';bg.innerHTML=`<div class="modal fade" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(bg);
