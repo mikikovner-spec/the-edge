@@ -506,6 +506,12 @@ body.reg-on .fb-fab{display:none}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
 .copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
 .hnl{margin-bottom:16px;border:1px solid #FFC24A55;background:linear-gradient(135deg,rgba(255,194,74,.10),rgba(255,138,61,.05))}.hnl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hnl-g div{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px}.hnl-g b{color:#FFC24A;font-size:15px}@media(max-width:700px){.hnl-g{grid-template-columns:1fr}}
+.qpop{position:fixed;top:18px;left:50%;transform:translate(-50%,-30px);opacity:0;transition:.4s;z-index:90;width:min(560px,calc(100vw - 28px));background:linear-gradient(135deg,#2A2060,#1D1A42);border:1px solid #FFC24A88;border-radius:20px;padding:16px 20px 18px;box-shadow:0 14px 40px #0009,0 0 30px rgba(255,194,74,.15);overflow:hidden;text-align:center}
+.qpop.on{opacity:1;transform:translate(-50%,0)}
+.qp-k{font-size:12px;font-weight:800;color:#FFC24A;letter-spacing:.5px}.qp-t{font-size:21px;font-weight:800;line-height:1.45;margin-top:6px;color:#fff}.qp-by{font-size:13px;color:#b9b9cc;margin-top:6px}
+.qp-x{position:absolute;top:8px;left:10px;background:none;border:0;color:#b9b9cc;font-size:16px;cursor:pointer}
+.qp-bar{position:absolute;bottom:0;right:0;height:3px;width:100%;background:linear-gradient(90deg,#5ED3C3,#9B5CFF,#FF4FA0);animation:qpbar 11s linear forwards}.qpop:hover .qp-bar{animation-play-state:paused}
+@keyframes qpbar{to{width:0}}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
@@ -521,7 +527,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11e</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11f</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1391,8 +1397,8 @@ function viewPlan(){
     <div class="card"><div class="card-h"><h3>שכר: יום בלי עסקה כי אין תרחיש</h3></div>${listEditor('rewardsNoTrade','שכר חדש')}</div>
     <div class="card"><div class="card-h"><h3>תגמול: 100 עסקאות באותה אסטרטגיה</h3></div>${listEditor('milestoneRewards','תגמול חדש')}</div>
   </div>
-  <div class="card"><div class="card-h"><h2>משפטי מוטיבציה</h2><span class="hint">🔒 נבחרו בקפידה, ואינם ניתנים לעריכה</span></div>
-    <div class="list-ed">${DEFAULT_QUOTES.map(q=>`<div class="li"><span class="t">${esc(q.t)}${q.by?` <span class="muted small">· ${esc(q.by)}</span>`:''}</span></div>`).join('')}</div>
+  <div class="card"><div class="card-h"><h2>משפטי מוטיבציה</h2><span class="hint">🔒 נבחרו בקפידה</span></div>
+    <p class="small muted" style="margin:0">המשפטים לא יושבים ברשימה. הם קופצים לך על המסך ברגעים שבהם הם הכי נחוצים: לפני פתיחת עסקה, במהלכה, אחרי הפסד, ובישיבות ההנהלה.</p>
     <div class="qsug"><b>יש לך משפט שמחזיק אותך?</b><div class="small muted">שלחו הצעה, ואם היא תתאים היא תתווסף לכל המשתמשים בעדכון הבא.</div>
     <div class="add-row" role="group" id="addQuote"><input type="text" id="q_t" placeholder="המשפט שהייתי רוצה להוסיף"><input type="text" id="q_by" placeholder="מקור (לא חובה)" style="max-width:180px"><button type="button" class="btn sm" data-addgo>שליחת הצעה</button></div>
     ${qSugGet().length?`<div class="small" style="margin-top:8px"><b>ההצעות שלי</b>${qSugGet().map(x=>`<div class="muted">⏳ ${esc(x.t)}${x.by?' · '+esc(x.by):''} <span class="small">(נשלחה לאישור)</span></div>`).join('')}</div>`:''}</div>
@@ -2300,7 +2306,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11e';
+const APPV='26.11f';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2692,7 +2698,7 @@ function lossFeelMap(){const from=addDays(todayStr(),-29);const L=state.trades.f
   return `<div class="stack" style="gap:8px">${LOSS_FEELS.filter(f=>cnt[f[0]]).sort((a,b)=>cnt[b[0]]-cnt[a[0]]).map(f=>`<div><div class="row small"><b>${f[1]}</b><span class="spacer"></span><span>${cnt[f[0]]} פעמים${rev[f[0]]?` · <span class="neg">${rev[f[0]]} נגמרו בעסקת נקמה</span>`:''}</span></div><div class="gr-bar"><i style="width:${cnt[f[0]]/mx*100}%;background:linear-gradient(90deg,#FF4FA0,#9B5CFF)"></i></div></div>`).join('')}
   <div class="small muted">${tagged.length} מתוך ${L.length} הפסדים קיבלו שם</div></div>`}
 /* after-loss question */
-function openLossFeel(tid){const t=state.trades.find(x=>x.id===tid);if(!t||t.lossFeel)return;
+function openLossFeel(tid){const t=state.trades.find(x=>x.id===tid);if(!t||t.lossFeel)return;setTimeout(()=>popQuote('loss',true),1200);
   modal(`<div class="row"><h2>מה אני מרגישה דקה אחרי הסטופ?</h2><span class="spacer"></span><button class="btn sm ghost" data-close>אחר כך</button></div>
   <p class="muted" style="margin-top:0">רק לתת שם לרגש. בלי לשפוט, בלי לתקן.</p>
   <div class="mw-feels">${LOSS_FEELS.map(f=>`<button type="button" class="mw-f" data-lf="${f[0]}" style="--k:#FF4FA0">${f[1]}</button>`).join('')}</div><div id="lf_next"></div>`,m=>{
@@ -2774,6 +2780,26 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))retur
 function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
 
+/* ============ quote pop: משפטים שקופצים ברגע הנכון ============ */
+const QCTX={open:['סטאפ','ביצוע','כלל מספר','שליטה','תכנית','המתנה','חיתוך הפסדים','אם אין אני'],
+  during:['שליטה','המתנה','סטאפ','משמעת','גשר צר','לפחד'],
+  close:['עקביות','משמעת','הרגל','עסקה אחת','מתבונן'],
+  loss:['סטופ','יפול','ייאוש','עסקה אחת','לקלקל','לתקן','נכשלתי','שמחה','לפום צערא'],
+  meet:['מתבונן','הרגל','עקביות','חכם','לאט','המלאכה','יגעת','התחלות','אגדה'],
+  mind:['שליטה','שמחה','ייאוש','גשר צר','הרגל','בראש']};
+const QTITLE={open:'לפני שלוחצים',during:'באמצע עסקה',close:'סוגרים יום',loss:'אחרי הפסד',meet:'לישיבת ההנהלה',mind:'לרגע הזה',any:'משפט לדרך'};
+let qpLast=0,qpSeen=[];
+function quotesFor(ctx){const k=QCTX[ctx]||[];const L=DEFAULT_QUOTES.filter(q=>k.some(w=>(q.t+' '+q.by).includes(w)));return L.length?L:DEFAULT_QUOTES}
+function popQuote(ctx,force){if(!state.plan)return;const now=Date.now();if(!force&&now-qpLast<150000)return;qpLast=now;
+  let L=quotesFor(ctx).filter(q=>!qpSeen.includes(q.t));if(!L.length){qpSeen=[];L=quotesFor(ctx)}
+  const q=L[Math.floor(Math.random()*L.length)];qpSeen.push(q.t);
+  let el=document.getElementById('qpop');if(el)el.remove();el=document.createElement('div');el.id='qpop';el.className='qpop';
+  el.innerHTML=`<button class="qp-x" aria-label="סגירה">✕</button><span class="qp-k">✦ ${QTITLE[ctx]||QTITLE.any}</span><div class="qp-t">${esc(q.t)}</div>${q.by?`<div class="qp-by">${esc(q.by)}</div>`:''}<i class="qp-bar"></i>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),400)};el.querySelector('.qp-x').onclick=close;const tm=setTimeout(close,11000);el.onmouseenter=()=>clearTimeout(tm)}
+let qpView=null;
+setInterval(()=>{if(view!==qpView){const prev=qpView;qpView=view;if(prev!==null&&({session:1,meetings:1,mind:1})[view])setTimeout(()=>{if(view==='meetings')popQuote('meet');else if(view==='mind')popQuote('mind');else popQuote(findLive()?'during':'open')},700)}},400);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-phase]');if(!b)return;const ph=+b.dataset.phase;setTimeout(()=>popQuote(ph===2?'open':ph===3?'during':ph===4?'close':'any',true),600)},true);
 /* ============ quote suggestions ============ */
 function qSugGet(){try{return JSON.parse(localStorage.getItem('edge_qsug')||'[]')}catch(_){return []}}
 async function sendQuoteSug(t,by){const list=qSugGet();list.push({t,by,at:Date.now()});try{localStorage.setItem('edge_qsug',JSON.stringify(list.slice(-30)))}catch(_){}
