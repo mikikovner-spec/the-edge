@@ -4,6 +4,7 @@
  * 2. מריצים פעם אחת את הפונקציה setup (בוחרים אותה למעלה ולוחצים "הפעלה") ומאשרים הרשאות.
  * 3. פריסה ← פריסה חדשה ← Web app ← Who has access: Anyone.
  */
+const SHEET_ID = '1_VJfmEBSbDN3FtCDAAtFavrQUP5SBVrx7dEBtrUo3us';
 const SITE = 'https://mikikovner-spec.github.io/the-edge/';
 const TRIAL_DAYS = 30;
 const INACTIVE_DAYS = 7;
@@ -13,7 +14,7 @@ const HEAD = ['מייל','שם','טלפון','ניסיון','סוג מסחר','�
 const C = {}; HEAD.forEach(function (h, i) { C[h] = i; });
 
 function sh_(name, head) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let s = ss.getSheetByName(name);
   if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.setRightToLeft(true); s.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#1D1A42').setFontColor('#FFFFFF'); }
   return s;
