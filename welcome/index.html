@@ -38,6 +38,21 @@ ul{padding-inline-start:20px}li{margin:5px 0}
 .note{border:1px dashed #FFC24A66;border-radius:16px;padding:12px 14px;margin-top:12px;color:#d8d8e6}
 footer{text-align:center;color:#8A8AA0;font-size:13px;margin-top:30px}
 @media (max-width:700px){.steps,.cols{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+.f{background:#17153A;border:1px solid #2A2654;border-radius:18px;padding:14px;border-inline-start:4px solid var(--c,#5ED3C3)}
+.f b{display:block;font-size:17px;margin-bottom:4px}
+.phase{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.ph{border-radius:18px;padding:14px;background:#17153A;border:1px solid #2A2654;border-top:5px solid var(--c)}
+.ph b{display:block;margin-bottom:4px}
+.fbrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{background:#221F4A;border:1px solid #3A3570;border-radius:12px;padding:6px 12px;font-weight:700}
+.ex{background:#17153A;border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid #2A2654}
+.ex.good{border-color:#5ED3C377}.ex.bad{border-color:#FF4FA077}
+.ex i{font-style:normal;font-weight:800;font-size:13px}
+.fab{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FFC24A,#FF9F43);vertical-align:middle;margin:0 4px}
+.sosb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7A7A,#E8344E 60%,#B3123A);color:#fff;font-size:10px;font-weight:900;vertical-align:middle;margin:0 4px}
+details{background:#17153A;border:1px solid #2A2654;border-radius:16px;padding:12px 14px;margin-top:8px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px;color:#d8d8e6}
+@media (max-width:700px){.feat,.phase{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -50,9 +65,9 @@ footer{text-align:center;color:#8A8AA0;font-size:13px;margin-top:30px}
   <div class="hero">
     <span class="eyebrow">היתרון שלך על השוק. עכשיו בידיים שלך.</span>
     <h1>ברוכים הבאים לפיילוט.<br><span>מכאן מתחיל הסיסטם שלך.</span></h1>
-    <p class="lead">נרשמת ל־THE EDGE, המערכת ששומרת עליך מעצמך, מודדת כל עסקה ואומרת לך מתי בדיוק הזמן לגדול. בדף הזה: איך מתחילים, מה זה הפיילוט, ומה קורה עם הפרטים שלך.</p>
+    <p class="lead">נרשמת ל־THE EDGE, המערכת ששומרת עליך מעצמך, מודדת כל עסקה ואומרת לך מתי בדיוק הזמן לגדול. בדף הזה כל מה שצריך לדעת: איך מתחילים, מה יש במערכת, איך נראה יום מסחר, איך שולחים הערות, מה זה הפיילוט ומה קורה עם הפרטים שלך.</p>
     <div class="cta"><a class="btn" href="../">כניסה למערכת ←</a><a class="btn ghost" href="../landing/">ההסבר המלא על המערכת</a></div>
-    <nav class="toc"><a href="#start">איך מתחילים</a><a href="#pilot">הפיילוט</a><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תנאי שימוש</a></nav>
+    <nav class="toc"><a href="#start">איך מתחילים</a><a href="#tools">מה יש במערכת</a><a href="#day">יום מסחר</a><a href="#feedback">💬 הערות והארות</a><a href="#pilot">הפיילוט</a><a href="#faq">שאלות נפוצות</a><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תנאי שימוש</a></nav>
   </div>
 
   <section id="start">
@@ -64,6 +79,64 @@ footer{text-align:center;color:#8A8AA0;font-size:13px;margin-top:30px}
       <div class="step"><i>3</i><b>פותחים סשן</b><div class="small muted">כל יום מסחר: לפני הסשן, פתיחת עסקה, במהלך העסקה, וסיום וסיכום. ובבוקר: 3 דקות בלשונית "מנטליות".</div></div>
     </div>
     <div class="note small">טיפ: מוסיפים את המערכת למסך הבית בטלפון. באייפון: שיתוף ← "הוספה למסך הבית". באנדרואיד: תפריט ← "הוספה למסך הבית".</div>
+  </section>
+
+
+  <section id="tools">
+    <span class="tag t4">מה יש במערכת</span>
+    <h2>כל הכלים, במקום אחד</h2>
+    <p class="muted">הלשוניות בתפריט העליון, ומה כל אחת עושה:</p>
+    <div class="feat">
+      <div class="f" style="--c:#FFC24A"><b>לוח בקרה</b><span class="small muted">המצב שלך במבט אחד: הסטופ הבא, תיקים פעילים, קופת התגמול 🪙, הפגישה הקרובה, וכרטיס "מתחילים כאן" עד שהתכנית מוכנה.</span></div>
+      <div class="f" style="--c:#4B8BFF"><b>סשן מסחר</b><span class="small muted">הלב של המערכת. יום מסחר מסודר בארבעה שלבים צבעוניים, מהצ'ק־אין ועד הסיכום. פירוט בהמשך.</span></div>
+      <div class="f" style="--c:#FF4FA0"><b>מנטליות</b><span class="small muted">אימון בוקר של 3 דקות, מדד התקדמות מנטלית, לוח שנה שמסמן ימי עבודה מנטלית, "למה אני סוחר/ת", ותכניות אם־אז לרגשות.</span></div>
+      <div class="f" style="--c:#5ED3C3"><b>יומן מסחר</b><span class="small muted">כל העסקאות, עם הסיפור של כל אחת: מה תכננת, מה קרה ומה למדת. אפשר לערוך כל שדה.</span></div>
+      <div class="f" style="--c:#FF8A3D"><b>נקודות חולשה</b><span class="small muted">איפה הכסף דולף: איזה כלל נשבר הכי הרבה, באיזו שעה ובאיזה רגש. מוצג בגרפים צבעוניים.</span></div>
+      <div class="f" style="--c:#9B5CFF"><b>צמיחה</b><span class="small muted">טבעות התקדמות שמראות מתי עומדים בתנאים לגדול: להגדיל סיכון, להוסיף תיק או לעלות שלב.</span></div>
+      <div class="f" style="--c:#4B8BFF"><b>פגישות מדדים</b><span class="small muted">פגישה שבועית וחודשית עם עצמך: קובעים יום ושעה, עוברים על המספרים וכותבים מסקנות. אפשר להוריד קובץ סיכום ולהדפיס תקציר של עמוד אחד לתלות ליד המחשב.</span></div>
+      <div class="f" style="--c:#FFC24A"><b>תיקים ומאזן</b><span class="small muted">תיק אישי או נוסטרו. בנוסטרו בוחרים חברה וסוג חשבון והחוקים נכנסים לבד. אפשר לעדכן יתרה עם סיבה, ואם תיק נמחק מסמנים "התיק נמחק" ומתחילים מחזור חדש.</span></div>
+      <div class="f" style="--c:#5ED3C3"><b>התכנית שלי</b><span class="small muted">הכללים, הנכסים, הסשנים, האסטרטגיות, הטריגרים והגבולות (הפסד יומי, מספר עסקאות, יחס סיכון־סיכוי). כל שדה ניתן לעריכה.</span></div>
+      <div class="f" style="--c:#E8344E"><b>הסרגל התחתון</b><span class="small muted">תמיד זמין: הסטופ הבא, כפתור <span class="sosb">SOS</span> לעצירה רגשית של 60 שניות, 🎙️ תיעוד בהקלטה, וכפתור פתיחת עסקה.</span></div>
+    </div>
+  </section>
+
+  <section id="day">
+    <span class="tag t1">יום מסחר</span>
+    <h2>מאיפה מתחילים, מה עושים באמצע, איך מסיימים</h2>
+    <div class="phase">
+      <div class="ph" style="--c:#9B5CFF"><b>1 · לפני הסשן</b><span class="small muted">צ'ק־אין: איך אני מרגיש/ה, מה התכנית להיום. כאן מופיע גם הפתק שכתבת לעצמך אתמול.</span></div>
+      <div class="ph" style="--c:#FFC24A"><b>2 · פתיחת עסקה</b><span class="small muted">איפה הסטופ, כמה הוא בדולרים, איפה הטייק פרופיט, הכללים מול העיניים. מקשיבים לטריגר, לא לדחף.</span></div>
+      <div class="ph" style="--c:#FF4FA0"><b>3 · במהלך העסקה</b><span class="small muted">טיימר של 5 דקות להתרחק מהגרף. חוזרים רק כדי לבדוק מול התכנית, למשל להזיז סטופ לנקודת האיזון לפי האסטרטגיה.</span></div>
+      <div class="ph" style="--c:#5ED3C3"><b>4 · סיום וסיכום</b><span class="small muted">סיכום בכתב או בהקלטה, שנשמר כהערות ומופיע בפגישה החודשית. ובסוף היום: פתק לעצמך של מחר ונקודות לקופת התגמול.</span></div>
+    </div>
+    <div class="note small">הפסדת עסקה? המערכת תשאל מה הרגשת. רק לתת שם לרגש, בלי לשפוט. ואם עולה דחף לנקום בשוק, לוחצים על <span class="sosb">SOS</span>, נושמים 60 שניות וחוזרים לתכנית.</div>
+  </section>
+
+  <section id="feedback">
+    <span class="tag t2">💬 הערות והארות</span>
+    <h2>הדבר הכי חשוב שתעשו בפיילוט</h2>
+    <p>מטרת הפיילוט היא לשדרג את המערכת ולמצוא באגים, וכל הערה שלך עוזרת לבנות אותה. בכל מסך במערכת יש כפתור עגול וכתום <span class="fab">💬</span> בצד המסך. שם שולחים הכול.</p>
+    <div class="steps">
+      <div class="step"><i>1</i><b>לוחצים על 💬</b><div class="small muted">ברגע שמשהו עולה, באותו מסך. לא מחכים לסוף היום, כי עד אז שוכחים.</div></div>
+      <div class="step"><i>2</i><b>בוחרים סוג</b><div class="fbrow small"><span class="chip">🐞 באג</span><span class="chip">💡 רעיון לשיפור</span><span class="chip">✨ הארה</span><span class="chip">❓ לא ברור</span></div></div>
+      <div class="step"><i>3</i><b>כותבים ושולחים</b><div class="small muted">המסך שבו הייתם מצורף אוטומטית. ההערה מגיעה ישירות אלינו, וגם נשמרת אצלכם ברשימה "ההערות ששלחתי".</div></div>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>מה לכתוב בבאג</h3><ul class="small">
+        <li><b>מה עשיתי:</b> על מה לחצתי, מה הקלדתי</li>
+        <li><b>מה ציפיתי שיקרה</b></li>
+        <li><b>מה קרה בפועל:</b> הודעת שגיאה, כפתור שלא מגיב, נתון שנעלם</li>
+        <li><b>באיזה מכשיר:</b> טלפון או מחשב, אייפון או אנדרואיד</li>
+      </ul></div>
+      <div class="box"><h3>מה עוד שווה לשלוח</h3><ul class="small">
+        <li><b>❓ לא ברור:</b> כל מקום שהיססת בו או לא ידעת מה ללחוץ</li>
+        <li><b>💡 רעיון:</b> משהו שחסר לך במסחר האמיתי</li>
+        <li><b>✨ הארה:</b> תובנה על עצמך או רגע שהמערכת עצרה אותך. גם זה עוזר לנו</li>
+      </ul></div>
+    </div>
+    <div class="ex bad small"><i style="color:#FF4FA0">פחות עוזר:</i> "הכפתור לא עובד"</div>
+    <div class="ex good small"><i style="color:#5ED3C3">עוזר מאוד:</i> "בסשן מסחר, בשלב פתיחת עסקה, לחצתי 'שמירה' אחרי שבחרתי נכס, ולא קרה כלום. אייפון, מהאייקון במסך הבית."</div>
+    <div class="note small">אם צילום מסך יעזור להבין, שולחים אותו בתשובה למייל הברוכים הבאים. ואם אין קליטה, ההערה נשמרת אצלכם ונשלחת לבד בכניסה הבאה.</div>
   </section>
 
   <section id="pilot">
@@ -85,6 +158,19 @@ footer{text-align:center;color:#8A8AA0;font-size:13px;margin-top:30px}
       </ul></div>
     </div>
     <div class="note small">הגישה החינמית לכל החיים ניתנת בתמורה לשיתוף פעולה מלא לאורך הפיילוט. יש הערה, באג או תובנה? כפתור 💬 הערות זמין בכל מסך במערכת, ואפשר גם לענות למייל שקיבלת.</div>
+  </section>
+
+
+  <section id="faq">
+    <span class="tag t4">שאלות נפוצות</span>
+    <h2>כל מה שעוד כדאי לדעת</h2>
+    <details><summary>איפה נשמרים הנתונים של המסחר שלי?</summary><p>בדפדפן שבמכשיר שלך בלבד. הם לא עוברים אוטומטית למכשיר אחר, ונמחקים אם מנקים את נתוני הגלישה. לכן כדאי לעבוד ממכשיר ומדפדפן קבועים.</p></details>
+    <details><summary>איך מגבים, או עוברים למכשיר אחר?</summary><p>בלוח הבקרה יש כפתורי "העתקת גיבוי" ו"שחזור מגיבוי". מגבים פעם בשבוע, ובמכשיר החדש מדביקים את הגיבוי בשחזור.</p></details>
+    <details><summary>איך מוסיפים את המערכת למסך הבית?</summary><p>באייפון: פותחים ב־Safari, לוחצים על שיתוף ואז "הוספה למסך הבית". באנדרואיד: תפריט שלוש הנקודות ואז "הוספה למסך הבית". המערכת תיפתח כמו אפליקציה.</p></details>
+    <details><summary>הוספתי שדה או טעיתי בשדה. אפשר לשנות?</summary><p>כן. בלשונית "התכנית שלי" אפשר לערוך או למחוק כל נכס, סשן, אסטרטגיה, טריגר וכלל. ביומן אפשר לערוך כל עסקה.</p></details>
+    <details><summary>התיק שלי נמחק (נשרף). מה עושים?</summary><p>בלשונית "תיקים ומאזן" מסמנים "התיק נמחק". ההיסטוריה נשמרת ומתחילים מחזור חדש, כדי שבפגישת המדדים תראו מה קרה ומה לומדים מזה.</p></details>
+    <details><summary>החוקים של חברת המימון שלי השתנו</summary><p>החברות מעדכנות חוקים מדי פעם. את החוקים של התיק אפשר לערוך ידנית, ונשמח אם תשלחו לנו 💬 הערה כדי שנעדכן לכולם.</p></details>
+    <details><summary>כמה זה עולה?</summary><p>למשתתפי ומשתתפות הפיילוט: כלום, לכל החיים, בתמורה לשיתוף פעולה מלא לאורך הפיילוט.</p></details>
   </section>
 
   <section id="privacy">
