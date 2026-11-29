@@ -505,6 +505,7 @@ body.reg-on .fb-fab{display:none}
 .reg h1{margin:0;font-size:34px;line-height:1.2}.reg h1 span{background:linear-gradient(90deg,#FF4FA0,#9B5CFF,#4B8BFF,#5ED3C3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
 .copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
+.hnl{margin-bottom:16px;border:1px solid #FFC24A55;background:linear-gradient(135deg,rgba(255,194,74,.10),rgba(255,138,61,.05))}.hnl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hnl-g div{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px}.hnl-g b{color:#FFC24A;font-size:15px}@media(max-width:700px){.hnl-g{grid-template-columns:1fr}}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
 .reg input[type=email],.reg input[type=tel]{background:#17153A;border:1px solid #2A2654;color:#F2F2F7;border-radius:14px;padding:12px 14px;font:inherit;width:100%}
@@ -519,7 +520,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11c</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11d</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -528,7 +529,7 @@ body.reg-on .fb-fab{display:none}
       <a href="#journal" data-v="journal">יומן מסחר</a>
       <a href="#leaks" data-v="leaks">נקודות חולשה</a>
       <a href="#growth" data-v="growth">צמיחה</a>
-      <a href="#meetings" data-v="meetings">פגישות מדדים</a>
+      <a href="#meetings" data-v="meetings">ישיבות הנהלה</a>
       <a href="#finance" data-v="finance">תיקים ומאזן</a>
       <a href="#plan" data-v="plan">התכנית שלי</a>
     </nav>
@@ -791,8 +792,8 @@ function fmtWhen(d){if(!d)return'לא נקבע';const days=Math.ceil((new Date(d
   const w=days===0?'היום':days===1?'מחר':`בעוד ${days} ימים`;return `${w} · יום ${DAYS_HE[d.getDay()]} ${d.getDate()}.${d.getMonth()+1} · <bdi class="num">${pad(d.getHours())}:${pad(d.getMinutes())}</bdi>`}
 
 /* ============ calendar export ============ */
-const MEET_TITLES={weekly:'פגישת מדדים שבועית',monthly:'פגישת מדדים חודשית',quarterly:'פגישת מדדים רבעונית'};
-const MEET_DESC={weekly:'מעבר על כל עסקה שתויגה כהפסד רע או רווח רע. לרשום מסקנות בלבד, בלי ליישם.',monthly:'איסוף המסקנות מהפגישות השבועיות, זיהוי מה חוזר, ובחירת דבר אחד בלבד לשנות החודש.',quarterly:'סיכום הרבעון, חיי התיקים, חזון לרבעון הבא ותקציב חודשי לקניית תיקים.'};
+const MEET_TITLES={weekly:'ישיבת הנהלה שבועית',monthly:'ישיבת הנהלה חודשית',quarterly:'ישיבת הנהלה רבעונית'};
+const MEET_DESC={weekly:'מעבר על כל עסקה שתויגה כהפסד רע או רווח רע. לרשום מסקנות בלבד, בלי ליישם.',monthly:'איסוף המסקנות מהישיבות השבועיות, זיהוי מה חוזר, ובחירת דבר אחד בלבד לשנות החודש.',quarterly:'סיכום הרבעון, חיי התיקים, חזון לרבעון הבא ותקציב חודשי לקניית תיקים.'};
 function rrule(kind){const m=state.plan.meetings[kind];
   if(kind==='weekly')return `FREQ=WEEKLY;BYDAY=${DAYS_ICS[+m.day]}`;
   if(kind==='monthly')return `FREQ=MONTHLY;BYMONTHDAY=${+m.dom}`;
@@ -892,7 +893,7 @@ function viewHomeOld(){
   const today=todayStr();const dt=dayTrades(today);const dts=tradeStats(dt);
   const accs=activeAccounts();
   const nm=['weekly','monthly','quarterly'].map(k=>({k,d:nextMeeting(k)}));
-  const setupMissing=[];if(!p.rules.length)setupMissing.push('כללי מסחר');if(!state.accounts.length)setupMissing.push('תיק ראשון');if(!p.strategies.length)setupMissing.push('אסטרטגיות');if(!p.meetings.weekly.time)setupMissing.push('מועדי פגישות');
+  const setupMissing=[];if(!p.rules.length)setupMissing.push('כללי מסחר');if(!state.accounts.length)setupMissing.push('תיק ראשון');if(!p.strategies.length)setupMissing.push('אסטרטגיות');if(!p.meetings.weekly.time)setupMissing.push('מועדי ישיבות');
   const last=[...state.trades].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,6);
   return `
   ${localBanner()}
@@ -918,7 +919,7 @@ function viewHomeOld(){
       ${dayLockNote(dts)}
     </div>
     <div class="card">
-      <div class="card-h"><h2>פגישות מדדים קרובות</h2><a class="btn sm" href="#meetings">לפגישות</a></div>
+      <div class="card-h"><h2>ישיבות הנהלה קרובות</h2><a class="btn sm" href="#meetings">לישיבות</a></div>
       <div class="stack">${nm.map(x=>`<div class="row"><b style="min-width:70px">${{weekly:'שבועית',monthly:'חודשית',quarterly:'רבעונית'}[x.k]}</b><span class="small muted">${fmtWhen(x.d)}</span></div>`).join('')}</div>
     </div>
   </div>
@@ -1087,7 +1088,7 @@ function openTrade(t){
     <div class="stack" style="gap:6px"><b>צילום גרף (לא חובה)</b>
       <div class="row"><input type="file" accept="image/*" id="t_img" style="max-width:260px">${tdraft.img?'<button type="button" class="btn sm ghost" id="t_imgdel">הסרת תמונה</button>':''}</div>
       <div id="t_imgprev">${tdraft.img?`<img class="big-img" src="${esc(tdraft.img)}" alt="צילום הגרף">`:''}</div></div>
-    <label class="f"><b>סיכום ותיאור במילים שלי</b><span class="hint">למה נכנסתי, איך הרגשתי, מה קרה. נשמר ומופיע בפגישה החודשית.</span><textarea id="t_notes" rows="5" placeholder="למה נכנסתי: &#10;איך הרגשתי: &#10;מה קרה: ">${esc(tdraft.notes)}</textarea></label>
+    <label class="f"><b>סיכום ותיאור במילים שלי</b><span class="hint">למה נכנסתי, איך הרגשתי, מה קרה. נשמר ומופיע בישיבה החודשית.</span><textarea id="t_notes" rows="5" placeholder="למה נכנסתי: &#10;איך הרגשתי: &#10;מה קרה: ">${esc(tdraft.notes)}</textarea></label>
     <div class="row"><button class="btn primary" id="t_save">שמירה</button>${t&&!t.isNew?`<button class="btn danger" id="t_del">מחיקת העסקה</button>`:''}<span class="spacer"></span><span class="hint" id="t_msg"></span></div>
   `,bindTradeModal);
 }
@@ -1129,8 +1130,8 @@ async function handleImage(f){
 function viewMeetings(){
   const k=sub.meet;
   return `
-  <div class="card-h" style="margin:0"><h2>פגישות מדדים</h2><div class="subtabs">${['weekly','monthly','quarterly'].map(x=>`<button class="${k===x?'on':''}" data-meet="${x}">${{weekly:'שבועית',monthly:'חודשית',quarterly:'רבעונית'}[x]}</button>`).join('')}</div></div>
-  <div class="card gold"><div class="row"><div class="stack" style="gap:2px"><b>${MEET_TITLES[k]}</b><span class="small muted">${MEET_DESC[k]}</span><span class="small">הפגישה הבאה: ${fmtWhen(nextMeeting(k))}</span></div><span class="spacer"></span><div class="stack" style="gap:8px;min-width:260px"><b class="small">מתי הפגישה?</b>${mtSched(k)}${calButtons(k)}</div></div></div>
+  <div class="card-h" style="margin:0"><h2>ישיבות הנהלה</h2><div class="subtabs">${['weekly','monthly','quarterly'].map(x=>`<button class="${k===x?'on':''}" data-meet="${x}">${{weekly:'שבועית',monthly:'חודשית',quarterly:'רבעונית'}[x]}</button>`).join('')}</div></div>
+  <div class="card gold"><div class="row"><div class="stack" style="gap:2px"><b>${MEET_TITLES[k]}</b><span class="small muted">${MEET_DESC[k]}</span><span class="small">הישיבה הבאה: ${fmtWhen(nextMeeting(k))}</span></div><span class="spacer"></span><div class="stack" style="gap:8px;min-width:260px"><b class="small">מתי הישיבה?</b>${mtSched(k)}${calButtons(k)}</div></div></div>
   ${k==='weekly'?viewWeekly():k==='monthly'?viewMonthly():viewQuarterly()}`;
 }
 let wkDraft=null;
@@ -1141,7 +1142,7 @@ function viewWeekly(){
   const past=state.meetings.filter(m=>m.kind==='weekly').sort((a,b)=>b.date.localeCompare(a.date));
   return `
   <div class="card">
-    <div class="card-h"><h2>${state.meetings.some(m=>m.id===wkDraft.id)?'עריכת פגישה':'פגישה חדשה'}</h2>${state.meetings.some(m=>m.id===wkDraft.id)?'<button class="btn sm ghost" data-wk-new>פגישה חדשה במקום</button>':''}<span class="pill bad hand" style="font-size:18px">רק לרשום. לא ליישם.</span></div>
+    <div class="card-h"><h2>${state.meetings.some(m=>m.id===wkDraft.id)?'עריכת ישיבה':'ישיבה חדשה'}</h2>${state.meetings.some(m=>m.id===wkDraft.id)?'<button class="btn sm ghost" data-wk-new>ישיבה חדשה במקום</button>':''}<span class="pill bad hand" style="font-size:18px">רק לרשום. לא ליישם.</span></div>
     <div class="row"><label class="f">מתאריך<input type="date" id="wk_from" value="${wkDraft.from}"></label><label class="f">עד תאריך<input type="date" id="wk_to" value="${wkDraft.to}"></label></div>
     <div class="stack" style="margin-top:14px">
       ${range.length?range.map(t=>{const tg=TAGS[t.tag];return `<div class="li" style="flex-direction:column;gap:8px">
@@ -1149,12 +1150,12 @@ function viewWeekly(){
         ${t.mgmt?`<div class="small muted">ניהול: ${esc(t.mgmt)}</div>`:''}${t.notes?`<div class="small muted">הערות: ${esc(t.notes)}</div>`:''}
         <textarea data-wk-item="${t.id}" placeholder="מה הייתה הטעות? מה המסקנה?">${esc(wkDraft.items[t.id]||'')}</textarea></div>`}).join(''):`<div class="empty">אין בטווח הזה עסקאות שתויגו כהפסד רע או רווח רע. שבוע נקי.</div>`}
       <label class="f">מסקנות כלליות מהשבוע<textarea id="wk_notes" placeholder="דפוס שחוזר, מצב רגשי, תנאי שוק">${esc(wkDraft.notes)}</textarea></label>
-      <div class="row"><button class="btn primary" id="wk_save">שמירת הפגישה</button></div>
+      <div class="row"><button class="btn primary" id="wk_save">שמירת הישיבה</button></div>
     </div>
   </div>
-  <div class="card"><div class="card-h"><h2>פגישות קודמות</h2></div>
+  <div class="card"><div class="card-h"><h2>ישיבות קודמות</h2></div>
     ${past.length?`<div class="stack">${past.map(m=>{const items=Object.entries(m.items||{}).filter(([,v])=>v);return `<div class="li" style="flex-direction:column;gap:6px"><div class="row"><b>${fmtDate(m.from)} – ${fmtDate(m.to)}</b><span class="pill gold">${items.length} מסקנות</span><span class="spacer"></span><button class="btn sm ghost" data-edit-wk="${m.id}">עריכה</button><button class="btn sm ghost danger" data-del-meet="${m.id}">מחיקה</button></div>
-      ${items.map(([,v])=>`<div class="small">• ${esc(v)}</div>`).join('')}${m.notes?`<div class="small muted">${esc(m.notes)}</div>`:''}</div>`}).join('')}</div>`:'<div class="empty">עדיין אין פגישות שמורות.</div>'}
+      ${items.map(([,v])=>`<div class="small">• ${esc(v)}</div>`).join('')}${m.notes?`<div class="small muted">${esc(m.notes)}</div>`:''}</div>`}).join('')}</div>`:'<div class="empty">עדיין אין ישיבות שמורות.</div>'}
   </div>`;
 }
 let moDraft=null;
@@ -1170,7 +1171,7 @@ function viewMonthlyBase(){
   const mt=tradeStats(state.trades.filter(t=>monthKey(t.date)===mk));
   return `
   <div class="card">
-    <div class="card-h"><h2>פגישת ${monthLabel(mk)}</h2><label class="f" style="flex-direction:row;align-items:center">חודש<input type="month" id="mo_month" value="${mk}" style="width:auto"></label></div>
+    <div class="card-h"><h2>ישיבת ${monthLabel(mk)}</h2><label class="f" style="flex-direction:row;align-items:center">חודש<input type="month" id="mo_month" value="${mk}" style="width:auto"></label></div>
     <div class="grid g4" style="margin-bottom:14px">
       <div class="tile"><span class="lbl">עסקאות החודש</span><span class="val">${mt.n}</span></div>
       <div class="tile"><span class="lbl">תוצאה</span><span class="val">${money(mt.pnl,true)}</span></div>
@@ -1180,11 +1181,11 @@ function viewMonthlyBase(){
     ${prev&&prev.change?`<div class="note"><b>השינוי שבחרת בחודש שעבר:</b> ${esc(prev.change)}<div class="row" style="margin-top:8px"><span class="small">האם זה הייתה הטעות האמיתית?</span>${['כן, השתפר','חלקית','לא, לא השתנה'].map(v=>`<span class="chip ${moDraft.prevVerdict===v?'on':''}" data-verdict="${v}">${v}</span>`).join('')}</div>
       <textarea id="mo_prevnotes" style="margin-top:8px" placeholder="מה הנתונים מראים?">${esc(moDraft.prevNotes)}</textarea></div>`:''}
     <div class="stack" style="margin-top:14px">
-      <b>המסקנות מהפגישות השבועיות. סמנו את מה שחזר על עצמו:</b>
+      <b>המסקנות מהישיבות השבועיות. סמנו את מה שחזר על עצמו:</b>
       ${concl.length?`<div class="chips">${concl.map(c=>`<span class="chip ${moDraft.recurring.includes(c.v)?'on':''}" data-rec="${esc(c.v)}">${esc(c.v)}</span>`).join('')}</div>`:`<div class="empty">אין עדיין מסקנות שבועיות בחודש הזה.</div>`}
       <label class="f"><b class="hand" style="color:var(--gold-hi);font-size:24px">הדבר האחד שאני משנה החודש</b><input type="text" id="mo_change" value="${esc(moDraft.change)}" placeholder="שינוי אחד בלבד, מדיד וברור"></label>
       <span class="hint">שינוי אחד בכל חודש מאפשר לראות בנתונים אם זו הייתה הטעות האמיתית.</span>
-      <div class="row"><button class="btn primary" id="mo_save">שמירת הפגישה</button></div>
+      <div class="row"><button class="btn primary" id="mo_save">שמירת הישיבה</button></div>
     </div>
   </div>
   <div class="card"><div class="card-h"><h2>יומן השינויים</h2></div>
@@ -1223,7 +1224,7 @@ function viewQuarterly(){
       <label class="f">מתי מוסיפים תיק נוסטרו לקופי טריידינג?<textarea id="q_copy" placeholder="לדוגמה: אחרי שהתיק הראשון שורד 30 יום ועובר יעד">${esc(qDraft.copyRule)}</textarea></label>
       <label class="f">תקציב חודשי לקניית תיקים ($)<input type="number" step="any" id="q_budget" value="${esc(qDraft.budget)}"></label>
     </div>
-    <div class="row" style="margin-top:14px"><button class="btn primary" id="q_save">שמירת הפגישה</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="q_save">שמירת הישיבה</button></div>
   </div>`;
 }
 function qStart(q){const [y,n]=q.split('-Q').map(Number);return dstr(new Date(y,(n-1)*3,1))}
@@ -1244,7 +1245,7 @@ function viewFinance(){
     <div class="tile"><span class="lbl">סך משיכות</span><span class="val pos">${money(lt.inc)}</span></div>
     <div class="tile"><span class="lbl">שורת רווח בפועל</span><span class="val">${money(lt.net,true)}</span></div>
     <div class="tile"><span class="lbl">תקציב קניית תיקים · ${MONTHS_HE[new Date().getMonth()]}</span><span class="val">${money(monthBuy)}${budget?` <span class="muted" style="font-size:15px">/ ${money(budget)}</span>`:''}</span>
-      ${budget?`<div class="bar ${monthBuy>budget?'bad':monthBuy>budget*.8?'warn':'good'}"><i style="width:${Math.min(100,monthBuy/budget*100)}%"></i></div>${monthBuy>budget?'<span class="sub neg">חריגה מהתקציב</span>':''}`:'<span class="sub">התקציב נקבע בפגישה הרבעונית</span>'}</div>
+      ${budget?`<div class="bar ${monthBuy>budget?'bad':monthBuy>budget*.8?'warn':'good'}"><i style="width:${Math.min(100,monthBuy/budget*100)}%"></i></div>${monthBuy>budget?'<span class="sub neg">חריגה מהתקציב</span>':''}`:'<span class="sub">התקציב נקבע בישיבה הרבעונית</span>'}</div>
   </div>
   <div class="card-h" style="margin:0"><div class="subtabs"><button class="${tab==='accounts'?'on':''}" data-ftab="accounts">התיקים שלי (${state.accounts.length})</button><button class="${tab==='ledger'?'on':''}" data-ftab="ledger">מאזן הכנסות והוצאות (${state.ledger.length})</button><button class="${tab==='business'?'on':''}" data-ftab="business">דוח עסקי</button></div>
     <div class="row"><button class="btn" data-new-acct>הוספת תיק</button><button class="btn primary" data-new-ledger>רישום הוצאה / משיכה</button></div></div>
@@ -1367,7 +1368,7 @@ function viewPlan(){
     <div class="card"><div class="card-h"><h3>טריגרים (אישורי כניסה)</h3></div>${chipEditor('triggers','אישור כניסה')}</div>
   </div>
   <div class="card">
-    <div class="card-h"><h2>מועדי פגישות מדדים</h2><span class="hint">אחרי הקביעה אפשר להוסיף תזכורת קבועה ליומן</span></div>
+    <div class="card-h"><h2>מועדי ישיבות הנהלה</h2><span class="hint">אחרי הקביעה אפשר להוסיף תזכורת קבועה ליומן</span></div>
     <div class="grid g3">
       <div class="stack"><b>שבועית</b><div class="row"><select data-mk="weekly.day" id="mk_wd" style="flex:1"><option value="">יום…</option>${DAYS_HE.map((d,i)=>`<option value="${i}" ${String(M.weekly.day)===String(i)?'selected':''}>יום ${d}</option>`).join('')}</select><input type="time" data-mk="weekly.time" id="mk_wt" value="${esc(M.weekly.time)}" style="flex:1"></div>${calButtons('weekly')}</div>
       <div class="stack"><b>חודשית</b><div class="row"><select data-mk="monthly.dom" id="mk_md" style="flex:1"><option value="">יום בחודש…</option>${Array.from({length:28},(_,i)=>`<option value="${i+1}" ${String(M.monthly.dom)===String(i+1)?'selected':''}>${i+1} בחודש</option>`).join('')}</select><input type="time" data-mk="monthly.time" id="mk_mt" value="${esc(M.monthly.time)}" style="flex:1"></div>${calButtons('monthly')}</div>
@@ -1659,7 +1660,7 @@ function hybridBlock(){
     <div class="stack" style="gap:6px"><b>עמדת בכללים האלה?</b>${judgeHTML('t',tdraft.review)}</div>
     <div class="stack" style="gap:6px"><b>מה הרגשת?</b>${emoHTML('t',tdraft.emotions)}</div>
     <div class="row" id="t_sugg"></div>
-    <div id="t_ovrw" style="display:none"><label class="f">בחרת תגית טובה, אבל נשבר כלל. למה?<input type="text" id="t_ovr" value="${esc(tdraft.overrideReason||'')}" placeholder="סיבה קצרה. גם עקיפות נספרות בפגישה השבועית"></label></div>
+    <div id="t_ovrw" style="display:none"><label class="f">בחרת תגית טובה, אבל נשבר כלל. למה?<input type="text" id="t_ovr" value="${esc(tdraft.overrideReason||'')}" placeholder="סיבה קצרה. גם עקיפות נספרות בישיבה השבועית"></label></div>
   </div>`;
 }
 function voiceBlock(){
@@ -1949,7 +1950,7 @@ function viewHome(){
   const today=todayStr();const dts=tradeStats(dayTrades(today));const day=getDay(today);
   const accs=activeAccounts();const main=accs.find(a=>a.kind==='nostro')||accs[0];const ms=main?acctStats(main):null;
   const nm=['weekly','monthly','quarterly'].map(k=>({k,d:nextMeeting(k)}));
-  const setupMissing=[];if(!p.rules.length)setupMissing.push('כללי מסחר');if(!state.accounts.length)setupMissing.push('תיק ראשון');if(!p.strategies.length)setupMissing.push('אסטרטגיות');if(!p.meetings.weekly.time)setupMissing.push('מועדי פגישות');
+  const setupMissing=[];if(!p.rules.length)setupMissing.push('כללי מסחר');if(!state.accounts.length)setupMissing.push('תיק ראשון');if(!p.strategies.length)setupMissing.push('אסטרטגיות');if(!p.meetings.weekly.time)setupMissing.push('מועדי ישיבות');
   const last=[...state.trades].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,6);
   const leak=leakStats(periodTrades('30')).rules[0];const G=growthState();
   const topStrat=(p.strategies||[]).map(s=>({s,n:state.trades.filter(t=>(t.strategies||[]).includes(s)).length})).sort((a,b)=>b.n-a.n)[0];
@@ -1991,7 +1992,7 @@ function viewHome(){
         <div class="stack" style="gap:2px"><span class="hint">הפסדים</span><b class="big-num ${has(p.maxLossesDay)&&dts.losses>=num(p.maxLossesDay)?'neg':''}" style="font-size:26px">${dts.losses}${has(p.maxLossesDay)?`<span class="muted" style="font-size:16px"> / ${num(p.maxLossesDay)}</span>`:''}</b></div>
         <div class="stack" style="gap:2px"><span class="hint">רווח והפסד</span><b class="big-num" style="font-size:22px">${money(dts.pnl,true)}</b></div>
       </div>${dayLockNote(dts)}</div>
-    <div class="card"><div class="card-h"><h2>פגישות מדדים</h2><a class="btn sm" href="#meetings">לפגישות</a></div>
+    <div class="card"><div class="card-h"><h2>ישיבות הנהלה</h2><a class="btn sm" href="#meetings">לישיבות</a></div>
       <div class="stack">${nm.map(x=>`<div class="row"><b style="min-width:70px">${{weekly:'שבועית',monthly:'חודשית',quarterly:'רבעונית'}[x.k]}</b><span class="small muted">${fmtWhen(x.d)}</span></div>`).join('')}</div></div>
   </div>
   <div class="card-h" style="margin:4px 0 -6px"><h2>התיקים שלי</h2><button class="btn sm" data-new-acct>הוספת תיק</button></div>
@@ -2218,13 +2219,19 @@ function meetDial(k,on){const d=nextMeeting(k);const c=MT_C[k];const held=state.
       <g transform="rotate(-90 70 70)" fill="none" stroke-linecap="round"><circle cx="70" cy="70" r="${r}" stroke="#2C2858" stroke-width="12"/>${days!==null?`<circle class="gr-arc" cx="70" cy="70" r="${r}" stroke="url(#mtg_${k})" stroke-width="12" stroke-dasharray="${C.toFixed(1)}" style="--c:${C.toFixed(1)};--o:${(C*(1-p/100)).toFixed(1)};stroke-dashoffset:${(C*(1-p/100)).toFixed(1)}"/>`:''}</g>
       <text x="70" y="${days===null?76:70}" text-anchor="middle" fill="#F2F2F7" font-size="${days===null?15:32}" font-weight="900">${days===null?'לא נקבע':days===0?'היום':days}</text>
       ${days!==null&&days>0?`<text x="70" y="92" text-anchor="middle" fill="#8A8AA0" font-size="12">${days===1?'יום':'ימים'}</text>`:''}</svg>
-    <b>${MT_SH[k]}</b><span>${held?`${held} פגישות נעשו`:'עוד לא נעשתה פגישה'}</span></button>`}
+    <b>${MT_SH[k]}</b><span>${held?`${held} ישיבות נעשו`:'עוד לא נעשתה ישיבה'}</span></button>`}
 function viewMeetings(){
   const k=sub.meet;const c=MT_C[k];
   return `<div class="mt-view" style="--a:${c[0]};--b:${c[1]}">
-  <div class="card-h" style="margin:0"><h2>פגישות מדדים</h2><span class="hint">הטבעת מתמלאת ככל שהפגישה מתקרבת</span></div>
+  <div class="card-h" style="margin:0"><h2>ישיבות הנהלה</h2><span class="hint">הטבעת מתמלאת ככל שהישיבה מתקרבת</span></div>
+  <div class="card hnl fade"><span class="ph-badge" style="--a:#FFC24A;--b:#FF8A3D">למה ישיבת הנהלה?</span>
+    <h3 style="margin:8px 0 6px;font-size:21px">מסחר הוא עסק. ואת/ה המנכ"ל/ית שלו.</h3>
+    <p style="margin:0 0 10px;line-height:1.7">בכל עסק רציני, ההנהלה לא מחכה למשבר כדי לעצור ולהסתכל על המספרים. היא נפגשת בזמן קבוע, גם כשהולך טוב. בישיבה הזאת את/ה לא הסוחר/ת שרוצה עוד עסקה. את/ה ההנהלה: מסתכלים מלמעלה, בלי רגש, על מה שהעסק עשה, ומחליטים איך הוא ממשיך.</p>
+    <div class="hnl-g"><div><b>שבועית</b><span>מה קרה בפועל? רושמים מסקנות, עוד לא משנים כלום.</span></div><div><b>חודשית</b><span>מה חוזר על עצמו? בוחרים דבר אחד בלבד לשנות.</span></div><div><b>רבעונית</b><span>לאן העסק הולך? חזון, תיקים, תקציב ומתי גדלים.</span></div></div>
+    <div class="hand" style="margin-top:10px;color:#FFC24A;font-size:22px">סוחרים מגיבים לשוק. הנהלה מחליטה מראש.</div>
+    <div class="small muted">כל ישיבה שמתקיימת בזמן היא עוד הוכחה שזה עסק, לא הימור.</div></div>
   <div class="mt-dials fade">${['weekly','monthly','quarterly'].map(x=>meetDial(x,x===k)).join('')}</div>
-  <div class="card mt-head fade"><span class="mt-bar"></span><div class="stack" style="gap:3px"><b style="font-size:20px">${MEET_TITLES[k]}</b><span class="small muted">${MEET_DESC[k]}</span><span class="small">הפגישה הבאה: ${fmtWhen(nextMeeting(k))}</span></div><span class="spacer"></span><div class="stack" style="gap:8px;min-width:260px"><b class="small">מתי הפגישה?</b>${mtSched(k)}${calButtons(k)}</div></div>
+  <div class="card mt-head fade"><span class="mt-bar"></span><div class="stack" style="gap:3px"><b style="font-size:20px">${MEET_TITLES[k]}</b><span class="small muted">${MEET_DESC[k]}</span><span class="small">הישיבה הבאה: ${fmtWhen(nextMeeting(k))}</span></div><span class="spacer"></span><div class="stack" style="gap:8px;min-width:260px"><b class="small">מתי הישיבה?</b>${mtSched(k)}${calButtons(k)}</div></div>
   ${k==='weekly'?viewWeekly():k==='monthly'?viewMonthly():viewQuarterly()}${conclCard(k)}</div>`;
 }
 
@@ -2290,7 +2297,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11c';
+const APPV='26.11d';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2388,7 +2395,7 @@ function phDuring(F){const L=F.L;const total=leaveMin()*60;const el=(Date.now()-
 function phClose(F,closeCard){
   const L=F&&F.L;
   return phHead(4)+(L?`<div class="card ph-sum"><div class="card-h"><h3>סיכום העסקה</h3><span class="hint">${esc(L.asset||'')} · נפתחה ב־${new Date(L.openedAt).toTimeString().slice(0,5)}</span></div>
-    <p class="muted" style="margin:0 0 12px">הפרטים מהפתיחה כבר ממולאים. נשאר לכתוב את התוצאה, התגית, ובמילים שלך: למה נכנסתי, איך הרגשתי ומה קרה. הסיכום נשמר כטקסט ויופיע בפגישה החודשית.</p>
+    <p class="muted" style="margin:0 0 12px">הפרטים מהפתיחה כבר ממולאים. נשאר לכתוב את התוצאה, התגית, ובמילים שלך: למה נכנסתי, איך הרגשתי ומה קרה. הסיכום נשמר כטקסט ויופיע בישיבה החודשית.</p>
     <div class="row" style="gap:12px;flex-wrap:wrap"><button class="btn primary xl" id="lv_write">✍️ סיכום בכתב</button><button class="btn xl" id="lv_voice">🎙️ סיכום בהקלטה</button></div></div>`
     :`<div class="card ph-sum"><div class="card-h"><h3>סיכום עסקה</h3></div><p class="muted" style="margin:0 0 12px">אין עסקה פתוחה. עסקה שלא נפתחה כאן אפשר לרשום ישירות.</p><div class="row" style="gap:12px"><button class="btn" data-new-trade>רישום עסקה</button><button class="btn" data-voice>🎙️ רישום בהקלטה</button></div></div>`)
     +`<div class="ph-sub">סוף יום המסחר</div>${closeCard}${pointsCard(false)}`}
@@ -2432,7 +2439,7 @@ function dockHTML(){const a=activeAccounts()[0];const s=a?acctStats(a):null;cons
     ${F?`<button class="btn dock-live" data-phase="${F.L.closedAt?4:3}" id="dockLive" style="padding:16px 20px;font-size:16px">עסקה פתוחה</button>`:`<button class="btn primary" data-phase="2" style="padding:16px 22px;font-size:17px">פתיחת עסקה</button>`}</div>`}
 /* first-time guide */
 function startGuide(){const p=state.plan;
-  const steps=[[!!p.name,'נותנים שם לתכנית ובוחרים סוג חשבון','#plan'],[state.accounts.length>0,'מוסיפים תיק ויתרת פתיחה','#finance'],[p.rules.length>0,'כותבים את כללי המסחר','#plan'],[p.assets.length>0&&p.strategies.length>0,'נכסים, סשנים, אסטרטגיות וטריגרים','#plan'],[!!(p.meetings&&p.meetings.weekly&&p.meetings.weekly.time),'קובעים יום ושעה לפגישות המדדים','#meetings']];
+  const steps=[[!!p.name,'נותנים שם לתכנית ובוחרים סוג חשבון','#plan'],[state.accounts.length>0,'מוסיפים תיק ויתרת פתיחה','#finance'],[p.rules.length>0,'כותבים את כללי המסחר','#plan'],[p.assets.length>0&&p.strategies.length>0,'נכסים, סשנים, אסטרטגיות וטריגרים','#plan'],[!!(p.meetings&&p.meetings.weekly&&p.meetings.weekly.time),'קובעים יום ושעה לישיבות ההנהלה','#meetings']];
   const done=steps.filter(s=>s[0]).length;if(done===steps.length)return '';const r=26,C=2*Math.PI*r;
   return `<div class="card sg fade"><div class="row" style="gap:14px"><svg viewBox="0 0 64 64" width="64" height="64"><g transform="rotate(-90 32 32)" fill="none" stroke-linecap="round"><circle cx="32" cy="32" r="${r}" stroke="#2C2858" stroke-width="7"/><circle cx="32" cy="32" r="${r}" stroke="#9B5CFF" stroke-width="7" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-done/steps.length)).toFixed(1)}"/></g><text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#F2F2F7">${done}/${steps.length}</text></svg>
     <div><span class="ph-badge" style="--a:#9B5CFF;--b:#4B8BFF">פעם ראשונה</span><h2 style="margin:6px 0 0">מתחילים כאן</h2><div class="small muted">חמישה צעדים, פעם אחת בלבד. אחר כך כל יום מתחיל ב"פתיחת סשן".</div></div></div>
@@ -2478,7 +2485,7 @@ function periodRange(kind){const t=todayStr();
   if(kind==='weekly'){const w=(typeof wkDraft!=='undefined'&&wkDraft&&wkDraft.from)?wkDraft:{from:addDays(t,-6),to:t};return{from:w.from,to:w.to,label:`${fmtDate(w.from)} עד ${fmtDate(w.to)}`}}
   if(kind==='monthly'){const mk=(typeof moDraft!=='undefined'&&moDraft&&moDraft.month)||monthKey(t);const [y,m]=mk.split('-').map(Number);return{from:mk+'-01',to:mk+'-'+pad(new Date(y,m,0).getDate()),label:monthLabel(mk)}}
   const d=pdate(t);const q=Math.floor(d.getMonth()/3);const y=d.getFullYear();return{from:`${y}-${pad(q*3+1)}-01`,to:`${y}-${pad(q*3+3)}-${pad(new Date(y,q*3+3,0).getDate())}`,label:`רבעון ${q+1} ${y}`}}
-const CSRC={week:{l:'פגישה שבועית',c:'#5ED3C3'},month:{l:'השינוי של החודש',c:'#FF4FA0'},quarter:{l:'פגישה רבעונית',c:'#FFC24A'},acct:{l:'תיק שנמחק',c:'#FF8A3D'},note:{l:'פתק למחר',c:'#4B8BFF'},trade:{l:'סיכום עסקה',c:'#9B5CFF'}};
+const CSRC={week:{l:'ישיבה שבועית',c:'#5ED3C3'},month:{l:'השינוי של החודש',c:'#FF4FA0'},quarter:{l:'ישיבה רבעונית',c:'#FFC24A'},acct:{l:'תיק שנמחק',c:'#FF8A3D'},note:{l:'פתק למחר',c:'#4B8BFF'},trade:{l:'סיכום עסקה',c:'#9B5CFF'}};
 function allConclusions(from,to,withTrades){const out=[];const inR=d=>d&&d>=from&&d<=to;
   state.meetings.forEach(m=>{
     if(m.kind==='weekly'&&inR(m.to||m.date)){Object.values(m.items||{}).forEach(v=>v&&out.push({d:m.to||m.date,s:'week',t:v}));if(m.notes)out.push({d:m.to||m.date,s:'week',t:m.notes})}
@@ -2489,8 +2496,8 @@ function allConclusions(from,to,withTrades){const out=[];const inR=d=>d&&d>=from
   if(withTrades)state.trades.forEach(t=>{const n=(t.notes||'').replace(/(למה נכנסתי|איך הרגשתי|מה קרה):\s*/g,'').trim();if(n&&inR(t.date))out.push({d:t.date,s:'trade',t:t.notes,x:(t.asset||'')+' · '+money(num(t.pnl),true)})});
   return out.sort((a,b)=>b.d.localeCompare(a.d))}
 function conclCard(kind){const R=periodRange(kind);const L=allConclusions(R.from,R.to,false);
-  return `<div class="card cc fade"><div class="card-h"><h2>המסקנות שלי · ${esc(R.label)}</h2><span class="hint">כל מה שכתבת: בפגישות, בתיקים שנמחקו ובפתקים למחר</span></div>
-    ${L.length?`<div class="stack" style="gap:8px">${L.slice(0,10).map(x=>`<div class="cc-i" style="--k:${CSRC[x.s].c}"><span class="cc-src">${CSRC[x.s].l}${x.x?' · '+esc(x.x):''}</span><div>${esc(x.t)}</div><span class="cc-d num">${fmtDate(x.d)}</span></div>`).join('')}${L.length>10?`<details><summary class="small muted" style="cursor:pointer">עוד ${L.length-10} מסקנות</summary><div class="stack" style="gap:8px;margin-top:8px">${L.slice(10).map(x=>`<div class="cc-i" style="--k:${CSRC[x.s].c}"><span class="cc-src">${CSRC[x.s].l}${x.x?' · '+esc(x.x):''}</span><div>${esc(x.t)}</div><span class="cc-d num">${fmtDate(x.d)}</span></div>`).join('')}</div></details>`:''}</div>`:'<div class="empty">עוד אין מסקנות בתקופה הזאת. הן יופיעו כאן אחרי פגישות, אחרי מחיקת תיק או אחרי פתק למחר.</div>'}
+  return `<div class="card cc fade"><div class="card-h"><h2>המסקנות שלי · ${esc(R.label)}</h2><span class="hint">כל מה שכתבת: בישיבות, בתיקים שנמחקו ובפתקים למחר</span></div>
+    ${L.length?`<div class="stack" style="gap:8px">${L.slice(0,10).map(x=>`<div class="cc-i" style="--k:${CSRC[x.s].c}"><span class="cc-src">${CSRC[x.s].l}${x.x?' · '+esc(x.x):''}</span><div>${esc(x.t)}</div><span class="cc-d num">${fmtDate(x.d)}</span></div>`).join('')}${L.length>10?`<details><summary class="small muted" style="cursor:pointer">עוד ${L.length-10} מסקנות</summary><div class="stack" style="gap:8px;margin-top:8px">${L.slice(10).map(x=>`<div class="cc-i" style="--k:${CSRC[x.s].c}"><span class="cc-src">${CSRC[x.s].l}${x.x?' · '+esc(x.x):''}</span><div>${esc(x.t)}</div><span class="cc-d num">${fmtDate(x.d)}</span></div>`).join('')}</div></details>`:''}</div>`:'<div class="empty">עוד אין מסקנות בתקופה הזאת. הן יופיעו כאן אחרי ישיבות, אחרי מחיקת תיק או אחרי פתק למחר.</div>'}
     <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn primary" data-dl-summary="${kind}">⬇ הורדת סיכום ומסקנות</button><button class="btn" data-print-brief>🖨 דף מול העיניים להדפסה</button></div></div>`}
 const DOC_CSS=`*{box-sizing:border-box}body{font-family:Rubik,Arial,sans-serif;direction:rtl;color:#141230;margin:0;padding:28px;background:#fff;line-height:1.55}h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:22px 0 8px;padding-bottom:4px;border-bottom:3px solid #FFC24A}.sub{color:#6b6890;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.t{border:1px solid #e3e0f5;border-radius:10px;padding:8px 10px}.t b{display:block;font-size:20px}.t span{font-size:12px;color:#6b6890}ul,ol{margin:0;padding-inline-start:22px}li{margin:4px 0}.it{border-inline-start:4px solid #9B5CFF;padding:6px 10px;margin:6px 0;background:#f7f5ff;border-radius:6px}.it small{display:block;color:#6b6890;font-size:11.5px}.brand{display:flex;align-items:center;gap:10px}.brand svg{width:40px;height:40px}@media print{body{padding:0}h2{break-after:avoid}.it{break-inside:avoid}}`;
 function logoSVG(){const el=document.querySelector('.logo-svg svg');return el?el.outerHTML.replace(/width="100%" height="100%"/,'width="40" height="40"'):''}
@@ -2498,9 +2505,9 @@ function summaryHTML(kind){const R=periodRange(kind);const tr=state.trades.filte
   const kn={weekly:'שבועית',monthly:'חודשית',quarterly:'רבעונית'}[kind];
   const grp=k=>L.filter(x=>x.s===k);const sec=(k,title)=>{const g=grp(k);return g.length?`<h2>${title}</h2>${g.map(x=>`<div class="it" style="border-color:${CSRC[x.s].c}"><small>${fmtDate(x.d)}${x.x?' · '+esc(x.x):''}</small>${esc(x.t).replace(/\n/g,'<br>')}</div>`).join('')}`:''};
   return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>THE EDGE · סיכום ${kn} · ${esc(R.label)}</title><style>${DOC_CSS}</style></head><body>
-  <div class="brand">${logoSVG()}<div><h1>סיכום פגישה ${kn}</h1><div class="sub">${esc(p.name||'')} · ${esc(R.label)} · הופק ב־${fmtDate(todayStr())}</div></div></div>
+  <div class="brand">${logoSVG()}<div><h1>סיכום ישיבה ${kn}</h1><div class="sub">${esc(p.name||'')} · ${esc(R.label)} · הופק ב־${fmtDate(todayStr())}</div></div></div>
   <div class="grid"><div class="t"><span>עסקאות</span><b>${st.n}</b></div><div class="t"><span>תוצאה</span><b>${money(st.pnl,true)}</b></div><div class="t"><span>לפי התכנית</span><b>${pct(st.goodPct)}</b></div><div class="t"><span>עסקאות רעות</span><b>${st.tags.bad_loss+st.tags.bad_win}</b></div></div>
-  ${sec('month','השינוי שהחלטתי עליו')}${sec('quarter','החלטות הרבעון')}${sec('week','מסקנות מהפגישות השבועיות')}${sec('acct','שיעורים מתיקים שנמחקו')}${sec('note','פתקים שכתבתי לעצמי')}${sec('trade','סיפורי העסקאות')}
+  ${sec('month','השינוי שהחלטתי עליו')}${sec('quarter','החלטות הרבעון')}${sec('week','מסקנות מהישיבות השבועיות')}${sec('acct','שיעורים מתיקים שנמחקו')}${sec('note','פתקים שכתבתי לעצמי')}${sec('trade','סיפורי העסקאות')}
   ${L.length?'':'<p>עוד אין מסקנות שמורות בתקופה הזאת.</p>'}
   <h2>הכללים שלי</h2>${p.rules.length?`<ol>${p.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<p>—</p>'}
   </body></html>`}
@@ -2842,13 +2849,13 @@ document.addEventListener('click',async e=>{
   if(t.matches('[data-ptype]')){p.type=t.dataset.ptype;render();return savePlan()}
   if(t.matches('[data-rec]')){const v=t.dataset.rec;const a=moDraft.recurring;const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);t.classList.toggle('on');return}
   if(t.matches('[data-verdict]')){moDraft.prevVerdict=t.dataset.verdict;$$('[data-verdict]').forEach(x=>x.classList.toggle('on',x===t));return}
-  if(t.matches('[data-del-meet]'))return confirmBox('למחוק את הפגישה?',()=>del('meetings',t.dataset.delMeet));
+  if(t.matches('[data-del-meet]'))return confirmBox('למחוק את הישיבה?',()=>del('meetings',t.dataset.delMeet));
   if(t.matches('#wk_save')){wkDraft.notes=$('#wk_notes').value.trim();$$('[data-wk-item]').forEach(x=>wkDraft.items[x.dataset.wkItem]=x.value.trim());
-    const m={...wkDraft};delete m._stale;m.date=m.date||todayStr();await put('meetings',m);wkDraft={_stale:true};render();return toast('הפגישה השבועית נשמרה')}
+    const m={...wkDraft};delete m._stale;m.date=m.date||todayStr();await put('meetings',m);wkDraft={_stale:true};render();return toast('הישיבה השבועית נשמרה')}
   if(t.matches('#mo_save')){moDraft.change=$('#mo_change').value.trim();if($('#mo_prevnotes'))moDraft.prevNotes=$('#mo_prevnotes').value.trim();
-    if(!moDraft.change)return toast('יש לבחור דבר אחד לשנות');await put('meetings',{...moDraft});return toast('הפגישה החודשית נשמרה')}
+    if(!moDraft.change)return toast('יש לבחור דבר אחד לשנות');await put('meetings',{...moDraft});return toast('הישיבה החודשית נשמרה')}
   if(t.matches('#q_save')){Object.assign(qDraft,{summary:$('#q_summary').value.trim(),goal:$('#q_goal').value.trim(),focus:$('#q_focus').value.trim(),copyRule:$('#q_copy').value.trim(),budget:$('#q_budget').value});
-    await put('meetings',{...qDraft});if(has(qDraft.budget)&&qDraft.q>=quarterKey(todayStr())){p.monthlyBudget=qDraft.budget;savePlan()}return toast('הפגישה הרבעונית נשמרה')}
+    await put('meetings',{...qDraft});if(has(qDraft.budget)&&qDraft.q>=quarterKey(todayStr())){p.monthlyBudget=qDraft.budget;savePlan()}return toast('הישיבה הרבעונית נשמרה')}
   if(t.matches('#copyBackup')){const data=JSON.stringify({plan:state.plan,trades:state.trades,days:state.days,meetings:state.meetings,ledger:state.ledger,accounts:state.accounts},null,1);
     try{await navigator.clipboard.writeText(data);toast('הנתונים הועתקו. אפשר להדביק בקובץ לשמירה.')}catch(err){toast('ההעתקה נחסמה בדפדפן')}}
 });
