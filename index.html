@@ -504,6 +504,7 @@ body.reg-on .fb-fab{display:none}
 .reg-logo svg{width:64px;height:64px;border-radius:18px}
 .reg h1{margin:0;font-size:34px;line-height:1.2}.reg h1 span{background:linear-gradient(90deg,#FF4FA0,#9B5CFF,#4B8BFF,#5ED3C3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
+.copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
 .reg input[type=email],.reg input[type=tel]{background:#17153A;border:1px solid #2A2654;color:#F2F2F7;border-radius:14px;padding:12px 14px;font:inherit;width:100%}
@@ -534,6 +535,7 @@ body.reg-on .fb-fab{display:none}
   </div>
 </header>
 <main id="app"><div class="empty">טוען את המערכת…</div></main>
+<div class="copyr">© 2026 THE EDGE · כל הזכויות שמורות</div>
 <div class="dock" id="dock" hidden></div>
 
 <script>
@@ -2749,7 +2751,7 @@ function viewRegister(){const r=regGet()||{};
     </div>
     <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label><label class="reg-ck"><input type="checkbox" id="rg_pilot"> אני משתתף/ת בפיילוט ומתחייב/ת לשיתוף פעולה מלא: שימוש, דיווח על באגים ומשוב</label><label class="reg-ck"><input type="checkbox" id="rg_terms"> קראתי ואני מסכים/ה ל<a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ולתנאי השימוש</a></label>
     <div class="row"><button class="btn primary xl" id="rg_go">כניסה למערכת ←</button><span class="hint" id="rg_msg"></span></div>
-    <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום. <a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ותנאי השימוש</a></p>
+    <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום. <a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ותנאי השימוש</a><br>© 2026 THE EDGE · כל הזכויות שמורות</p>
   </div></div>`}
 document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))return;e.preventDefault();e.stopPropagation();const g=id=>document.getElementById(id);
   const name=g('rg_name').value.trim(),email=g('rg_email').value.trim().toLowerCase();const msg=g('rg_msg');
