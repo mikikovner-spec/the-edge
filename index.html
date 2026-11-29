@@ -506,6 +506,7 @@ body.reg-on .fb-fab{display:none}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
 .copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
 .hnl{margin-bottom:16px;border:1px solid #FFC24A55;background:linear-gradient(135deg,rgba(255,194,74,.10),rgba(255,138,61,.05))}.hnl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hnl-g div{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px}.hnl-g b{color:#FFC24A;font-size:15px}@media(max-width:700px){.hnl-g{grid-template-columns:1fr}}
+.qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
 .reg input[type=email],.reg input[type=tel]{background:#17153A;border:1px solid #2A2654;color:#F2F2F7;border-radius:14px;padding:12px 14px;font:inherit;width:100%}
@@ -520,7 +521,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11d</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11e</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -941,7 +942,7 @@ function dayLockNote(dts){const p=state.plan;const msgs=[];
 function getDay(d){return state.days[d]||{id:d,tasks:{},readiness:null,adhered:null,reward:'',punishment:'',note:''}}
 function viewSessionBase(){
   const p=state.plan;const d=todayStr();const day=getDay(d);
-  const qs=p.quotes.length?p.quotes:[{t:'הוסיפו משפטי מוטיבציה בלשונית "התכנית שלי".',by:''}];
+  const qs=DEFAULT_QUOTES;
   if(sub.quoteIdx===null)sub.quoteIdx=(pdate(d).getTime()/86400000|0)%qs.length;
   const q=qs[sub.quoteIdx%qs.length];
   const done=p.tasks.filter(t=>day.tasks[t]).length;
@@ -1390,9 +1391,11 @@ function viewPlan(){
     <div class="card"><div class="card-h"><h3>שכר: יום בלי עסקה כי אין תרחיש</h3></div>${listEditor('rewardsNoTrade','שכר חדש')}</div>
     <div class="card"><div class="card-h"><h3>תגמול: 100 עסקאות באותה אסטרטגיה</h3></div>${listEditor('milestoneRewards','תגמול חדש')}</div>
   </div>
-  <div class="card"><div class="card-h"><h2>משפטי מוטיבציה</h2></div>
-    <div class="list-ed">${p.quotes.map((q,i)=>quoteRow(q,i)).join('')}
-    <div class="add-row" role="group" id="addQuote"><input type="text" id="q_t" placeholder="משפט חדש"><input type="text" id="q_by" placeholder="מקור (לא חובה)" style="max-width:180px"><button type="button" class="btn sm" data-addgo>הוספה</button></div></div>
+  <div class="card"><div class="card-h"><h2>משפטי מוטיבציה</h2><span class="hint">🔒 נבחרו בקפידה, ואינם ניתנים לעריכה</span></div>
+    <div class="list-ed">${DEFAULT_QUOTES.map(q=>`<div class="li"><span class="t">${esc(q.t)}${q.by?` <span class="muted small">· ${esc(q.by)}</span>`:''}</span></div>`).join('')}</div>
+    <div class="qsug"><b>יש לך משפט שמחזיק אותך?</b><div class="small muted">שלחו הצעה, ואם היא תתאים היא תתווסף לכל המשתמשים בעדכון הבא.</div>
+    <div class="add-row" role="group" id="addQuote"><input type="text" id="q_t" placeholder="המשפט שהייתי רוצה להוסיף"><input type="text" id="q_by" placeholder="מקור (לא חובה)" style="max-width:180px"><button type="button" class="btn sm" data-addgo>שליחת הצעה</button></div>
+    ${qSugGet().length?`<div class="small" style="margin-top:8px"><b>ההצעות שלי</b>${qSugGet().map(x=>`<div class="muted">⏳ ${esc(x.t)}${x.by?' · '+esc(x.by):''} <span class="small">(נשלחה לאישור)</span></div>`).join('')}</div>`:''}</div>
   </div>
   <div class="card"><div class="card-h"><h2>גיבוי</h2></div>
     <div class="row">${S.downloads?'<button class="btn" data-backup-dl>הורדת גיבוי</button>':''}<button class="btn" id="copyBackup">העתקת גיבוי</button><button class="btn" data-backup-in>שחזור מגיבוי</button></div>
@@ -2297,7 +2300,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11d';
+const APPV='26.11e';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2738,7 +2741,7 @@ async function regSend(payload){if(!EDGE_REG_URL)return false;try{const r=await 
 function regStats(){return{trades:state.trades.length,days:Object.values(state.days).filter(d=>d&&(d.adhered!==null&&d.adhered!==undefined||d.mind)).length}}
 async function regHeartbeat(){const r=regGet();if(!r||!r.email)return;
   if(r.pending){const ok=await regSend({...r.pending,...regStats()});if(ok){delete r.pending;regSet(r)}return}
-  if(r.fbPending&&r.fbPending.length){const left=[];for(const x of r.fbPending){const ok=await regSend({a:'feedback',email:r.email,name:r.name,uid:r.uid,ftype:(FB_TYPES.find(t=>t[0]===x.type)||[,''])[1],text:x.text,screen:x.view,device:regDevice(),ver:x.ver});if(!ok)left.push(x)}r.fbPending=left;regSet(r)}
+  if(r.fbPending&&r.fbPending.length){const left=[];for(const x of r.fbPending){const ok=await regSend({a:'feedback',email:r.email,name:r.name,uid:r.uid,ftype:(FB_ALL.find(t=>t[0]===x.type)||[,''])[1],text:x.text,screen:x.view,device:regDevice(),ver:x.ver});if(!ok)left.push(x)}r.fbPending=left;regSet(r)}
   const k='edge_seen_'+todayStr();try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   regSend({a:'seen',email:r.email,uid:r.uid,device:regDevice(),ver:APPV,...regStats()})}
 function viewRegister(){const r=regGet()||{};
@@ -2771,8 +2774,16 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))retur
 function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
 
+/* ============ quote suggestions ============ */
+function qSugGet(){try{return JSON.parse(localStorage.getItem('edge_qsug')||'[]')}catch(_){return []}}
+async function sendQuoteSug(t,by){const list=qSugGet();list.push({t,by,at:Date.now()});try{localStorage.setItem('edge_qsug',JSON.stringify(list.slice(-30)))}catch(_){}
+  let ok=false;const text=t+(by?' · '+by:'');
+  if(IS_STANDALONE){const r=regGet()||{};ok=await regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:'✍️ הצעה למשפט מוטיבציה',text,screen:'#plan',device:regDevice(),ver:APPV});
+    if(!ok){const r2=regGet()||{};r2.fbPending=[...(r2.fbPending||[]),{t:Date.now(),type:'quote',text,view:'#plan',ver:APPV}];regSet(r2)}}
+  else{try{diag('feedback','quote | '+text);ok=true}catch(_){}}
+  render();toast(ok?'תודה! ההצעה נשלחה לאישור ✍️':'נשמר, יישלח בחיבור הבא')}
 /* ============ feedback: הערות והארות ============ */
-const FB_TYPES=[['bug','🐞 באג'],['idea','💡 רעיון לשיפור'],['insight','✨ הארה'],['unclear','❓ לא ברור']];
+const FB_TYPES=[['bug','🐞 באג'],['idea','💡 רעיון לשיפור'],['insight','✨ הארה'],['unclear','❓ לא ברור']];const FB_ALL=[...FB_TYPES,['quote','✍️ הצעה למשפט מוטיבציה']];
 function fbGet(){try{return JSON.parse(localStorage.getItem('edge_fb')||'[]')}catch(_){return []}}
 function fbSet(a){try{localStorage.setItem('edge_fb',JSON.stringify(a.slice(-50)))}catch(_){}}
 function fbMount(){if(document.getElementById('fbFab'))return;const b=document.createElement('button');b.id='fbFab';b.className='fb-fab';b.setAttribute('aria-label','הערות והארות');b.innerHTML='💬<span>הערות</span>';b.onclick=openFeedback;document.body.appendChild(b)}
@@ -2837,7 +2848,7 @@ document.addEventListener('click',async e=>{
   if(t.matches('[data-jf]')){sub.journalFilter=t.dataset.jf;return render()}
   if(t.matches('[data-meet]')){sub.meet=t.dataset.meet;return render()}
   if(t.matches('[data-ftab]')){sub.financeTab=t.dataset.ftab;return render()}
-  if(t.matches('#nextQuote')){sub.quoteIdx=(sub.quoteIdx+1)%Math.max(1,p.quotes.length);return render()}
+  if(t.matches('#nextQuote')){sub.quoteIdx=(sub.quoteIdx+1)%DEFAULT_QUOTES.length;return render()}
   if(t.matches('[data-ics]'))return downloadICS(t.dataset.ics);
   if(t.matches('[data-task]')){const d=getDay(todayStr());const name=p.tasks[+t.dataset.task];d.tasks={...d.tasks,[name]:!d.tasks[name]};return put('days',d)}
   if(t.matches('[data-adh]')){const d={...getDay(todayStr())};const v=t.dataset.adh;const prevNo=!!d.noSetup;d.adhered=v!=='no';d.noSetup=v==='none';if(d.noSetup!==prevNo||!d.adhered)d.reward='';if(d.adhered)d.punishment='';put('days',d);if(v==='none')toast('יום של סבלנות נרשם. גם זה לפי התכנית.');else if(d.adhered)toast('יום לפי התכנית נרשם. הרצף ממשיך.');return}
@@ -2845,7 +2856,7 @@ document.addEventListener('click',async e=>{
   if(t.matches('[data-punish]')){const d={...getDay(todayStr())};d.punishment=d.punishment===t.dataset.punish?'':t.dataset.punish;return put('days',d)}
   if(t.matches('[data-rm]')){e.preventDefault();const [k,i]=t.dataset.rm.split(':');p[k].splice(+i,1);render();return savePlan()}
   if(t.matches('[data-up]')){const [k,i]=t.dataset.up.split(':');const a=p[k];[a[+i-1],a[+i]]=[a[+i],a[+i-1]];render();return savePlan()}
-  if(t.matches('[data-rmq]')){p.quotes.splice(+t.dataset.rmq,1);render();return savePlan()}
+
   if(t.matches('[data-ptype]')){p.type=t.dataset.ptype;render();return savePlan()}
   if(t.matches('[data-rec]')){const v=t.dataset.rec;const a=moDraft.recurring;const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);t.classList.toggle('on');return}
   if(t.matches('[data-verdict]')){moDraft.prevVerdict=t.dataset.verdict;$$('[data-verdict]').forEach(x=>x.classList.toggle('on',x===t));return}
@@ -2863,7 +2874,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 function formAct(f){const p=state.plan;if(!p||!f)return;const e={target:f};
   if(e.target.matches('[data-add]')){const k=e.target.dataset.add;const inp=e.target.querySelector('input');const v=inp.value.trim();if(!v)return;if(p[k].includes(v)){toast('כבר קיים ברשימה');return}p[k].push(v);inp.value='';render();const ni=$('#add_'+k);if(ni)ni.focus();Promise.resolve(savePlan()).then(r=>{if(r!==false)toast('נוסף ונשמר ✓ '+v)});return}
   if(e.target.id==='iftAdd'){const a=$('#iftA').value.trim();if(!a)return;p.ifThen=[...ifts(),{tr:$('#iftTr').value,a}];render();savePlan();return}
-  if(e.target.id==='addQuote'){const v=$('#q_t').value.trim();if(!v)return;p.quotes.push({t:v,by:$('#q_by').value.trim()});render();savePlan()}
+  if(e.target.id==='addQuote'){const v=$('#q_t').value.trim();if(!v)return;sendQuoteSug(v,$('#q_by').value.trim())}
 }
 /* sandboxed frames may block form submission, so forms are driven by click/Enter */
 document.addEventListener('submit',e=>{e.preventDefault();formAct(e.target)});
