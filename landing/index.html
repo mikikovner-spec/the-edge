@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE EDGE</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22eg%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFC24A%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF8A3D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2230%22%20fill%3D%22%231D1A42%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2222%22%20width%3D%2215%22%20height%3D%2276%22%20rx%3D%227.5%22%20fill%3D%22%23F2F2F7%22/%3E%3Cline%20x1%3D%2270%22%20y1%3D%2217%22%20x2%3D%2270%22%20y2%3D%2242%22%20stroke%3D%22%23FFC24A%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2222%22%20width%3D%2256%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22url%28%23eg%29%22/%3E%3Cline%20x1%3D%2264%22%20y1%3D%2246%22%20x2%3D%2264%22%20y2%3D%2274%22%20stroke%3D%22%23FF4FA0%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2252.5%22%20width%3D%2238%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%23FF4FA0%22/%3E%3Cline%20x1%3D%2272%22%20y1%3D%2278%22%20x2%3D%2272%22%20y2%3D%22104%22%20stroke%3D%22%235ED3C3%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2283%22%20width%3D%2256%22%20height%3D%2215%22%20rx%3D%227.5%22%20fill%3D%22%235ED3C3%22/%3E%3C/svg%3E%0A"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&family=Gveret+Levin&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: sales page, one column max 1080px: hero promise > pain > cost calculator > mechanism simulator > proof story > features with real screenshots > comparison > objections > final CTA. Single dark theme, same tokens as the app. */
+  --bg:#0A1222; --surface:#101B31; --surface-2:#15223D; --line:#243556;
+  --gold:#C9A55A; --gold-hi:#E8CF8E; --teal:#5ED3C3; --teal-soft:rgba(94,211,195,.12);
+  --ink:#ECEFF6; --muted:#8E9BB7; --good:#3DB88A; --bad:#E26461; --warn:#E3A948; --info:#6E9BE0;
+  --font-display:"Varela Round","Heebo",Arial,sans-serif;
+  --font-hand:"Gveret Levin","Varela Round",cursive;
+  --font-body:"Heebo","Arial Hebrew",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  background-image:radial-gradient(1100px 520px at 90% -5%,rgba(201,165,90,.13),transparent 60%),radial-gradient(900px 600px at 0% 8%,rgba(94,211,195,.10),transparent 60%);background-repeat:no-repeat}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);color:var(--gold-hi)}
+h3{font-size:20px;color:var(--teal)}
+p{margin:0}
+a{color:var(--teal)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid rgba(36,53,86,.6)}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--teal);margin-bottom:8px;display:block}
+.lead{color:var(--muted);font-size:18px;max-width:62ch;margin-top:10px}
+.hand{font-family:var(--font-hand)}
+.card{background:linear-gradient(180deg,var(--surface),rgba(16,27,49,.85));border:1px solid var(--line);border-radius:16px;padding:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;border:1px solid}
+.pill.good{color:var(--good);border-color:rgba(61,184,138,.45);background:rgba(61,184,138,.1)}
+.pill.bad{color:var(--bad);border-color:rgba(226,100,97,.45);background:rgba(226,100,97,.1)}
+.pill.warn{color:var(--warn);border-color:rgba(227,169,72,.45);background:rgba(227,169,72,.1)}
+.pill.info{color:var(--info);border-color:rgba(110,155,224,.45);background:rgba(110,155,224,.1)}
+.pill.teal{color:var(--teal);border-color:rgba(94,211,195,.45);background:var(--teal-soft)}
+.pill.gold{color:var(--gold-hi);border-color:rgba(201,165,90,.5);background:rgba(201,165,90,.1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--ink);background:var(--surface-2)}
+.btn.primary{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 70%,var(--teal));color:#0A1222;border-color:transparent}
+.btn:hover{filter:brightness(1.08)}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .mark{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--teal));display:grid;place-items:center;color:#0A1222;font-family:var(--font-display);font-size:28px;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--gold-hi)}
+.hero .quote{font-family:var(--font-hand);font-size:clamp(26px,3.4vw,36px);color:var(--teal);margin-top:14px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* summary */
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:28px}
+.sum .card{display:flex;gap:14px;align-items:flex-start}
+.sum .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-display);font-size:19px;color:#0A1222;background:linear-gradient(135deg,var(--gold-hi),var(--gold))}
+.sum .card:nth-child(even) .ic{background:linear-gradient(135deg,#9BE8DD,var(--teal))}
+.sum b{display:block;font-size:17px;margin-bottom:3px}
+.sum p{color:var(--muted);font-size:15px}
+
+/* rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;position:relative}
+.rh{position:relative;border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--surface)}
+.rh .when{font-family:var(--font-display);font-size:22px;color:var(--gold-hi)}
+.rh .dur{font-size:13px;color:var(--teal)}
+.rh ul{margin:10px 0 0;padding:0 18px 0 0;color:var(--muted);font-size:14.5px}
+.rh ul li{margin-bottom:4px}
+.rh:not(:last-child)::after{content:"";position:absolute;left:-12px;top:50%;width:12px;height:2px;background:linear-gradient(270deg,var(--gold),var(--teal))}
+.rh.d{border-color:rgba(201,165,90,.55)}
+.rh.q{border-color:rgba(94,211,195,.55)}
+.flowline{margin-top:14px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.flowline span b{color:var(--ink);font-weight:500}
+
+/* story */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.chap{border-radius:16px;padding:20px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.chap .m{font-size:13px;color:var(--muted)}
+.chap h3{color:var(--ink)}
+.chap .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.chap.bad{border-color:rgba(226,100,97,.45);background:linear-gradient(170deg,rgba(226,100,97,.08),var(--surface) 55%)}
+.chap.mid{border-color:rgba(201,165,90,.5);background:linear-gradient(170deg,rgba(201,165,90,.08),var(--surface) 55%)}
+.chap.good{border-color:rgba(94,211,195,.5);background:linear-gradient(170deg,var(--teal-soft),var(--surface) 55%)}
+.chap .facts{display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--muted)}
+.chap .facts b{color:var(--ink);font-weight:500}
+.bar{height:8px;border-radius:99px;background:#0C1629;border:1px solid var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px}
+.demo-note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* feature blocks */
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:start;margin-top:34px}
+.feat.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.flip .txt{order:2}
+.feat.wide{grid-template-columns:1fr}
+.txt{display:flex;flex-direction:column;gap:12px}
+.txt h3{font-size:22px}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#C9D1E3}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(201,165,90,.15);border:1px solid var(--gold);color:var(--gold-hi);font-size:13px;font-weight:700;margin-top:1px}
+.steps li b{color:var(--ink);font-weight:500}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0C1629;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(201,165,90,.08)}
+.frame .bar-top{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0E182C;border-bottom:1px solid var(--line);direction:ltr}
+.frame .bar-top i{width:9px;height:9px;border-radius:50%;background:#2A3A5C}
+.frame .bar-top span{margin-left:10px;font-size:11px;color:var(--muted);direction:rtl}
+.frame img{display:block;width:100%;height:auto;cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(4,8,16,.9);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px;cursor:zoom-out}
+.lb img{max-width:min(1600px,100%);height:auto;border-radius:12px;border:1px solid var(--gold)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.tip{border-inline-start:3px solid var(--teal);background:var(--teal-soft);padding:10px 14px;border-radius:8px;font-size:15px}
+.tip.gold{border-color:var(--gold);background:rgba(201,165,90,.08)}
+
+/* tags matrix */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;margin-top:6px;font-size:14px}
+.matrix div{padding:10px 12px;border-radius:10px;background:#0C1629;border:1px solid var(--line)}
+.matrix .h{background:transparent;border:0;color:var(--muted);text-align:center;font-size:13px}
+.matrix .r{background:transparent;border:0;color:var(--muted);display:flex;align-items:center}
+.matrix .gw{border-color:rgba(61,184,138,.5);color:var(--good)} .matrix .bw{border-color:rgba(227,169,72,.5);color:var(--warn)}
+.matrix .gl{border-color:rgba(110,155,224,.5);color:var(--info)} .matrix .bl{border-color:rgba(226,100,97,.5);color:var(--bad)}
+.matrix small{display:block;color:var(--muted);font-size:12px}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:28px}
+.ctl{display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.ctl .in{display:flex;gap:8px;align-items:center}
+.ctl input[type=number]{background:#0C1629;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);font:inherit;width:100%;direction:ltr;text-align:right}
+.ctl input[type=range]{width:100%;accent-color:var(--gold)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ro{background:#0C1629;border:1px solid var(--line);border-radius:12px;padding:12px}
+.ro span{display:block;font-size:12.5px;color:var(--muted)}
+.ro b{font-size:24px;font-variant-numeric:tabular-nums}
+.ro.hl{border-color:var(--gold)} .ro.hl b{color:var(--gold-hi)}
+.streak{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.sr{display:grid;grid-template-columns:76px 1fr 1fr;gap:10px;align-items:center;font-size:13px}
+.sr .lbl{color:var(--muted)}
+.sr .b{height:20px;border-radius:6px;background:#0C1629;border:1px solid var(--line);position:relative;overflow:hidden}
+.sr .b i{position:absolute;inset-block:0;right:0;border-radius:5px}
+.sr .b em{position:absolute;inset-block:0;left:8px;font-style:normal;font-size:12px;display:flex;align-items:center;font-variant-numeric:tabular-nums;direction:ltr}
+.sr.hd{color:var(--muted);font-size:12.5px}
+.dead{color:var(--bad);font-weight:700}
+
+/* quick start */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:26px}
+.qs .card{position:relative;padding-top:44px}
+.qs .n{position:absolute;top:14px;right:18px;font-family:var(--font-display);font-size:26px;color:var(--gold)}
+.qs b{display:block;margin-bottom:4px}
+.qs p{font-size:14.5px;color:var(--muted)}
+
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:24px}
+.faq .card b{display:block;margin-bottom:6px;color:var(--gold-hi);font-weight:500}
+.faq .card p{color:var(--muted);font-size:15px}
+footer{padding:50px 0 70px;text-align:center}
+footer .hand{font-size:clamp(28px,4vw,40px);color:var(--gold-hi)}
+footer .by{color:var(--teal);font-family:var(--font-hand);font-size:20px;margin-top:6px}
+
+@media (max-width:860px){
+  .rhythm{grid-template-columns:1fr 1fr} .rh:nth-child(2)::after{display:none}
+  .story{grid-template-columns:1fr}
+  .feat,.feat.flip,.sim{grid-template-columns:1fr} .feat.flip .txt{order:0}
+  .readout{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:520px){ .rhythm{grid-template-columns:1fr} .rh::after{display:none} .readout{grid-template-columns:1fr} section{padding:44px 0} }
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.brand .mk{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--teal));display:grid;place-items:center;color:#0A1222;font-family:var(--font-display);font-size:24px}
+.brand .wm{font-family:var(--font-display);font-size:22px;letter-spacing:.18em;direction:ltr}
+.brand .wm b{font-weight:400;background:linear-gradient(90deg,var(--gold-hi),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(38px,6.2vw,70px);line-height:1.08}
+.hero h1 .l2{display:block;background:linear-gradient(90deg,var(--teal),var(--gold-hi) 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(18px,2.2vw,22px);color:#C9D1E3;max-width:58ch;margin-top:18px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+.trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-inline-end:7px;vertical-align:middle}
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:26px}
+.pain .card{border-color:rgba(226,100,97,.28);background:linear-gradient(170deg,rgba(226,100,97,.06),var(--surface) 60%)}
+.pain .card b{display:block;font-size:17px;margin-bottom:4px}
+.pain .card p{color:var(--muted);font-size:15px}
+.punch{margin-top:28px;font-family:var(--font-hand);font-size:clamp(28px,3.8vw,42px);color:var(--gold-hi);line-height:1.25}
+.cost{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:26px}
+.costout{display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;border-color:rgba(226,100,97,.45);background:linear-gradient(170deg,rgba(226,100,97,.10),var(--surface) 65%)}
+.costout .big{font-size:clamp(44px,7vw,72px);font-weight:700;color:var(--bad);font-variant-numeric:tabular-nums;line-height:1}
+.costout .k{color:var(--muted)}
+.costout .s{font-size:17px}
+.vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:15px;overflow:hidden;border-radius:14px;border:1px solid var(--line)}
+.vs th,.vs td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.vs th{font-weight:400;font-family:var(--font-display);font-size:17px}
+.vs th.no{color:var(--bad)} .vs th.yes{color:var(--teal);background:var(--teal-soft)}
+.vs td.yes{background:rgba(94,211,195,.05);color:var(--ink)}
+.vs td.no{color:var(--muted)}
+.vs td:first-child{color:var(--muted);font-size:14px;width:22%}
+.vs tr:last-child td{border-bottom:0}
+.cta-band{margin-top:30px;border-radius:20px;padding:34px 26px;text-align:center;border:1px solid rgba(201,165,90,.5);background:radial-gradient(600px 220px at 50% 0%,rgba(201,165,90,.16),transparent 70%),radial-gradient(500px 220px at 50% 100%,rgba(94,211,195,.12),transparent 70%),var(--surface)}
+.cta-band h2{font-size:clamp(28px,4vw,42px)}
+.cta-band p{color:#C9D1E3;margin:12px auto 22px;max-width:56ch}
+.btn.xl{padding:16px 34px;font-size:18px;border-radius:14px}
+.sticky{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:none;box-shadow:0 14px 40px -10px rgba(0,0,0,.8)}
+.sticky.on{display:inline-flex}
+
+/* ===== NEON THEME ===== */
+:root{--bg:#141230;--surface:#1D1A42;--surface-2:#24214F;--line:#343062;--gold:#FFC24A;--gold-hi:#FFD27A;--teal:#5ED3C3;--teal-soft:rgba(94,211,195,.12);
+ --pink:#FF4FA0;--purple:#9B5CFF;--blue:#4B8BFF;--orange:#FF8A3D;--ink:#F2F2F7;--muted:#8A8AA0;--good:#6FD99B;--bad:#FF6B81;--info:#4B8BFF;
+ --font-display:"Rubik","Arial Hebrew",Arial,sans-serif;--font-body:"Rubik","Arial Hebrew",Arial,sans-serif;--font-hand:"Gveret Levin","Rubik",cursive}
+body{background:var(--bg);font-family:var(--font-body);background-image:radial-gradient(1000px 520px at 90% -6%,rgba(155,92,255,.16),transparent 60%),radial-gradient(900px 560px at 0% 6%,rgba(94,211,195,.09),transparent 60%),radial-gradient(800px 500px at 50% 55%,rgba(255,79,160,.05),transparent 60%)}
+h1,h2,h3{font-family:var(--font-display);font-weight:800}
+h2{color:var(--ink);font-size:clamp(30px,4.4vw,44px);line-height:1.12;font-weight:900}
+h3{color:var(--ink)}
+.hl{color:var(--gold)}
+.eyebrow{color:var(--gold);font-weight:700;font-size:16px;letter-spacing:.02em;display:block;margin-bottom:10px}
+section{border-top:1px solid #221F4A}
+.card{background:var(--surface);border:1px solid #2A2654;border-radius:20px;box-shadow:0 6px 0 #0D0B24}
+.btn{border:0;border-radius:18px;font-weight:800;background:#2D2858;color:var(--ink);box-shadow:0 6px 0 #0D0B24}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0D0B24}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--orange));color:#1A0E02;box-shadow:0 6px 0 #A0521C}
+.btn.xl{padding:18px 30px;font-size:20px;border-radius:22px}
+.dotc{width:34px;height:34px;border-radius:50%;background:var(--gold);display:inline-flex;align-items:center;justify-content:center}
+.hero{padding:56px 0 30px}
+.brand .mk{background:linear-gradient(135deg,var(--gold),var(--orange) 55%,var(--pink));box-shadow:0 4px 0 #8A3F1E;font-weight:900}
+.brand .wm b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text}
+.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.02;font-weight:900}
+.hero h1 .hl{background:none;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.swoosh{display:block;margin-top:6px}
+.hero .sub{font-size:clamp(18px,2.3vw,22px);color:#C9C9D9;max-width:56ch;line-height:1.6;margin-top:16px}.hero .sub b{color:var(--ink)}
+.hero .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:#C9C9D9;font-size:15px}
+.ticks span::before{content:"✓";color:var(--good);font-weight:900;margin-inline-end:8px}
+.pain .card{border-color:rgba(255,79,160,.22);background:linear-gradient(170deg,rgba(255,79,160,.07),var(--surface) 60%)}
+.punch{font-family:var(--font-hand);color:var(--gold)}
+.costout{border-color:rgba(255,79,160,.4);background:linear-gradient(170deg,rgba(255,79,160,.12),var(--surface) 65%)}
+.costout .big{background:linear-gradient(90deg,var(--orange),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+.ctl input[type=number]{background:#17153A;border-color:#343062}
+.ctl input[type=range]{accent-color:var(--pink)}
+.ro{background:#17153A;border-color:#343062;border-radius:14px}.ro b{font-weight:300}
+.ro.hl{border-color:var(--gold)}
+.chap{border-radius:20px;background:var(--surface);box-shadow:0 6px 0 #0D0B24}
+.chap .big{font-weight:300;font-size:40px}
+.bar{background:#2C2858;border:0}
+.num-tag{display:inline-block;font-weight:900;font-size:15px;color:#141230;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:999px;padding:3px 12px;margin-bottom:12px;margin-inline-end:10px}
+#f1 .eyebrow,#f2 .eyebrow,#f3 .eyebrow,#f4 .eyebrow,#f5 .eyebrow,#f6 .eyebrow,#f7 .eyebrow{display:inline-block}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:center;margin-top:30px}
+.feat.flip .txt{order:-1}
+.shot{margin-top:28px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.frame{border-radius:18px;border:1px solid #2E2A5A;background:#17153A;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(155,92,255,.10)}
+.frame .bar-top{background:#1A1840;border-bottom:1px solid #2D2858}
+.steps li::before{background:linear-gradient(135deg,var(--pink),var(--purple));border:0;color:#fff}
+.tip{border-inline-start:3px solid var(--teal);background:var(--teal-soft)}
+.quote-card{display:flex;flex-direction:column;gap:12px;background:var(--surface);border-radius:20px;padding:22px;box-shadow:0 6px 0 #0D0B24;border:1px solid #343062}
+.quote-card .hand{font-family:var(--font-hand);font-size:30px;color:var(--gold);line-height:1.25}
+.quote-card .small{font-size:14px;color:var(--muted)}
+.vs{border-color:#2E2A5A;border-radius:18px}
+.vs th.yes{background:linear-gradient(90deg,rgba(255,79,160,.14),rgba(155,92,255,.14));color:#fff}
+.vs td.yes{background:rgba(155,92,255,.05)}
+.faq .card b{color:var(--gold)}
+.cta-band{border-color:rgba(255,194,74,.4);background:radial-gradient(600px 240px at 50% 0%,rgba(255,194,74,.18),transparent 70%),radial-gradient(520px 240px at 50% 100%,rgba(155,92,255,.18),transparent 70%),var(--surface);box-shadow:0 8px 0 #0D0B24}
+.qs .n{color:var(--pink);font-weight:900}
+footer .hand{font-family:var(--font-hand);color:var(--gold)}
+footer .by{font-family:var(--font-display);letter-spacing:.2em;font-size:15px;color:var(--teal);direction:ltr}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(20,18,48,.96);backdrop-filter:blur(10px);border-top:1px solid #2A2654;display:none}
+.stickybar.on{display:block}
+.sb-in{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:14px}
+.sb-txt{display:flex;flex-direction:column;flex:1;line-height:1.2}.sb-txt span{font-size:12px;color:var(--muted);letter-spacing:.14em;direction:ltr;text-align:right}.sb-txt b{font-size:15px}
+.sb-in .btn{padding:14px 26px;font-size:17px}
+@media (max-width:860px){.feat{grid-template-columns:1fr}.feat.flip .txt{order:0}.duo{grid-template-columns:1fr}}
+.tagline{font-size:clamp(19px,2.6vw,26px);font-weight:700;line-height:1.45;margin:14px 0 6px;max-width:760px;color:#F2F2F7}.tagline b{color:#FFC24A}footer .tagline{text-align:center}
+.logo-svg{background:none!important;box-shadow:0 4px 0 #0D0B24!important;padding:0!important;overflow:hidden}.logo-svg svg{display:block}
+.hl-neon{background:linear-gradient(90deg,#5ED3C3 0%,#4B8BFF 35%,#9B5CFF 65%,#FF4FA0 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 18px rgba(155,92,255,.35))}
+.firms{margin-top:28px;background:linear-gradient(120deg,rgba(75,139,255,.12),rgba(155,92,255,.08));border:1px solid #4B8BFF;border-radius:24px;padding:22px}
+.firms-h{display:flex;flex-direction:column;gap:4px}.firms-h b{font-size:20px}.firms-h span{color:#a9a9c0}
+.firm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.firm-chips span{background:#17153A;border:1px solid #3a3570;border-radius:999px;padding:6px 14px;font-weight:700}.firm-chips .more{color:#8A8AA0;font-weight:500;border-style:dashed}
+.firm-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fn{display:flex;gap:12px;align-items:flex-start;background:#17153A;border:1px solid #FFC24A55;border-radius:16px;padding:14px}
+.fn-i{width:28px;height:28px;border-radius:50%;background:#FFC24A;color:#141230;display:grid;place-items:center;font-weight:900;flex:none}
+.fn b{display:block;margin-bottom:4px}.fn p{margin:0;color:#a9a9c0;font-size:15px;line-height:1.6}
+@media (max-width:760px){.firm-notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><div class="mk logo-svg"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="egm" x1="0" x2="1"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="#1D1A42"/><rect x="28" y="22" width="15" height="76" rx="7.5" fill="#F2F2F7"/><line x1="70" y1="17" x2="70" y2="42" stroke="#FFC24A" stroke-width="3.5" stroke-linecap="round"/><rect x="40" y="22" width="56" height="15" rx="7.5" fill="url(#egm)"/><line x1="64" y1="46" x2="64" y2="74" stroke="#FF4FA0" stroke-width="3.5" stroke-linecap="round"/><rect x="40" y="52.5" width="38" height="15" rx="7.5" fill="#FF4FA0"/><line x1="72" y1="78" x2="72" y2="104" stroke="#5ED3C3" stroke-width="3.5" stroke-linecap="round"/><rect x="40" y="83" width="56" height="15" rx="7.5" fill="#5ED3C3"/></svg>
+</div><div class="wm">THE <b>EDGE</b></div></div>
+    <span class="eyebrow">היתרון שלך על השוק. עכשיו בידיים שלך.</span>
+    <h1>לכולם יש אסטרטגיה.<br><span class="hl hl-neon">למעטים יש סיסטם.</span></h1>
+    <svg class="swoosh" width="300" height="16" viewBox="0 0 300 16" aria-hidden="true"><path d="M4 10 C 85 3, 210 3, 296 9" fill="none" stroke="#FFC24A" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <p class="tagline"><b>THE EDGE</b> שומר עליך מעצמך, מודד כל עסקה, ואומר לך <span class="hl">מתי בדיוק הזמן לגדול.</span></p>
+    <p class="sub">אותה אסטרטגיה מרוויחה אצל סוחר אחד ומוחקת תיק אצל אחר. <b>ההבדל הוא בסיסטם:</b> כמה מסכנים, מה עושים אחרי סטופ, ואיך לומדים מכל טעות <b>פעם אחת בלבד.</b></p>
+    <div class="row">
+      <a class="btn primary xl" href="../" target="_blank" rel="noopener">אני רוצה להתחיל
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+      <a class="btn xl" href="#cost"><span class="dotc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#141230"/></svg></span>כמה עולה לך לסחור בלי סיסטם?</a>
+    </div>
+    <div class="ticks"><span>הגדרה ראשונה ב־15 דקות</span><span>תיעוד בהקלטה, בלי לכתוב</span><span>תיק אישי, נוסטרו או שניהם</span><span>הנתונים שלך פרטיים</span></div>
+  </div>
+</header>
+
+<section id="pain">
+  <div class="wrap">
+    <span class="eyebrow">נשמע מוכר?</span>
+    <h2>הבעיה היא <span class="hl">לא האסטרטגיה</span> שלך</h2>
+    <p class="lead">רוב הסוחרים לא מפסידים כי הם לא יודעים לנתח. הם מפסידים כי ברגע האמת הם לא עושים את מה שהחליטו.</p>
+    <div class="pain">
+      <div class="card"><b>התיק נמחק תוך שבועות</b><p>שלושה הפסדים רצופים עם אותו סטופ, ונשאר מרחק של עוד שני סטופים בלבד.</p></div>
+      <div class="card"><b>"רק הפעם" הזזתי סטופ</b><p>ההפסד הקטן שתוכנן מחק שבוע שלם של עבודה.</p></div>
+      <div class="card"><b>עסקה כדי להחזיר</b><p>אחרי סטופ אחד הגיעה עסקה בלי תרחיש. ואחריה עוד אחת.</p></div>
+      <div class="card"><b>אותה טעות, כל חודש</b><p>יודעים שיש בעיה. אין נתונים שמראים מה בדיוק היא.</p></div>
+      <div class="card"><b>"אני ברווח". באמת?</b><p>אחרי תיקים, ריסטים, מנויים וקורסים, לא ברור אם המסחר מכניס או מוציא.</p></div>
+      <div class="card"><b>אין זמן לתעד</b><p>אקסל שנזנח אחרי שבועיים, ויומן שאף אחד לא קורא.</p></div>
+    </div>
+    <p class="punch">זה לא כישלון של ידע. זה כישלון של סיסטם.</p>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <span class="eyebrow">המחיר של לחכות</span>
+    <h2>כמה עולה לך לסחור <span class="hl">בלי סיסטם?</span></h2>
+    <p class="lead">הזינו את המספרים שלכם. זה רק מה שיוצא על תיקים וריסטים, עוד לפני ההפסדים עצמם.</p>
+    <div class="cost">
+      <div class="card ctl">
+        <label for="cAcc">תיקים שנמחקים בחודש<input type="number" id="cAcc" value="1" min="0" step="1"></label>
+        <label for="cPrice">מחיר תיק ($)<input type="number" id="cPrice" value="165" min="0"></label>
+        <label for="cReset">ריסטים בחודש<input type="number" id="cReset" value="1" min="0" step="1"></label>
+        <label for="cRPrice">מחיר ריסט ($)<input type="number" id="cRPrice" value="99" min="0"></label>
+      </div>
+      <div class="card costout">
+        <span class="k">בשנה, בלי סיסטם, זה יוצא</span>
+        <span class="big num" id="cYear">$0</span>
+        <span class="s" id="cLine"></span>
+        <span class="k" style="font-size:13px">בלי לספור את ההפסדים בתוך התיקים, ואת הזמן שהלך עליהם.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stop">
+  <div class="wrap">
+    <span class="eyebrow">המנגנון</span>
+    <h2>הסטופ שמתכווץ כשקשה. <span class="hl">ולכן התיק שורד.</span></h2>
+    <p class="lead">בתיק נוסטרו הסטופ הוא אחוז מהמרחק שנשאר עד מחיקה. כל הפסד מקטין את הסטופ הבא, עד שהתיק חוזר לאיזון. נסו:</p>
+    <div class="sim">
+      <div class="card ctl">
+        <label for="sStart">גודל תיק התחלתי ($)<input type="number" id="sStart" value="50000"></label>
+        <label for="sDD">הפסד מקסימלי עד מחיקה ($)<input type="number" id="sDD" value="2000"></label>
+        <label for="sPct">סיכון לעסקה: % מהמרחק שנשאר<input type="number" id="sPct" value="10" step="1"></label>
+        <label for="sFix">להשוואה: סטופ קבוע ($)<input type="number" id="sFix" value="280"></label>
+        <label for="sBal">יתרה נוכחית: <b class="num" id="sBalV" style="color:var(--gold)"></b><input type="range" id="sBal"></label>
+      </div>
+      <div class="card">
+        <div class="readout">
+          <div class="ro"><span>נשאר עד מחיקה</span><b class="num" id="rRem"></b></div>
+          <div class="ro hl"><span>סטופ לעסקה הבאה</span><b class="num" id="rStop"></b></div>
+          <div class="ro"><span>מצב</span><b id="rState" style="font-size:18px"></b></div>
+        </div>
+        <div class="streak" id="streak"></div>
+        <p class="cap" id="streakCap"></p>
+      </div>
+    </div>
+    <div class="firms">
+      <div class="firms-h"><b>חוקי חברות המימון כבר בפנים</b><span>בוחרים חברה, מסלול וגודל. היעד, הדרואדאון והמגבלה היומית נכנסים לבד, והסטופ מחושב לפיהם.</span></div>
+      <div class="firm-chips"><span>Topstep</span><span>Lucid Trading</span><span>Take Profit Trader</span><span>FTMO</span><span class="more">ועוד בהמשך</span></div>
+      <div class="firm-notes">
+        <div class="fn"><span class="fn-i">!</span><div><b>החוקים משתנים. בודקים פעם אחת מול הדשבורד.</b><p>החוקים נאספו מאתרי החברות בנובמבר 2026. חברות מימון מעדכנות חוקים לעיתים קרובות, אז אחרי המילוי האוטומטי כדאי לוודא את המספרים מול הדשבורד שלך. כל שדה ניתן לעריכה.</p></div></div>
+        <div class="fn"><span class="fn-i">!</span><div><b>דרואדאון תוך יומי: משאירים מרווח ביטחון.</b><p>המערכת מחשבת לפי התוצאה של כל עסקה, ולא רואה תנודות באמצע העסקה. בחברות שבהן הדרואדאון נגרר גם לפי רווח פתוח (תוך יומי), הרצפה בפועל יכולה להיות גבוהה ממה שמוצג. לכן תמיד משאירים מרווח.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <span class="eyebrow">הדמיה</span>
+    <h2>אותה סוחרת. אותה אסטרטגיה. <span class="hl">סיסטם אחר.</span></h2>
+    <p class="lead">כל המסכים בדף צולמו מתוך THE EDGE, עם 45 עסקאות לדוגמה. לחיצה על צילום מגדילה אותו.</p>
+    <div class="story">
+      <div class="chap bad"><span class="m">ספטמבר · 50K #1</span><h3>בלי סיסטם</h3><div class="big" style="color:var(--bad)">23 ימים</div>
+        <div class="facts"><span>סטופ קבוע של <b class="num">$280</b>, גם כשהתיק בירידה</span><span><b>8 מתוך 11</b> עסקאות היו הפסד רע</span><span>התיק נמחק: <b class="num">-$2,016</b></span></div>
+        <div class="bar"><i style="width:18%;background:linear-gradient(270deg,#FF8A3D,#FF4FA0)"></i></div><span class="m">לפי התכנית: 18%</span></div>
+      <div class="chap mid"><span class="m">אוקטובר · 50K #2</span><h3>שינוי אחד: סטופ דינמי</h3><div class="big" style="color:var(--gold)">72%</div>
+        <div class="facts"><span>בפגישה החודשית נבחר שינוי אחד בלבד</span><span><b>4 ימים בלי תרחיש</b> שקיבלו תגמול</span><span>התיק עבר הערכה ו<b>קיבל מימון</b></span></div>
+        <div class="bar"><i style="width:72%;background:linear-gradient(270deg,#FFC24A,#FF8A3D)"></i></div><span class="m">לפי התכנית: 72%</span></div>
+      <div class="chap good"><span class="m">נובמבר · חשבון ממומן</span><h3>שינוי שני: לחכות לנר</h3><div class="big" style="color:var(--teal)">89%</div>
+        <div class="facts"><span>אפס הפסדים רעים</span><span>משיכה ראשונה של <b class="num">$1,400</b></span><span>שורת רווח: <b class="num" style="color:var(--good)">+$685</b></span></div>
+        <div class="bar"><i style="width:89%;background:linear-gradient(270deg,#5ED3C3,#4B8BFF)"></i></div><span class="m">לפי התכנית: 89%</span></div>
+    </div>
+    <p class="demo-note">ההדמיה מבוססת על נתוני דוגמה שנבנו להמחשה. היא לא תוצאת מסחר אמיתית ולא הבטחה לרווח. מסחר כרוך בסיכון להפסד.</p>
+    <div class="shot"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>THE EDGE · לוח בקרה</span></div><img src="img/home.jpg" alt="לוח הבקרה: ברכה אישית, טבעות ביצוע, גרף יתרה, שעון מרחק עד מחיקה ורצף ימים"></div>
+      <p class="cap">ככה נראה הבוקר שלך: משפט אחד שאומר את האמת, שלוש טבעות ביצוע, גרף התיק, והסטופ הבא.</p></div>
+  </div>
+</section>
+
+<section id="f1">
+  <div class="wrap">
+    <span class="num-tag">01</span><span class="eyebrow">לפני המסחר</span>
+    <h2>לא פותחים פלטפורמה <span class="hl">לפני שהראש במקום</span></h2>
+    <p class="lead">פתק מעצמך מאתמול. A-game או C-game. תכניות "אם... אז..." שהחלטת עליהן כשהראש היה צלול.</p>
+    <div class="feat"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>לפני הסשן</span></div><img src="img/session_top.jpg" alt="פתק מאתמול, בחירת A B C, ותכניות אם אז"></div>
+      <div class="txt"><ol class="steps">
+        <li><span><b>פתק לעצמך של מחר</b> מחכה בבוקר במקום משפט מוטיבציה כללי.</span></li>
+        <li><span><b>A-game או C-game?</b> עשר שניות של כנות, והמערכת אומרת כמה לסכן היום.</span></li>
+        <li><span><b>"אני מרגיש/ה FOMO"</b>: לחיצה אחת באמצע הסשן, והתכנית שלך קופצת.</span></li>
+        <li><span><b>בדיקה של 60 שניות</b> לפני כל כניסה. "לא" אחד, ולא נכנסים.</span></li></ol></div></div>
+  </div>
+</section>
+
+<section id="f2">
+  <div class="wrap">
+    <span class="num-tag">02</span><span class="eyebrow">אחרי כל עסקה</span>
+    <h2>מדברים 30 שניות. <span class="hl">המערכת כותבת.</span></h2>
+    <p class="lead">אין זמן לשבת ולמלא טפסים? לוחצים על המיקרופון ומספרים מה היה. המערכת שולפת מההקלטה נכס, כיוון, אסטרטגיה, סיכון, תוצאה, הכלל שנשבר והרגש.</p>
+    <div class="feat flip"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>תיעוד בהקלטה</span></div><img src="img/voice.jpg" alt="פאנל הקלטה עם שאלות מנחות, כפתור הקלטה ותמליל"></div>
+      <div class="txt"><div class="quote-card"><span class="small">מה נאמר:</span><span class="hand">"נכנסתי בזהב לונג... הזזתי את הסטופ כי פחדתי. הפסדתי 260."</span><span class="small">מה נרשם: XAUUSD · לונג · ‎-$260 · הפסד רע · הזזת סטופ · פחד</span></div></div></div>
+  </div>
+</section>
+
+<section id="f3">
+  <div class="wrap">
+    <span class="num-tag">03</span><span class="eyebrow">בלי שיפוט עצמי</span>
+    <h2>המערכת בודקת את הכללים. <span class="hl">את רק עונה בכנות.</span></h2>
+    <p class="lead">שעות מסחר, סיכון מעל הסטופ, הפסקה אחרי הפסד, מכסות יומיות: נבדקים לבד. מה שהמערכת לא יכולה לראות, היא שואלת ב־3 שאלות כן/לא. ואז מציעה תגית.</p>
+    <div class="feat"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>בדיקה אוטומטית</span></div><img src="img/auto.jpg" alt="בדיקה אוטומטית של כללים מדידים ושאלות שיפוט"></div>
+      <div class="txt"><ol class="steps">
+        <li><span><b>ייבוא מקובץ</b> מהפלטפורמה: העסקאות נכנסות לבד לסקירת הסשן.</span></li>
+        <li><span><b>20 שניות לעסקה:</b> שאלות, רגש, אישור.</span></li>
+        <li><span><b>רווח שעקף כלל</b> הוא רווח רע. והמערכת יודעת את זה.</span></li></ol></div></div>
+    <div class="shot"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>סקירת סשן</span></div><img src="img/review.jpg" alt="כרטיסי סקירת סשן עם בדיקה אוטומטית ותגית מוצעת"></div>
+      <p class="cap">שלוש עסקאות שיובאו מקובץ. האחרונה סומנה לבד כהפסד רע: היא נכנסה 4 דקות אחרי הפסד, ואחרי שמכסת ההפסדים כבר נוצלה.</p></div>
+  </div>
+</section>
+
+<section id="f4">
+  <div class="wrap">
+    <span class="num-tag">04</span><span class="eyebrow">נקודות חולשה</span>
+    <h2>איזה כלל עולה לך <span class="hl">הכי הרבה כסף?</span></h2>
+    <p class="lead">לא "צריך יותר משמעת". מספר מדויק: הזזת סטופ עלתה 2,314$ החודש. ומה היה קורה בלי העסקאות הרעות.</p>
+    <div class="shot"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>נקודות חולשה</span></div><img src="img/leaks.jpg" alt="כרטיס הדליפה הגדולה ופסי עלות לפי כלל וסוג טעות"></div></div>
+    <div class="duo"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>רגשות והתקדמות</span></div><img src="img/emotions.jpg" alt="עמודות רגשות ותוצאה וחיצי חודשים"></div>
+      <div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>מה עובד בשבילך</span></div><img src="img/works.jpg" alt="השוואת כלים מנטליים לפי אחוז הימים לפי התכנית"></div></div>
+    <p class="cap">כל כלי מנטלי נמדד מול ההיצמדות לתכנית. כל סוחרת מגלה מה עובד דווקא אצלה.</p>
+  </div>
+</section>
+
+<section id="f5">
+  <div class="wrap">
+    <span class="num-tag">05</span><span class="eyebrow">צמיחה</span>
+    <h2>מתי לגדול? <span class="hl">כשהנתונים אומרים.</span></h2>
+    <p class="lead">חמש רמות, מהישרדות ועד עסק. כל רמה נפתחת לפי קריטריונים שקבעת מראש. ואם הנתונים מתקלקלים, המערכת אומרת לרדת הילוך.</p>
+    <div class="shot"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>סולם הצמיחה</span></div><img src="img/growth.jpg" alt="סולם חמש רמות ותנאים לרמה הבאה"></div></div>
+  </div>
+</section>
+
+<section id="f6">
+  <div class="wrap">
+    <span class="num-tag">06</span><span class="eyebrow">שבוע · חודש · רבעון</span>
+    <h2>כל טעות קורית <span class="hl">פעם אחת.</span> לא שתים־עשרה.</h2>
+    <p class="lead">שבועי: רק לרשום. חודשי: משנים דבר אחד, ובודקים בחודש הבא אם עבד. רבעוני: חזון ותקציב.</p>
+    <div class="feat flip"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>פגישה חודשית</span></div><img src="img/monthly.jpg" alt="פגישה חודשית עם בדיקת השינוי הקודם ובחירת שינוי חדש"></div>
+      <div class="txt"><ol class="steps"><li><span>מסמנים את <b>המסקנה שחזרה</b>.</span></li><li><span>כותבים <b>שינוי אחד בלבד</b>.</span></li><li><span>בחודש הבא: <b>זה עבד?</b></span></li></ol>
+        <div class="tip">כל פגישה נכנסת ליומן Google או ליומן של הטלפון, בלחיצה אחת.</div></div></div>
+  </div>
+</section>
+
+<section id="f7">
+  <div class="wrap">
+    <span class="num-tag">07</span><span class="eyebrow">הכסף האמיתי</span>
+    <h2>הרווח על המסך <span class="hl">הוא לא הרווח בבנק</span></h2>
+    <p class="lead">דוח רווח והפסד חודשי, משפך תיקים מקנייה ועד משיכה, והתשובה לשאלה: שווה לקנות עוד תיק?</p>
+    <div class="shot"><div class="frame"><div class="bar-top"><i></i><i></i><i></i><span>דוח עסקי</span></div><img src="img/business.jpg" alt="משפך תיקים וכמה החזיר כל תיק בממוצע"></div></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <span class="eyebrow">ההבדל</span>
+    <h2>סוחר עם אסטרטגיה <span class="hl">מול סוחר עם סיסטם</span></h2>
+    <div style="overflow-x:auto"><table class="vs">
+      <thead><tr><th></th><th class="no">רק אסטרטגיה</th><th class="yes">THE EDGE</th></tr></thead>
+      <tbody>
+        <tr><td>גודל הסטופ</td><td class="no">קבוע, או לפי תחושה</td><td class="yes">מחושב, וקטן לבד אחרי הפסדים</td></tr>
+        <tr><td>אחרי סטופ</td><td class="no">עסקה "כדי להחזיר"</td><td class="yes">טיימר עצירה והתכנית שלך קופצת</td></tr>
+        <tr><td>תיעוד</td><td class="no">אקסל שנזנח</td><td class="yes">30 שניות הקלטה, או ייבוא מקובץ</td></tr>
+        <tr><td>שיפוט עסקה</td><td class="no">"היה בסדר"</td><td class="yes">כללים נבדקים לבד, ותגית מוצעת</td></tr>
+        <tr><td>טעויות</td><td class="no">משנים הכל אחרי שבוע רע</td><td class="yes">שינוי אחד בחודש, ובדיקה אם עבד</td></tr>
+        <tr><td>מנטליות</td><td class="no">משפט על הקיר</td><td class="yes">A/C-game, אם... אז..., מה עובד בשבילך</td></tr>
+        <tr><td>מתי לגדול</td><td class="no">כשמרגישים ביטחון</td><td class="yes">כשהקריטריונים מתקיימים</td></tr>
+        <tr><td>כסף</td><td class="no">"נראה לי שאני ברווח"</td><td class="yes">שורת רווח אחרי כל ההוצאות</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">אבל…</span>
+    <h2>מה שבטח <span class="hl">עובר לך בראש</span></h2>
+    <div class="faq">
+      <div class="card"><b>"יש לי כבר יומן מסחר"</b><p>יומן אומר מה קרה. THE EDGE אומר מה לעשות עכשיו: כמה לסכן, מתי לעצור, איזה כלל עולה לך כסף ומתי לגדול.</p></div>
+      <div class="card"><b>"אין לי זמן לתעד"</b><p>30 שניות הקלטה אחרי עסקה, או ייבוא מקובץ וסקירה של 20 שניות.</p></div>
+      <div class="card"><b>"אני סוחר/ת מנוסה"</b><p>דווקא מנוסים יודעים שהטעות כמעט אף פעם לא בניתוח. היא בביצוע. וביצוע מודדים.</p></div>
+      <div class="card"><b>"החוקים של החברה שלי בפנים?"</b><p>Topstep, Lucid, Take Profit Trader ו־FTMO נטענים בלחיצה. לכל חברה אחרת מזינים את המספרים ידנית פעם אחת. ובכל מקרה כדאי לוודא מול הדשבורד, כי החברות מעדכנות חוקים.</p></div>
+      <div class="card"><b>"ומה עם הפרטיות?"</b><p>כל סוחר רואה רק את הנתונים שלו. גם מי ששיתף את המערכת לא רואה אותם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="border-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <span class="eyebrow">העסקה הבאה שלך כבר בדרך</span>
+      <h2>השאלה היא אם היא <span class="hl">תיכנס עם סיסטם.</span></h2>
+      <p>כל יום בלי סיסטם הוא עוד יום שבו אותן טעויות עולות לך באותו כסף. 15 דקות של הגדרה, ומחר בבוקר כבר נפתח סשן עם THE EDGE.</p>
+      <a class="btn primary xl" href="../" target="_blank" rel="noopener">אני רוצה להתחיל</a>
+      <div class="qs">
+        <div class="card"><span class="n">1</span><b>פותחים תכנית</b><p>שם וסוג תיק.</p></div>
+        <div class="card"><span class="n">2</span><b>כותבים כללים</b><p>סיכון, מגבלות, אם... אז...</p></div>
+        <div class="card"><span class="n">3</span><b>מוסיפים תיק</b><p>והסטופ מחושב.</p></div>
+        <div class="card"><span class="n">4</span><b>קובעים פגישות</b><p>ישר ליומן.</p></div>
+        <div class="card"><span class="n">5</span><b>סשן ראשון</b><p>עם סיסטם.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="hand">לכולם יש אסטרטגיה. למעטים יש סיסטם.</div>
+    <p class="tagline" style="margin:10px auto 0"><b>THE EDGE</b> שומר עליך מעצמך, מודד כל עסקה, ואומר לך <span class="hl">מתי בדיוק הזמן לגדול.</span></p>
+    <div class="by">THE EDGE</div>
+    <p class="demo-note" style="max-width:640px;margin:22px auto 0">THE EDGE הוא כלי לתכנון, תיעוד ומשמעת. הוא לא ייעוץ השקעות ולא מבטיח רווח. מסחר במכשירים ממונפים כרוך בסיכון גבוה להפסד.</p>
+  </div>
+</footer>
+<div class="stickybar" id="sticky"><div class="wrap sb-in"><div class="sb-txt"><span>THE EDGE</span><b>לכולם יש אסטרטגיה. למעטים יש סיסטם.</b></div><a class="btn primary" href="../" target="_blank" rel="noopener">להתחלה</a></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function sim(){
+  const start=+$('sStart').value||0,dd=+$('sDD').value||0,pct=(+$('sPct').value||0)/100,fix=+$('sFix').value||0;
+  const r=$('sBal');r.min=start-dd;r.max=start+dd;r.step=Math.max(10,Math.round(dd/100));
+  if(!r.dataset.init||r.dataset.s!==String(start)+'/'+dd){r.value=start;r.dataset.init=1;r.dataset.s=String(start)+'/'+dd}
+  const bal=+r.value;$('sBalV').textContent=fmt(bal);
+  const floor=start-dd,rem=Math.max(0,bal-floor),stop=Math.min(rem,dd)*pct;
+  $('rRem').textContent=fmt(rem);$('rStop').textContent=fmt(stop);
+  const st=$('rState');
+  if(rem<=0){st.textContent='התיק נמחק';st.style.color='var(--bad)'}
+  else if(bal<start){st.textContent='התאוששות';st.style.color='var(--warn)'}
+  else{st.textContent='סטופ מלא';st.style.color='var(--good)'}
+  // streak comparison from the current balance
+  let html='<div class="sr hd"><span></span><span>סטופ קבוע '+fmt(fix)+'</span><span>סטופ דינמי '+Math.round(pct*100)+'%</span></div>';
+  let rf=Math.min(rem,dd),rd=Math.min(rem,dd),deadAt=null;const base=Math.min(rem,dd)||1;
+  for(let n=1;n<=10;n++){
+    rf=Math.max(0,rf-fix);rd=rd*(1-pct);
+    if(rf===0&&deadAt===null)deadAt=n;
+    html+=`<div class="sr"><span class="lbl">${n} הפסדים</span>
+      <div class="b"><i style="width:${rf/base*100}%;background:${rf?'linear-gradient(270deg,var(--bad),#f08a87)':'transparent'}"></i><em class="${rf?'':'dead'}">${rf?fmt(rf):'נמחק'}</em></div>
+      <div class="b"><i style="width:${rd/base*100}%;background:linear-gradient(270deg,var(--gold-hi),var(--teal))"></i><em>${fmt(rd)}</em></div></div>`;
+  }
+  $('streak').innerHTML=html;
+  $('streakCap').textContent=fix>0?(deadAt?`${deadAt} הפסדים ברצף. זה כל מה שצריך כדי למחוק תיק עם סטופ קבוע. עם הסטופ של THE EDGE, גם אחרי 10 הפסדים ברצף עדיין נשארים ${fmt(rd)} עד מחיקה.`:`הסטופ הקבוע קטן מספיק כדי לשרוד 10 הפסדים כאן. עם סטופ דינמי נשארים ${fmt(rd)}.`):'';
+}
+['sStart','sDD','sPct','sFix','sBal'].forEach(id=>$(id).addEventListener('input',sim));
+sim();
+document.querySelectorAll('.frame img').forEach(im=>im.addEventListener('click',()=>{const d=document.createElement('div');d.className='lb';d.innerHTML='<img alt="">';d.firstChild.src=im.src;d.firstChild.alt=im.alt;d.onclick=()=>d.remove();document.body.appendChild(d)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.lb').forEach(x=>x.remove())});
+
+function cost(){const a=+$('cAcc').value||0,p=+$('cPrice').value||0,r=+$('cReset').value||0,rp=+$('cRPrice').value||0;
+  const m=a*p+r*rp,y=m*12;$('cYear').textContent=fmt(y);
+  $('cLine').innerHTML=m?`כלומר <b class="num">${fmt(m)}</b> בכל חודש. כל שנה בלי סיסטם היא עוד <b class="num">${Math.round(a*12)}</b> תיקים שנמחקו.`:'אם אין תיקים שנמחקים, מצוין. THE EDGE עוזר לשמור על זה.';}
+['cAcc','cPrice','cReset','cRPrice'].forEach(id=>$(id).addEventListener('input',cost));cost();
+const st=$('sticky'),hero=document.querySelector('.hero'),fin=document.querySelector('#start');
+function stick(){const h=hero.getBoundingClientRect().bottom<0,f=fin.getBoundingClientRect().top<innerHeight;st.classList.toggle('on',h&&!f)}
+addEventListener('scroll',stick,{passive:true});stick();
+</script>
+</body>
+</html>
