@@ -2738,13 +2738,13 @@ function viewRegister(){const r=regGet()||{};
       <label class="f">סוג המסחר<select id="rg_kind"><option value="">בחירה…</option><option>תיק אישי</option><option>נוסטרו (חברות מימון)</option><option>גם וגם</option></select></label>
       <label class="f">איך הגעת אלינו?<select id="rg_src"><option value="">בחירה…</option><option>אינסטגרם</option><option>חבר/ה המליצו</option><option>קבוצת וואטסאפ</option><option>קורס / מנטור</option><option>אחר</option></select></label>
     </div>
-    <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label>
+    <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label><label class="reg-ck"><input type="checkbox" id="rg_terms"> קראתי ואני מסכים/ה ל<a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ולתנאי השימוש</a></label>
     <div class="row"><button class="btn primary xl" id="rg_go">כניסה למערכת ←</button><span class="hint" id="rg_msg"></span></div>
-    <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום.</p>
+    <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום. <a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ותנאי השימוש</a></p>
   </div></div>`}
 document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))return;e.preventDefault();e.stopPropagation();const g=id=>document.getElementById(id);
   const name=g('rg_name').value.trim(),email=g('rg_email').value.trim().toLowerCase();const msg=g('rg_msg');
-  if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}
+  if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}if(!g('rg_terms').checked){msg.textContent='צריך לאשר את מדיניות הפרטיות';return}
   const old=regGet()||{};const uid=old.uid||uid_();
   const payload={a:'register',uid,email,name,phone:g('rg_phone').value.trim(),exp:g('rg_exp').value,kind:g('rg_kind').value,source:g('rg_src').value,consent:g('rg_consent').checked,device:regDevice(),ver:APPV,...regStats()};
   g('rg_go').disabled=true;msg.textContent='רגע…';const ok=await regSend(payload);

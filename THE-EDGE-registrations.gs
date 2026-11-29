@@ -1,24 +1,40 @@
 /**
  * THE EDGE · רישום משתמשים
- * מדביקים את הקוד הזה ב-Apps Script של גיליון Google חדש, ומפרסמים כ-Web app.
- * יוצר לבד שני גיליונות: "משתמשים" (שורה אחת לכל משתמש) ו"כניסות" (שורה לכל כניסה).
+ * 1. מדביקים את הקוד ב-Apps Script של גיליון Google.
+ * 2. מריצים פעם אחת את הפונקציה setup (בוחרים אותה למעלה ולוחצים "הפעלה") ומאשרים הרשאות.
+ * 3. פריסה ← פריסה חדשה ← Web app ← Who has access: Anyone.
  */
+const SITE = 'https://mikikovner-spec.github.io/the-edge/';
+const TRIAL_DAYS = 30;
+const INACTIVE_DAYS = 7;
 const USERS = 'משתמשים';
 const VISITS = 'כניסות';
-const HEAD = ['מייל','שם','טלפון','ניסיון','סוג מסחר','חברות מימון','איך הגיעה','מאשרת עדכונים','נרשמה','כניסה אחרונה','מספר כניסות','ימים פעילים','יום פעיל אחרון','מכשיר','גרסה','עסקאות ביומן','ימים עם סיכום','מזהה'];
+const HEAD = ['מייל','שם','טלפון','ניסיון','סוג מסחר','חברות מימון','איך הגיעה','מאשר/ת עדכונים','נרשמ/ה','כניסה אחרונה','מספר כניסות','ימים פעילים','יום פעיל אחרון','מכשיר','גרסה','עסקאות ביומן','ימים עם סיכום','מזהה','סוף תקופת ניסיון','סטטוס','מייל ברוכים הבאים'];
+const C = {}; HEAD.forEach(function (h, i) { C[h] = i; });
 
 function sh_(name, head) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName(name);
-  if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.setRightToLeft(true); s.getRange(1,1,1,head.length).setFontWeight('bold'); }
+  if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); s.setRightToLeft(true); s.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#1D1A42').setFontColor('#FFFFFF'); }
   return s;
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function day_(d) { return Utilities.formatDate(d, 'Asia/Jerusalem', 'yyyy-MM-dd'); }
 function findRow_(s, email) {
   const n = s.getLastRow(); if (n < 2) return -1;
   const vals = s.getRange(2, 1, n - 1, 1).getValues();
   for (let i = 0; i < vals.length; i++) if (String(vals[i][0]).toLowerCase() === email) return i + 2;
   return -1;
+}
+function status_(row, now) {
+  const last = row[C['כניסה אחרונה']] instanceof Date ? row[C['כניסה אחרונה']] : new Date(row[C['כניסה אחרונה']] || now);
+  const end = row[C['סוף תקופת ניסיון']] instanceof Date ? row[C['סוף תקופת ניסיון']] : new Date(row[C['סוף תקופת ניסיון']] || now);
+  const idle = Math.floor((now - last) / 86400000);
+  const left = Math.ceil((end - now) / 86400000);
+  if (left < 0) return 'ניסיון הסתיים';
+  if (idle >= INACTIVE_DAYS) return 'לא נכנס/ה ' + idle + ' ימים';
+  if (left <= 5) return 'ניסיון נגמר בעוד ' + left + ' ימים';
+  return 'פעיל/ה';
 }
 function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -26,29 +42,69 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents || '{}');
     const email = String(d.email || '').trim().toLowerCase();
     if (!email || email.indexOf('@') < 1) return out_({ ok: false, err: 'email' });
-    const s = sh_(USERS, HEAD), v = sh_(VISITS, ['זמן','מייל','מכשיר','גרסה']);
-    const now = new Date(), today = Utilities.formatDate(now, 'Asia/Jerusalem', 'yyyy-MM-dd');
-    let r = findRow_(s, email);
+    const s = sh_(USERS, HEAD), v = sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']);
+    const now = new Date(), today = day_(now);
+    let r = findRow_(s, email), isNew = false;
+    let row;
     if (r < 0) {
-      s.appendRow([email, d.name||'', d.phone||'', d.exp||'', d.kind||'', d.firms||'', d.source||'', d.consent?'כן':'לא', now, now, 1, 1, today, d.device||'', d.ver||'', d.trades||0, d.days||0, d.uid||'']);
-      r = s.getLastRow();
+      isNew = true;
+      row = HEAD.map(function () { return ''; });
+      row[C['מייל']] = email; row[C['נרשמ/ה']] = now; row[C['מספר כניסות']] = 1; row[C['ימים פעילים']] = 1; row[C['יום פעיל אחרון']] = today;
+      row[C['סוף תקופת ניסיון']] = new Date(now.getTime() + TRIAL_DAYS * 86400000);
     } else {
-      const row = s.getRange(r, 1, 1, HEAD.length).getValues()[0];
-      if (d.a === 'register') { // update profile fields if sent again
-        ['name','phone','exp','kind','firms','source'].forEach(function(k, i){ if (d[k]) row[i+1] = d[k]; });
-        if (typeof d.consent === 'boolean') row[7] = d.consent ? 'כן' : 'לא';
-      }
-      row[9] = now; row[10] = Number(row[10] || 0) + 1;
-      const lastDay = row[12] instanceof Date ? Utilities.formatDate(row[12], 'Asia/Jerusalem', 'yyyy-MM-dd') : String(row[12] || '');
-      if (lastDay !== today) { row[11] = Number(row[11] || 0) + 1; row[12] = today; }
-      if (d.device) row[13] = d.device; if (d.ver) row[14] = d.ver;
-      if (d.trades != null) row[15] = d.trades; if (d.days != null) row[16] = d.days;
-      s.getRange(r, 1, 1, HEAD.length).setValues([row]);
+      row = s.getRange(r, 1, 1, HEAD.length).getValues()[0];
+      row[C['מספר כניסות']] = Number(row[C['מספר כניסות']] || 0) + 1;
+      const lastDay = row[C['יום פעיל אחרון']] instanceof Date ? day_(row[C['יום פעיל אחרון']]) : String(row[C['יום פעיל אחרון']] || '');
+      if (lastDay !== today) { row[C['ימים פעילים']] = Number(row[C['ימים פעילים']] || 0) + 1; row[C['יום פעיל אחרון']] = today; }
     }
+    if (d.a === 'register' || isNew) {
+      if (d.name) row[C['שם']] = d.name; if (d.phone) row[C['טלפון']] = d.phone; if (d.exp) row[C['ניסיון']] = d.exp;
+      if (d.kind) row[C['סוג מסחר']] = d.kind; if (d.firms) row[C['חברות מימון']] = d.firms; if (d.source) row[C['איך הגיעה']] = d.source;
+      if (typeof d.consent === 'boolean') row[C['מאשר/ת עדכונים']] = d.consent ? 'כן' : 'לא';
+      if (d.uid) row[C['מזהה']] = d.uid;
+    }
+    row[C['כניסה אחרונה']] = now;
+    if (d.device) row[C['מכשיר']] = d.device; if (d.ver) row[C['גרסה']] = d.ver;
+    if (d.trades != null) row[C['עסקאות ביומן']] = d.trades; if (d.days != null) row[C['ימים עם סיכום']] = d.days;
+    row[C['סטטוס']] = status_(row, now);
+    if (!row[C['מייל ברוכים הבאים']]) { try { sendWelcome_(email, row[C['שם']]); row[C['מייל ברוכים הבאים']] = now; } catch (err) { row[C['מייל ברוכים הבאים']] = ''; } }
+    if (isNew) { s.appendRow(row); r = s.getLastRow(); } else s.getRange(r, 1, 1, HEAD.length).setValues([row]);
+    color_(s, r, row[C['סטטוס']]);
     v.appendRow([now, email, d.device || '', d.ver || '']);
-    return out_({ ok: true });
+    return out_({ ok: true, isNew: isNew });
   } catch (err) {
     return out_({ ok: false, err: String(err) });
   } finally { lock.releaseLock(); }
 }
 function doGet() { return out_({ ok: true, app: 'THE EDGE' }); }
+
+function color_(s, r, st) {
+  const bg = st.indexOf('לא נכנס') === 0 ? '#ffe0e6' : st.indexOf('ניסיון נגמר') === 0 ? '#fff3d6' : st === 'ניסיון הסתיים' ? '#eeeeee' : '#e3f7f3';
+  s.getRange(r, 1, 1, HEAD.length).setBackground(bg);
+}
+/** רץ כל בוקר: מעדכן סטטוס לכל המשתמשים וצובע מי שלא נכנס/ה 7 ימים */
+function dailyCheck() {
+  const s = sh_(USERS, HEAD), n = s.getLastRow(); if (n < 2) return;
+  const now = new Date(), data = s.getRange(2, 1, n - 1, HEAD.length).getValues();
+  data.forEach(function (row, i) { row[C['סטטוס']] = status_(row, now); s.getRange(i + 2, C['סטטוס'] + 1).setValue(row[C['סטטוס']]); color_(s, i + 2, row[C['סטטוס']]); });
+}
+/** מריצים פעם אחת: יוצר את הגיליונות ואת הבדיקה היומית */
+function setup() {
+  sh_(USERS, HEAD); sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']);
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'dailyCheck') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('dailyCheck').timeBased().atHour(8).everyDays(1).inTimezone('Asia/Jerusalem').create();
+  MailApp.getRemainingDailyQuota();
+}
+function sendWelcome_(email, name) {
+  const first = String(name || '').split(' ')[0] || '';
+  const html = '<div dir="rtl" style="font-family:Arial,sans-serif;background:#141230;color:#F2F2F7;padding:28px;border-radius:18px;max-width:560px;margin:auto">'
+    + '<div style="color:#FFC24A;font-weight:bold">היתרון שלך על השוק. עכשיו בידיים שלך.</div>'
+    + '<h1 style="font-size:26px;margin:10px 0">' + (first ? first + ', ' : '') + 'ברוכים הבאים ל־THE EDGE</h1>'
+    + '<p style="color:#c9c9d8;line-height:1.7">נרשמת לפיילוט של THE EDGE: המערכת ששומרת עליך מעצמך, מודדת כל עסקה ואומרת לך מתי בדיוק הזמן לגדול. יש לך 30 ימי שימוש מלא בחינם.</p>'
+    + '<p style="line-height:1.7"><b>איך מתחילים:</b><br>1. בונים תכנית (כ־10 דקות)<br>2. מוסיפים תיק, ובנוסטרו בוחרים חברת מימון<br>3. בכל יום מסחר: פותחים סשן, ובבוקר 3 דקות בלשונית "מנטליות"</p>'
+    + '<p style="margin:22px 0"><a href="' + SITE + '" style="background:#FFC24A;color:#141230;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:bold">כניסה למערכת</a></p>'
+    + '<p style="line-height:1.9"><a href="' + SITE + 'welcome/" style="color:#5ED3C3">הקונספט של הפיילוט ומדיניות הפרטיות</a><br><a href="' + SITE + 'landing/" style="color:#5ED3C3">ההסבר המלא על המערכת</a></p>'
+    + '<p style="color:#a9a9c0;font-size:13px;line-height:1.6">יש הערה, באג או שאלה? פשוט עונים למייל הזה.<br>הפרטים שלך נשמרים אצלנו בלבד ולא מועברים לאף אחד. תוכן היומן שלך נשאר רק במכשיר שלך. כדי להסיר את הפרטים או להפסיק לקבל מיילים, עונים למייל ומבקשים.</p>'
+    + '<p style="color:#8A8AA0;font-size:12px">THE EDGE · לכולם יש אסטרטגיה. למעטים יש סיסטם.</p></div>';
+  MailApp.sendEmail({ to: email, subject: 'ברוכים הבאים ל־THE EDGE · מתחילים את הפיילוט', htmlBody: html, name: 'THE EDGE' });
+}
