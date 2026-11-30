@@ -48,6 +48,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents || '{}');
     const email = String(d.email || '').trim().toLowerCase();
     if (d.a === 'feedback') return feedback_(d, email);
+    if (SYNC_ACTIONS.indexOf(d.a) >= 0) return sync_(d, email);
     if (!email || email.indexOf('@') < 1) return out_({ ok: false, err: 'email' });
     const s = sh_(USERS, HEAD), v = sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']);
     const now = new Date(), today = day_(now);
@@ -90,6 +91,70 @@ function feedback_(d, email) {
   try { MailApp.sendEmail({ to: OWNER, subject: 'THE EDGE · ' + (d.ftype || 'הערה') + ' מ' + (d.name || email || 'משתמש/ת'), htmlBody: '<div dir="rtl" style="font-family:Arial">' + '<b>' + (d.ftype || '') + '</b> · ' + (d.name || '') + ' (' + email + ')<br>מסך: ' + (d.screen || '') + '<p style="white-space:pre-wrap">' + String(d.text || '').replace(/</g, '&lt;') + '</p></div>', name: 'THE EDGE' }); } catch (e) {}
   return out_({ ok: true });
 }
+
+/* ============ סנכרון בין מכשירים (מוצפן בצד המשתמש/ת) ============ */
+// הנתונים מגיעים לכאן כבר מוצפנים בסיסמת היומן של המשתמש/ת. אי אפשר לקרוא אותם כאן.
+const SYNC_ACTIONS = ['otp', 'verify', 'pull', 'push'];
+const SYNC_FOLDER = 'THE EDGE · סנכרון מוצפן';
+function hash_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s)).replace(/=+$/, ''); }
+function folder_() { const it = DriveApp.getFoldersByName(SYNC_FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(SYNC_FOLDER); }
+function file_(email, create) {
+  const name = hash_('edge|' + email).slice(0, 24) + '.edge', f = folder_(), it = f.getFilesByName(name);
+  if (it.hasNext()) return it.next();
+  return create ? f.createFile(name, '{}', MimeType.PLAIN_TEXT) : null;
+}
+function readFile_(file) { try { return JSON.parse(file.getBlob().getDataAsString() || '{}'); } catch (e) { return {}; } }
+function token_(email, create) {
+  const p = PropertiesService.getScriptProperties(), k = 'tok_' + hash_(email).slice(0, 30);
+  let t = p.getProperty(k);
+  if (!t && create) { t = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); p.setProperty(k, t); }
+  return t;
+}
+function sync_(d, email) {
+  if (!email || email.indexOf('@') < 1) return out_({ ok: false, err: 'email' });
+  const cache = CacheService.getScriptCache();
+  if (d.a === 'otp') {
+    const s = sh_(USERS, HEAD), r = findRow_(s, email);
+    if (r < 0) return out_({ ok: false, err: 'notreg' });
+    const nk = 'otpn_' + email, n = Number(cache.get(nk) || 0);
+    if (n >= 5) return out_({ ok: false, err: 'rate' });
+    cache.put(nk, String(n + 1), 1800);
+    const code = ('000000' + Math.floor(Math.random() * 1000000)).slice(-6);
+    cache.put('otp_' + email, code, 600); cache.remove('otpa_' + email);
+    MailApp.sendEmail({ to: email, subject: 'THE EDGE · קוד כניסה: ' + code, name: 'THE EDGE',
+      htmlBody: '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.7">הקוד שלך לחיבור המכשיר ל-THE EDGE:<div style="font-size:34px;font-weight:bold;letter-spacing:8px;margin:14px 0;color:#1D1A42">' + code + '</div>הקוד בתוקף ל-10 דקות. לא ביקשת קוד? אפשר להתעלם מהמייל הזה.</div>' });
+    return out_({ ok: true });
+  }
+  if (d.a === 'verify') {
+    const ak = 'otpa_' + email, a = Number(cache.get(ak) || 0);
+    if (a >= 5) return out_({ ok: false, err: 'tries' });
+    const code = cache.get('otp_' + email);
+    if (!code || String(d.code || '').trim() !== code) { cache.put(ak, String(a + 1), 600); return out_({ ok: false, err: code ? 'code' : 'expired' }); }
+    cache.remove('otp_' + email); cache.remove(ak);
+    const s = sh_(USERS, HEAD), r = findRow_(s, email);
+    const name = r > 0 ? s.getRange(r, C['שם'] + 1).getValue() : '';
+    const f = file_(email, false), cur = f ? readFile_(f) : {};
+    return out_({ ok: true, token: token_(email, true), hasData: !!cur.blob, ts: cur.ts || 0, name: name });
+  }
+  const tok = token_(email, false);
+  if (!tok || d.token !== tok) return out_({ ok: false, err: 'auth' });
+  if (d.a === 'pull') {
+    const f = file_(email, false); if (!f) return out_({ ok: true, ts: 0 });
+    const cur = readFile_(f);
+    if (d.since && Number(d.since) === Number(cur.ts)) return out_({ ok: true, ts: cur.ts, same: true });
+    return out_({ ok: true, ts: cur.ts || 0, blob: cur.blob || '' });
+  }
+  if (d.a === 'push') {
+    if (!d.blob || String(d.blob).length > 40000000) return out_({ ok: false, err: 'size' });
+    const f = file_(email, true), cur = readFile_(f);
+    if (!d.force && cur.ts && Number(d.base) !== Number(cur.ts)) return out_({ ok: false, conflict: true, ts: cur.ts, blob: cur.blob });
+    const ts = Math.max(Date.now(), Number(cur.ts || 0) + 1);
+    f.setContent(JSON.stringify({ ts: ts, dev: d.device || '', blob: d.blob }));
+    return out_({ ok: true, ts: ts });
+  }
+  return out_({ ok: false, err: 'action' });
+}
+
 function doGet() { return out_({ ok: true, app: 'THE EDGE' }); }
 
 function color_(s, r, st) {
@@ -104,7 +169,7 @@ function dailyCheck() {
 }
 /** מריצים פעם אחת: יוצר את הגיליונות ואת הבדיקה היומית */
 function setup() {
-  sh_(USERS, HEAD); sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']); sh_(FEEDBACK, FB_HEAD);
+  sh_(USERS, HEAD); sh_(VISITS, ['זמן', 'מייל', 'מכשיר', 'גרסה']); sh_(FEEDBACK, FB_HEAD); folder_();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'dailyCheck') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('dailyCheck').timeBased().atHour(8).everyDays(1).inTimezone('Asia/Jerusalem').create();
   MailApp.getRemainingDailyQuota();

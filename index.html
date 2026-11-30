@@ -512,6 +512,7 @@ body.reg-on .fb-fab{display:none}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
 .copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
 .hnl{margin-bottom:16px;border:1px solid #FFC24A55;background:linear-gradient(135deg,rgba(255,194,74,.10),rgba(255,138,61,.05))}.hnl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hnl-g div{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px}.hnl-g b{color:#FFC24A;font-size:15px}@media(max-width:700px){.hnl-g{grid-template-columns:1fr}}
+.ri-login{margin-top:12px;font-size:14px;color:#b9b9cc;text-align:center}.linkbtn{background:none;border:0;color:#5ED3C3;font-weight:700;cursor:pointer;font-size:14px;text-decoration:underline;padding:0}
 .ri{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
 .ri-warn{background:rgba(255,79,160,.10);border:1px solid #FF4FA066;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
 .ri-now,.ri-ok{background:rgba(94,211,195,.10);border:1px solid #5ED3C366;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
@@ -539,7 +540,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11g</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12a</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -727,8 +728,11 @@ function switchToLocal(reason){
 }
 function localBanner(){
   if(state.mode!=='local')return '';
-  return `<div class="note fade" style="border-color:var(--teal);background:var(--teal-soft)"><div class="row"><div class="stack" style="gap:2px;flex:1;min-width:240px"><b>מצב דפדפן</b><span class="small">הנתונים נשמרים בדפדפן הזה בלבד. הם לא עוברים למכשיר אחר, ונמחקים אם מנקים את נתוני הגלישה. כדאי לשמור גיבוי פעם בשבוע.</span></div>
-    <div class="row">${S.downloads?'<button class="btn sm" data-backup-dl>הורדת גיבוי</button>':''}<button class="btn sm" id="copyBackup">העתקת גיבוי</button><button class="btn sm" data-backup-in>שחזור מגיבוי</button></div></div></div>`;
+  const sy=IS_STANDALONE?syGet():{};const canSync=IS_STANDALONE&&EDGE_REG_URL&&window.crypto&&crypto.subtle;
+  if(sy.on)return `<div class="note fade" style="border-color:var(--teal);background:var(--teal-soft)"><div class="row"><div class="stack" style="gap:2px;flex:1;min-width:240px"><b>☁️ הסנכרון פעיל</b><span class="small">היומן נשמר מוצפן בענן ומתעדכן בכל מכשיר שמתחברים ממנו עם <span dir="ltr">${esc(sy.email||'')}</span> וסיסמת היומן.</span></div>
+    <div class="row"><button class="btn sm" id="syNowBtn">סנכרון עכשיו</button><button class="btn sm" id="copyBackup">העתקת גיבוי</button></div></div></div>`;
+  return `<div class="note fade" style="border-color:var(--teal);background:var(--teal-soft)"><div class="row"><div class="stack" style="gap:2px;flex:1;min-width:240px"><b>מצב דפדפן</b><span class="small">הנתונים נשמרים כרגע בדפדפן הזה בלבד.${canSync?' כדי שהיומן יהיה זמין גם בטלפון, במחשב ובאייקון, מפעילים סנכרון מוצפן.':' כדאי לשמור גיבוי פעם בשבוע.'}</span></div>
+    <div class="row">${canSync?'<button class="btn sm primary" id="sySetupBtn">☁️ הפעלת סנכרון בין מכשירים</button>':''}${S.downloads?'<button class="btn sm" data-backup-dl>הורדת גיבוי</button>':''}<button class="btn sm" id="copyBackup">העתקת גיבוי</button><button class="btn sm" data-backup-in>שחזור מגיבוי</button></div></div></div>`;
 }
 function openImport(){
   modal(`<div class="row"><h2>שחזור מגיבוי</h2><span class="spacer"></span><button class="btn sm ghost" data-close>סגירה</button></div>
@@ -2318,7 +2322,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11g';
+const APPV='26.12a';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2780,8 +2784,11 @@ function viewRegister(){const r=regGet()||{};
     </div>
     <label class="reg-ck"><input type="checkbox" id="rg_consent" checked> מאשר/ת לקבל עדכונים וטיפים למייל</label><label class="reg-ck"><input type="checkbox" id="rg_pilot"> אני משתתף/ת בפיילוט ומתחייב/ת לשיתוף פעולה מלא: שימוש, דיווח על באגים ומשוב</label><label class="reg-ck"><input type="checkbox" id="rg_terms"> קראתי ואני מסכים/ה ל<a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ולתנאי השימוש</a></label>
     <div class="row"><button class="btn primary xl" id="rg_go">כניסה למערכת ←</button><span class="hint" id="rg_msg"></span></div>
+    <div class="ri-login">כבר נרשמת במכשיר אחר? <button type="button" class="linkbtn" id="rg_login">כניסה עם המייל, והיומן שלך יגיע לכאן ←</button></div>
     <p class="small muted reg-priv">נשמרים אצלנו רק פרטי ההרשמה והנתונים הבסיסיים על השימוש: מתי נכנסת, כמה פעמים, ומספר העסקאות והימים שתיעדת. תוכן היומן, הסכומים והכללים לא נשלחים לשום מקום. <a href="welcome/#privacy" target="_blank" style="color:#5ED3C3">מדיניות הפרטיות ותנאי השימוש</a><br>© 2026 THE EDGE · כל הזכויות שמורות</p>
   </div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#sySetupBtn,#syNowBtn');if(!t)return;if(t.id==='sySetupBtn')openSync('setup');else{toast('מסנכרנים…');syNow()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rg_login')){e.preventDefault();openSync('login')}},true);
 document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))return;e.preventDefault();e.stopPropagation();const g=id=>document.getElementById(id);
   const name=g('rg_name').value.trim(),email=g('rg_email').value.trim().toLowerCase();const msg=g('rg_msg');
   if(!name){msg.textContent='מה השם?';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='המייל לא נראה תקין';return}if(!g('rg_pilot').checked){msg.textContent='צריך לאשר את ההתחייבות לפיילוט';return}if(!g('rg_terms').checked){msg.textContent='צריך לאשר את מדיניות הפרטיות';return}
@@ -2789,17 +2796,110 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))retur
   const payload={a:'register',uid,email,name,phone:g('rg_phone').value.trim(),exp:g('rg_exp').value,kind:g('rg_kind').value,source:g('rg_src').value,consent:g('rg_consent').checked,pilot:true,device:regDevice(),ver:APPV,...regStats()};
   g('rg_go').disabled=true;msg.textContent='רגע…';const ok=await regSend(payload);
   regSet({uid,email,name,at:Date.now(),...(ok?{}:{pending:payload})});try{sessionStorage.setItem('edge_seen_'+todayStr(),'1')}catch(_){}
-  toast('ברוך/ה הבא/ה, '+name.split(' ')[0]+'!');render()},true);
+  toast('ברוך/ה הבא/ה, '+name.split(' ')[0]+'!');render();if(ok&&EDGE_REG_URL&&window.crypto&&crypto.subtle)setTimeout(()=>openSync('setup'),700)},true);
 function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
+
+/* ============ סנכרון בין מכשירים · מוצפן במכשיר (AES-GCM, סיסמת יומן) ============ */
+function syGet(){try{return JSON.parse(localStorage.getItem('edge_sync')||'null')||{}}catch(_){return {}}}
+function sySet(o){try{localStorage.setItem('edge_sync',JSON.stringify(o))}catch(_){}}
+const SY={busy:false,timer:null,key:null,last:0,err:''};
+const b64e=buf=>{const a=new Uint8Array(buf);let s='';for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const b64d=str=>{const s=atob(str),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+async function syDerive(pass,email){const enc=new TextEncoder();const km=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('the-edge|'+email.toLowerCase()),iterations:210000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])}
+async function syKey(){if(SY.key)return SY.key;const c=syGet();if(!c.k)return null;SY.key=await crypto.subtle.importKey('raw',b64d(c.k),{name:'AES-GCM'},true,['encrypt','decrypt']);return SY.key}
+async function syEnc(obj,key){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return 'v1.'+b64e(iv)+'.'+b64e(ct)}
+async function syDec(blob,key){const [v,iv,ct]=String(blob).split('.');if(v!=='v1')throw new Error('fmt');const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(iv)},key,b64d(ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function syCall(payload){if(!EDGE_REG_URL)throw new Error('nourl');const r=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify(payload)});return r.json()}
+function syLocal(){const c=syGet();return {...snapshotData(),tombs:(c.tombs||[])}}
+function syMerge(remote,local,dirty){
+  const D=new Set(dirty||[]);const tombs=[...(remote.tombs||[]),...(local.tombs||[])];const seen={};const T=new Set();
+  const tl=tombs.filter(t=>{const k=t.k;if(seen[k])return false;seen[k]=1;return Date.now()-(t.t||0)<120*864e5}).slice(-1500);tl.forEach(t=>T.add(t.k));
+  const out={tombs:tl};
+  ['trades','meetings','ledger','accounts'].forEach(c=>{const m=new Map();(remote[c]||[]).forEach(x=>m.set(x.id,x));(local[c]||[]).forEach(x=>{if(D.has(c+'/'+x.id)||!m.has(x.id))m.set(x.id,x)});out[c]=[...m.values()].filter(x=>!T.has(c+'/'+x.id))});
+  out.days={...(remote.days||{})};Object.entries(local.days||{}).forEach(([k,v])=>{if(D.has('days/'+k)||!out.days[k])out.days[k]=v});Object.keys(out.days).forEach(k=>{if(T.has('days/'+k))delete out.days[k]});
+  const rp=remote.plan,lp=local.plan;out.plan=(D.has('plan')&&lp)?lp:(rp&&lp?((num(lp.updated)>num(rp.updated))?lp:rp):(rp||lp||null));
+  return out}
+function syApply(d){const keep=state.ready;Object.assign(state,{plan:d.plan||null,trades:d.trades||[],days:d.days||{},meetings:d.meetings||[],ledger:d.ledger||[],accounts:d.accounts||[]});
+  if(state.plan){state.plan={...newPlan(),qv:1,...state.plan};migrate()}const c=syGet();c.tombs=d.tombs||[];sySet(c);SY.quiet=true;lsSave();SY.quiet=false;if(keep)render()}
+function syMark(k){const c=syGet();if(!c.on)return;c.dirty=[...new Set([...(c.dirty||[]),k])];sySet(c)}
+function sySchedule(){const c=syGet();if(!c.on||SY.quiet)return;clearTimeout(SY.timer);SY.timer=setTimeout(()=>syNow(),3500);syStatus('pending')}
+function syStatus(k){SY.state=k;const c=syGet();if(!c.on||state.mode!=='local')return;
+  const t={ok:'מסונכרן ✓',pending:'שומר לענן…',off:'אין חיבור · יסונכרן אחר כך',err:'בעיה בסנכרון'}[k]||'מסונכרן';setSync(k==='ok'?'ok':(k==='pending'?'':'warn'),'☁️ '+t)}
+async function syNow(opts={}){const c=syGet();if(!c.on||SY.busy)return;const key=await syKey();if(!key)return;SY.busy=true;
+  try{
+    if(!(c.dirty||[]).length&&!opts.push){const r=await syCall({a:'pull',email:c.email,token:c.token,since:c.base||0});
+      if(!r.ok){SY.err=r.err;if(r.err==='auth'){c.on=false;sySet(c);toast('צריך לחבר מחדש את הסנכרון')}syStatus('err');return}
+      if(!r.same&&r.blob&&r.ts!==c.base){const remote=await syDec(r.blob,key);syApply(remote);const c2=syGet();c2.base=r.ts;sySet(c2);toast('עודכן מהמכשיר השני ☁️')}
+      syStatus('ok');return}
+    let base=c.base||0,data=syLocal(),dirty=c.dirty||[];
+    for(let i=0;i<3;i++){const blob=await syEnc(data,key);const r=await syCall({a:'push',email:c.email,token:c.token,base,blob,device:regDevice()});
+      if(r.ok){const c2=syGet();c2.base=r.ts;c2.dirty=(c2.dirty||[]).filter(k=>!dirty.includes(k));sySet(c2);if(data!==syLocal()&&i>0)syApply(data);syStatus('ok');SY.last=Date.now();return}
+      if(r.conflict){const remote=await syDec(r.blob,key);data=syMerge(remote,syLocal(),dirty);base=r.ts;syApply(data);continue}
+      SY.err=r.err;syStatus('err');return}
+  }catch(e){console.warn('sync',e);syStatus(navigator.onLine===false?'off':'err')}finally{SY.busy=false;if((syGet().dirty||[]).length&&!SY.timer)sySchedule()}}
+// hooks: every local save schedules a push; deletes leave a tombstone
+{const _ls=lsSave;lsSave=function(){_ls();if(IS_STANDALONE)sySchedule()}}
+{const _sp=savePlan;savePlan=async function(){syMark('plan');return _sp.apply(this,arguments)}}
+{const _put=put;put=async function(col,obj){if(obj&&obj.id)syMark(col+'/'+obj.id);return _put.apply(this,arguments)}}
+{const _del=del;del=async function(col,id){const c=syGet();if(c.on){c.tombs=[...(c.tombs||[]),{k:col+'/'+id,t:Date.now()}].slice(-1500);sySet(c);syMark(col+'/'+id)}return _del.apply(this,arguments)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syNow()});
+setInterval(()=>{if(document.visibilityState==='visible')syNow()},90000);
+window.addEventListener('online',()=>syNow());
+setTimeout(()=>{if(IS_STANDALONE&&syGet().on)syNow()},1200);
+
+/* ---- the sign-in / setup flow ---- */
+function openSync(mode){/* mode: 'setup' (after register / from banner) | 'login' (new device) */
+  const r=regGet()||{};let email=(r.email||'').toLowerCase(),token='',hasData=false,name=r.name||'';
+  const box=(inner)=>`<div class="row"><h2>${mode==='login'?'כניסה ממכשיר נוסף':'סנכרון בין מכשירים'}</h2><span class="spacer"></span><button class="btn ghost sm" data-close>${mode==='login'?'ביטול':'אחר כך'}</button></div>${inner}`;
+  const step1=()=>box(`<p class="muted" style="margin-top:0">${mode==='login'?'נשלח קוד למייל שאיתו נרשמת, וכל היומן שלך יגיע לכאן.':'ככה היומן שלך זמין בכל מכשיר: טלפון, מחשב או האייקון במסך הבית. נשלח לך קוד למייל כדי לוודא שזו את/ה.'}</p>
+    <label class="f">מייל<input type="email" id="sy_em" dir="ltr" value="${esc(email)}"></label><div class="row"><button class="btn primary" id="sy_send">שליחת קוד למייל</button><span class="hint" id="sy_m"></span></div>`);
+  const step2=()=>box(`<p class="muted" style="margin-top:0">שלחנו קוד של 6 ספרות ל-<b dir="ltr">${esc(email)}</b>. כדאי לבדוק גם בספאם.</p>
+    <label class="f">הקוד מהמייל<input id="sy_code" inputmode="numeric" maxlength="6" dir="ltr" style="letter-spacing:6px;font-size:22px;text-align:center"></label><div class="row"><button class="btn primary" id="sy_ver">אישור</button><button class="btn ghost sm" id="sy_back">שליחה מחדש</button><span class="hint" id="sy_m"></span></div>`);
+  const step3=()=>box(hasData?`<p class="muted" style="margin-top:0">כבר יש לך יומן בענן. מקלידים את <b>סיסמת היומן</b> שבחרת, והוא ייפתח כאן.</p>
+    <label class="f">סיסמת היומן<input type="password" id="sy_p1" autocomplete="current-password"></label><div class="row"><button class="btn primary" id="sy_go">פתיחת היומן</button><span class="hint" id="sy_m"></span></div>
+    <details class="small" style="margin-top:8px"><summary class="muted">שכחתי את סיסמת היומן</summary><p class="small">אי אפשר לשחזר אותה, כי רק את/ה מחזיק/ה אותה. אפשר לבחור סיסמה חדשה ולהחליף את היומן בענן ביומן שבמכשיר הזה. מה שיש בענן ולא במכשיר הזה יימחק.</p><button class="btn sm" id="sy_reset">בחירת סיסמה חדשה והחלפת היומן בענן</button></details>`
+    :`<p class="muted" style="margin-top:0">בחר/י <b>סיסמת יומן</b>. היומן מוצפן בה במכשיר שלך לפני שהוא נשמר בענן, ולכן אף אחד לא יכול לקרוא אותו, גם לא אנחנו.</p>
+    <div class="ri-warn small">חשוב: את סיסמת היומן אי אפשר לשחזר. כדאי לשמור אותה במקום בטוח, למשל במנהל הסיסמאות.</div>
+    <label class="f">סיסמת יומן (לפחות 6 תווים)<input type="password" id="sy_p1" autocomplete="new-password"></label><label class="f">שוב, לאימות<input type="password" id="sy_p2" autocomplete="new-password"></label><div class="row"><button class="btn primary" id="sy_go">הפעלת הסנכרון</button><span class="hint" id="sy_m"></span></div>`);
+  const done=()=>box(`<div class="ri-ok">✅ הסנכרון פעיל. מעכשיו היומן שלך נשמר מוצפן בענן ומתעדכן בכל מכשיר שתתחבר/י ממנו עם המייל והסיסמה.</div><div class="row" style="margin-top:10px"><button class="btn primary" data-close>מעולה</button></div>`);
+  const ERR={notreg:'המייל הזה לא רשום. נרשמים קודם במסך ההרשמה.',rate:'נשלחו יותר מדי קודים. נסו שוב בעוד חצי שעה.',code:'הקוד לא נכון',expired:'הקוד פג תוקף. שולחים קוד חדש.',tries:'יותר מדי ניסיונות. שולחים קוד חדש.',nourl:'אין חיבור לשרת'};
+  modal(step1(),m=>{
+    const M=t=>{const x=m.querySelector('#sy_m');if(x)x.textContent=t};
+    const paint=(html)=>{m.querySelector('.modal').innerHTML=html;wire()};let force=false;
+    async function finish(pass,force){const btn=m.querySelector('#sy_go');if(btn)btn.disabled=true;M('מצפינים… זה לוקח כמה שניות');
+      try{const key=await syDerive(pass,email);let base=0;
+        if(hasData&&!force){const r=await syCall({a:'pull',email,token});if(!r.ok)throw new Error(r.err);
+          let remote;try{remote=await syDec(r.blob,key)}catch(_){M('הסיסמה לא נכונה');if(btn)btn.disabled=false;return}
+          const local=snapshotData();const merged=state.plan?syMerge(remote,{...local,tombs:[]},[]):remote;base=r.ts;
+          sySet({on:true,email,token,k:b64e(await crypto.subtle.exportKey('raw',key)),base,dirty:[],tombs:remote.tombs||[]});SY.key=key;
+          if(!regGet())regSet({uid:uid_(),email,name,at:Date.now()});syApply(merged);await syNow({push:true});}
+        else{sySet({on:true,email,token,k:b64e(await crypto.subtle.exportKey('raw',key)),base:0,dirty:[],tombs:[]});SY.key=key;
+          if(!regGet())regSet({uid:uid_(),email,name,at:Date.now()});
+          const blob=await syEnc(syLocal(),key);const r=await syCall({a:'push',email,token,base:0,blob,force:!!force,device:regDevice()});if(!r.ok)throw new Error(r.err||'push');const c=syGet();c.base=r.ts;sySet(c)}
+        syStatus('ok');paint(done());render()}
+      catch(e){console.warn(e);M('משהו השתבש: '+(ERR[e.message]||e.message));if(btn)btn.disabled=false}}
+    function wire(){
+      const q=s=>m.querySelector(s);
+      if(q('#sy_send'))q('#sy_send').onclick=async()=>{email=q('#sy_em').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){M('המייל לא נראה תקין');return}q('#sy_send').disabled=true;M('שולחים…');
+        try{const r=await syCall({a:'otp',email});if(!r.ok){M(ERR[r.err]||'לא הצלחנו לשלוח');q('#sy_send').disabled=false;return}paint(step2());setTimeout(()=>{const i=m.querySelector('#sy_code');if(i)i.focus()},50)}catch(e){M('אין חיבור. נסו שוב');q('#sy_send').disabled=false}};
+      if(q('#sy_back'))q('#sy_back').onclick=()=>paint(step1());
+      if(q('#sy_ver'))q('#sy_ver').onclick=async()=>{const code=q('#sy_code').value.trim();if(code.length!==6){M('6 ספרות');return}q('#sy_ver').disabled=true;M('בודקים…');
+        try{const r=await syCall({a:'verify',email,code});if(!r.ok){M(ERR[r.err]||'לא הצליח');q('#sy_ver').disabled=false;return}token=r.token;hasData=!!r.hasData;name=name||r.name||'';paint(step3());setTimeout(()=>{const i=m.querySelector('#sy_p1');if(i)i.focus()},50)}catch(e){M('אין חיבור. נסו שוב');q('#sy_ver').disabled=false}};
+      if(q('#sy_go'))q('#sy_go').onclick=()=>{const p1=q('#sy_p1').value;if(p1.length<6){M('לפחות 6 תווים');return}if(!hasData&&q('#sy_p2').value!==p1){M('הסיסמאות לא זהות');return}finish(p1,force)};
+      if(q('#sy_reset'))q('#sy_reset').onclick=()=>{if(!state.plan){M('אין יומן במכשיר הזה להעלות');return}if(!confirm('להחליף את היומן בענן ביומן שבמכשיר הזה? מה שיש רק בענן יימחק.'))return;hasData=false;force=true;paint(step3())};
+    }
+    wire();
+  })}
 
 /* ============ install guide on the registration screen ============ */
 function regEnv(){const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/.test(ua);
   const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   const iosSafari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);return{ios,android,mobile:ios||android,standalone,iosSafari}}
 function regInstallBox(){const e=regEnv();
-  const warn=`<div class="ri-warn">⚠️ <b>חשוב לפני ההרשמה:</b> כרגע הנתונים נשמרים רק במקום שבו נרשמים. מה שכותבים בטלפון נשאר בטלפון, ומה שכותבים במחשב נשאר במחשב, גם אם זה אותו Chrome ואותו חשבון גוגל. לכן מחליטים מראש מאיפה עובדים, ונשארים שם.</div>`;
-  const iosSteps=`<ol><li>פותחים ב-<b>Safari</b> (לא ב-Chrome)</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה)</li><li>"הוסף למסך הבית" ← "הוסף"</li><li>סוגרים את Safari, פותחים את האייקון של THE EDGE ונרשמים משם</li></ol><div class="small">❗ באייפון, מה שנכתב באייקון לא מופיע ב-Safari, ולהפך. מעכשיו נכנסים רק מהאייקון.</div>`;
+  const warn=`<div class="ri-warn">☁️ <b>עובדים מכמה מכשירים?</b> אחרי ההרשמה מפעילים סנכרון מוצפן עם המייל וסיסמת יומן, ואז טלפון, מחשב ואייקון במסך הבית מציגים את אותו יומן. בכל מכשיר נוסף לוחצים למטה על "כבר נרשמת במכשיר אחר?".</div>`;
+  const iosSteps=`<ol><li>פותחים ב-<b>Safari</b> (לא ב-Chrome)</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה)</li><li>"הוסף למסך הבית" ← "הוסף"</li><li>סוגרים את Safari, פותחים את האייקון של THE EDGE ונרשמים משם</li></ol><div class="small">💡 מעכשיו נכנסים מהאייקון. נרשמת קודם ב-Safari? באייקון לוחצים "כבר נרשמת במכשיר אחר?" ומתחברים עם המייל.</div>`;
   const andSteps=`<ol><li>פותחים ב-<b>Chrome</b></li><li>לוחצים על שלוש הנקודות למעלה</li><li>"התקנת אפליקציה" או "הוספה למסך הבית"</li><li>פותחים את האייקון החדש ונרשמים משם</li></ol>`;
   let main;
   if(e.standalone)main=`<div class="ri-ok">✅ מעולה, את/ה בתוך האפליקציה. מכאן נרשמים, ומכאן נכנסים מעכשיו בכל יום.</div>`;
