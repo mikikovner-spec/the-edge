@@ -540,7 +540,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12a</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12b</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -2322,7 +2322,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12a';
+const APPV='26.12b';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2853,14 +2853,14 @@ setTimeout(()=>{if(IS_STANDALONE&&syGet().on)syNow()},1200);
 function openSync(mode){/* mode: 'setup' (after register / from banner) | 'login' (new device) */
   const r=regGet()||{};let email=(r.email||'').toLowerCase(),token='',hasData=false,name=r.name||'';
   const box=(inner)=>`<div class="row"><h2>${mode==='login'?'כניסה ממכשיר נוסף':'סנכרון בין מכשירים'}</h2><span class="spacer"></span><button class="btn ghost sm" data-close>${mode==='login'?'ביטול':'אחר כך'}</button></div>${inner}`;
-  const step1=()=>box(`<p class="muted" style="margin-top:0">${mode==='login'?'נשלח קוד למייל שאיתו נרשמת, וכל היומן שלך יגיע לכאן.':'ככה היומן שלך זמין בכל מכשיר: טלפון, מחשב או האייקון במסך הבית. נשלח לך קוד למייל כדי לוודא שזו את/ה.'}</p>
+  const step1=()=>box(`<p class="muted" style="margin-top:0">${mode==='login'?'מקלידים את המייל שאיתו נרשמת ולוחצים <b>"שליחת קוד למייל"</b>. הקוד מגיע תוך דקה, וכל היומן שלך יגיע לכאן.':'ככה היומן שלך זמין בכל מכשיר: טלפון, מחשב או האייקון במסך הבית.<br><b>שלב 1 מתוך 3:</b> לוחצים על הכפתור הכתום <b>"שליחת קוד למייל"</b>, והקוד מגיע תוך דקה.'}</p>
     <label class="f">מייל<input type="email" id="sy_em" dir="ltr" value="${esc(email)}"></label><div class="row"><button class="btn primary" id="sy_send">שליחת קוד למייל</button><span class="hint" id="sy_m"></span></div>`);
-  const step2=()=>box(`<p class="muted" style="margin-top:0">שלחנו קוד של 6 ספרות ל-<b dir="ltr">${esc(email)}</b>. כדאי לבדוק גם בספאם.</p>
+  const step2=()=>box(`<p class="muted" style="margin-top:0"><b>שלב 2 מתוך 3:</b> שלחנו עכשיו קוד של 6 ספרות ל-<b dir="ltr">${esc(email)}</b>, מ-mikikovner@gmail.com. לא הגיע תוך דקה? בודקים בספאם ובקידומי מכירות.</p>
     <label class="f">הקוד מהמייל<input id="sy_code" inputmode="numeric" maxlength="6" dir="ltr" style="letter-spacing:6px;font-size:22px;text-align:center"></label><div class="row"><button class="btn primary" id="sy_ver">אישור</button><button class="btn ghost sm" id="sy_back">שליחה מחדש</button><span class="hint" id="sy_m"></span></div>`);
-  const step3=()=>box(hasData?`<p class="muted" style="margin-top:0">כבר יש לך יומן בענן. מקלידים את <b>סיסמת היומן</b> שבחרת, והוא ייפתח כאן.</p>
+  const step3=()=>box(hasData?`<p class="muted" style="margin-top:0"><b>שלב 3 מתוך 3:</b> כבר יש לך יומן בענן. מקלידים את <b>סיסמת היומן</b> שבחרת, והוא ייפתח כאן.</p>
     <label class="f">סיסמת היומן<input type="password" id="sy_p1" autocomplete="current-password"></label><div class="row"><button class="btn primary" id="sy_go">פתיחת היומן</button><span class="hint" id="sy_m"></span></div>
     <details class="small" style="margin-top:8px"><summary class="muted">שכחתי את סיסמת היומן</summary><p class="small">אי אפשר לשחזר אותה, כי רק את/ה מחזיק/ה אותה. אפשר לבחור סיסמה חדשה ולהחליף את היומן בענן ביומן שבמכשיר הזה. מה שיש בענן ולא במכשיר הזה יימחק.</p><button class="btn sm" id="sy_reset">בחירת סיסמה חדשה והחלפת היומן בענן</button></details>`
-    :`<p class="muted" style="margin-top:0">בחר/י <b>סיסמת יומן</b>. היומן מוצפן בה במכשיר שלך לפני שהוא נשמר בענן, ולכן אף אחד לא יכול לקרוא אותו, גם לא אנחנו.</p>
+    :`<p class="muted" style="margin-top:0"><b>שלב 3 מתוך 3:</b> בחר/י <b>סיסמת יומן</b>. היומן מוצפן בה במכשיר שלך לפני שהוא נשמר בענן, ולכן אף אחד לא יכול לקרוא אותו, גם לא אנחנו.</p>
     <div class="ri-warn small">חשוב: את סיסמת היומן אי אפשר לשחזר. כדאי לשמור אותה במקום בטוח, למשל במנהל הסיסמאות.</div>
     <label class="f">סיסמת יומן (לפחות 6 תווים)<input type="password" id="sy_p1" autocomplete="new-password"></label><label class="f">שוב, לאימות<input type="password" id="sy_p2" autocomplete="new-password"></label><div class="row"><button class="btn primary" id="sy_go">הפעלת הסנכרון</button><span class="hint" id="sy_m"></span></div>`);
   const done=()=>box(`<div class="ri-ok">✅ הסנכרון פעיל. מעכשיו היומן שלך נשמר מוצפן בענן ומתעדכן בכל מכשיר שתתחבר/י ממנו עם המייל והסיסמה.</div><div class="row" style="margin-top:10px"><button class="btn primary" data-close>מעולה</button></div>`);
