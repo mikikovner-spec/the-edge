@@ -512,6 +512,12 @@ body.reg-on .fb-fab{display:none}
 .eyebrow-s{color:#FFC24A;font-weight:700;font-size:14px}
 .copyr{text-align:center;font-size:12px;color:#8A8AA0;opacity:.8;padding:18px 16px 110px}
 .hnl{margin-bottom:16px;border:1px solid #FFC24A55;background:linear-gradient(135deg,rgba(255,194,74,.10),rgba(255,138,61,.05))}.hnl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hnl-g div{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px}.hnl-g b{color:#FFC24A;font-size:15px}@media(max-width:700px){.hnl-g{grid-template-columns:1fr}}
+.ri{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.ri-warn{background:rgba(255,79,160,.10);border:1px solid #FF4FA066;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
+.ri-now,.ri-ok{background:rgba(94,211,195,.10);border:1px solid #5ED3C366;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
+.ri ol{margin:6px 0 4px;padding-inline-start:20px}.ri li{margin:2px 0}
+.ri-more{background:#17153A;border:1px solid #2A2654;border-radius:14px;padding:8px 12px}.ri-more summary{cursor:pointer;font-weight:700;font-size:14px}
+.ri-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;font-size:13px}@media(max-width:600px){.ri-cols{grid-template-columns:1fr}}
 .qpop{position:fixed;top:18px;left:50%;transform:translate(-50%,-30px);opacity:0;transition:.4s;z-index:90;width:min(560px,calc(100vw - 28px));background:linear-gradient(135deg,#2A2060,#1D1A42);border:1px solid #FFC24A88;border-radius:20px;padding:16px 20px 18px;box-shadow:0 14px 40px #0009,0 0 30px rgba(255,194,74,.15);overflow:hidden;text-align:center}
 .qpop.on{opacity:1;transform:translate(-50%,0)}
 .qp-k{font-size:12px;font-weight:800;color:#FFC24A;letter-spacing:.5px}.qp-t{font-size:21px;font-weight:800;line-height:1.45;margin-top:6px;color:#fff}.qp-by{font-size:13px;color:#b9b9cc;margin-top:6px}
@@ -533,7 +539,7 @@ body.reg-on .fb-fab{display:none}
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11f</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.11g</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -832,12 +838,12 @@ function render(){
   const app=$('#app');
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
   if(!state.ready){app.innerHTML='<div class="empty">טוען את המערכת…</div>';return}
-  document.body.classList.toggle('reg-on',IS_STANDALONE&&!regGet());if(IS_STANDALONE&&!regGet()){app.innerHTML=viewRegister();const d=$('#dock');if(d)d.style.display='none';return}{const d=$('#dock');if(d&&d.style.display==='none')d.style.display=''}
+  document.body.classList.toggle('reg-on',IS_STANDALONE&&!regGet());if(IS_STANDALONE&&!regGet()){app.innerHTML=viewRegister();{const tb=$('#tabs');if(tb)tb.style.display='none';const cp=$('#coinPill');if(cp)cp.style.display='none'}const d=$('#dock');if(d)d.style.display='none';return}{const d=$('#dock');if(d&&d.style.display==='none')d.style.display=''}
   const p=state.plan;
   $('#planTitle').innerHTML=esc(p?.name||'THE EDGE')+`<small>${p?({personal:'תיק אישי',nostro:'תיק נוסטרו',both:'תיק אישי + נוסטרו'}[p.type]||'יש לבחור סוג תיק'):'הגדרה ראשונית'}</small>`;
   const dk=$('#dock');if(dk){dk.hidden=!p;if(p)dk.innerHTML=dockHTML()}
   if(!p){$('#tabs').style.display='none';app.innerHTML=viewWizard();bindCommon();return}
-  $('#tabs').style.display='';
+  $('#tabs').style.display='';{const cp=$('#coinPill');if(cp)cp.style.display=''}
   app.innerHTML=({home:viewHome,session:viewSession,mind:viewMind,journal:viewJournal,leaks:viewLeaks,growth:viewGrowth,meetings:viewMeetings,finance:viewFinance,plan:viewPlan})[view]();
   bindCommon();
 }
@@ -2312,7 +2318,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.11f';
+const APPV='26.11g';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});}catch(e){}}
 window.addEventListener('error',e=>{diag('error',(e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+(e.error&&e.error.stack||''));toast('שגיאה: '+(e.message||'').slice(0,80))});
@@ -2762,6 +2768,7 @@ function viewRegister(){const r=regGet()||{};
     <span class="eyebrow-s">היתרון שלך על השוק. עכשיו בידיים שלך.</span>
     <h1>לכולם יש אסטרטגיה.<br><span>למעטים יש סיסטם.</span></h1>
     <p class="muted">הרשמה קצרה ומתחילים. הנתונים של המסחר נשארים אצלך במכשיר.</p>
+    ${regInstallBox()}
     <div class="reg-pilot"><b>פיילוט THE EDGE</b><br>מטרת הפיילוט: לשדרג את המערכת ולמצוא באגים לפני ההשקה, ביחד איתך.<br>משתתפי ומשתתפות הפיילוט מקבלים <b>גישה מלאה, בחינם, לכל החיים</b>, בתמורה לשיתוף פעולה מלא: שימוש בכל יום מסחר, דיווח על באגים, ומשוב דרך כפתור "הערות והארות" שזמין בכל מסך.</div>
     <div class="grid g2">
       <label class="f">שם מלא *<input type="text" id="rg_name" value="${esc(r.name||'')}" autocomplete="name"></label>
@@ -2786,6 +2793,23 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#rg_go'))retur
 function uid_(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 setTimeout(()=>{if(IS_STANDALONE)regHeartbeat()},3000);
 
+/* ============ install guide on the registration screen ============ */
+function regEnv(){const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/.test(ua);
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  const iosSafari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);return{ios,android,mobile:ios||android,standalone,iosSafari}}
+function regInstallBox(){const e=regEnv();
+  const warn=`<div class="ri-warn">⚠️ <b>חשוב לפני ההרשמה:</b> כרגע הנתונים נשמרים רק במקום שבו נרשמים. מה שכותבים בטלפון נשאר בטלפון, ומה שכותבים במחשב נשאר במחשב, גם אם זה אותו Chrome ואותו חשבון גוגל. לכן מחליטים מראש מאיפה עובדים, ונשארים שם.</div>`;
+  const iosSteps=`<ol><li>פותחים ב-<b>Safari</b> (לא ב-Chrome)</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה)</li><li>"הוסף למסך הבית" ← "הוסף"</li><li>סוגרים את Safari, פותחים את האייקון של THE EDGE ונרשמים משם</li></ol><div class="small">❗ באייפון, מה שנכתב באייקון לא מופיע ב-Safari, ולהפך. מעכשיו נכנסים רק מהאייקון.</div>`;
+  const andSteps=`<ol><li>פותחים ב-<b>Chrome</b></li><li>לוחצים על שלוש הנקודות למעלה</li><li>"התקנת אפליקציה" או "הוספה למסך הבית"</li><li>פותחים את האייקון החדש ונרשמים משם</li></ol>`;
+  let main;
+  if(e.standalone)main=`<div class="ri-ok">✅ מעולה, את/ה בתוך האפליקציה. מכאן נרשמים, ומכאן נכנסים מעכשיו בכל יום.</div>`;
+  else if(e.ios)main=`<div class="ri-now"><b>📱 עובדים מהאייפון הזה? מתקינים קודם, ונרשמים מתוך האייקון:</b>${e.iosSafari?'':'<div class="small" style="color:#FF8A8A;margin:4px 0">את/ה לא ב-Safari כרגע. פותחים את הקישור ב-Safari כדי להתקין.</div>'}${iosSteps}</div>`;
+  else if(e.android)main=`<div class="ri-now"><b>📱 עובדים מהטלפון הזה? מתקינים קודם, ונרשמים מתוך האייקון:</b>${andSteps}${window.__bip?'<button type="button" class="btn sm primary" id="riInstall" style="margin-top:6px">התקנת THE EDGE עכשיו</button>':''}</div>`;
+  else main=`<div class="ri-now"><b>💻 עובדים מהמחשב הזה?</b> מצוין, אפשר להירשם כאן. כדאי לשמור את הדף במועדפים ולעבוד תמיד מאותו דפדפן.</div>`;
+  const other=e.standalone?'':`<details class="ri-more"><summary>רוצה לעבוד מהטלפון? איך מתקינים</summary><div class="ri-cols"><div><b>🍏 אייפון</b>${iosSteps}</div><div><b>🤖 אנדרואיד</b>${andSteps}</div></div><div class="small muted">כתובת המערכת: mikikovner-spec.github.io/the-edge</div></details>`;
+  return `<div class="ri">${warn}${main}${e.mobile?'':other}${e.mobile&&!e.standalone?`<div class="small muted" style="margin-top:6px">✅ איך יודעים שהצליח? במסך הבית מופיע אייקון סגול עם E בתוך טבעת צבעונית, והמערכת נפתחת במסך מלא.</div>`:''}<div class="small muted" style="margin-top:6px">💾 בכל יום שישי: "העתקת גיבוי" בלוח הבקרה, ושולחים לעצמך בוואטסאפ.</div></div>`}
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();window.__bip=ev;if(typeof regGet==='function'&&!regGet()&&state.ready)render()});
+document.addEventListener('click',async ev=>{if(ev.target&&ev.target.id==='riInstall'&&window.__bip){window.__bip.prompt();try{await window.__bip.userChoice}catch(_){}window.__bip=null}});
 /* ============ quote pop: משפטים שקופצים ברגע הנכון ============ */
 const QCTX={open:['סטאפ','ביצוע','כלל מספר','שליטה','תכנית','המתנה','חיתוך הפסדים','אם אין אני'],
   during:['שליטה','המתנה','סטאפ','משמעת','גשר צר','לפחד'],
