@@ -547,7 +547,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12d</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12e</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -2334,7 +2334,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12d';
+const APPV='26.12e';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2364,7 +2364,7 @@ function splitBase(html){const w=document.createElement('div');w.innerHTML=html;
 function viewSession(){
   const ph=curPhase();sub.phase=ph;const F=findLive();
   const base=splitBase(viewSessionBase());let body='';
-  if(ph===1)body=phHead(1,'<span class="hint">מתחילים כאן כל יום מסחר</span>')+(lastNote()?`<div class="ph-note"><span class="ph-badge" style="--a:#4B8BFF;--b:#9B5CFF">פתק ממך · ${fmtDate(lastNote().k)}</span><div class="hand">${esc(lastNote().t)}</div></div>`:'')+base.rest+`<div class="ph-next"><button class="btn primary xl" data-phase="2">יש תרחיש? לשלב 2: פתיחת עסקה ←</button></div>`;
+  if(ph===1)body=phHead(1,'<span class="hint">מתחילים כאן כל יום מסחר</span>')+(lastNote()?`<div class="ph-note"><span class="ph-badge" style="--a:#4B8BFF;--b:#9B5CFF">פתק ממך · ${fmtDate(lastNote().k)}</span><div class="hand">${esc(lastNote().t)}</div></div>`:'')+base.rest+`<div class="ph-next" style="flex-wrap:wrap;gap:10px"><button class="btn primary xl" data-phase="2">יש תרחיש? לשלב 2: פתיחת עסקה ←</button>${noScenBtn(true)}</div>`;
   if(ph===2)body=F?`<div class="note">יש כבר עסקה פתוחה. קודם מסיימים אותה. <button class="btn sm" data-phase="3">לעסקה הפתוחה</button></div>`:phOpen();
   if(ph===3)body=F?phDuring(F):`${phHead(3)}<div class="empty">אין עסקה פתוחה כרגע. פותחים עסקה בשלב 2.</div><div class="ph-next"><button class="btn primary" data-phase="2">לפתיחת עסקה</button></div>`;
   if(ph===4)body=phClose(F,base.close);
@@ -2601,6 +2601,11 @@ setInterval(()=>{const n=$('#coinN');if(n&&state.plan){const v=String(pointsBala
 function pointsGoal(){return has(state.plan.pointsGoal)?Math.max(1,num(state.plan.pointsGoal)):10}
 function pointsEvents(){const ev=[];Object.values(state.days).forEach(d=>{if(!d||!d.id)return;if(d.noSetup)ev.push({d:d.id,v:2,t:'יום בלי עסקה כי לא היה תרחיש'});else if(d.adhered===true)ev.push({d:d.id,v:1,t:'יום לפי התכנית'})});
   (state.plan.pointsLog||[]).forEach(x=>ev.push({d:x.date,v:num(x.amount),t:x.note||(num(x.amount)<0?'מימוש פינוק':'נקודה ידנית'),id:x.id}));return ev.sort((a,b)=>b.d.localeCompare(a.d))}
+function noScenBtn(big){const d=state.days[todayStr()];if(d&&d.noSetup)return `<span class="pill" style="background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)">✓ היום נרשם: אין תרחיש (+2 🪙)</span>`;
+  return `<button type="button" class="btn ${big?'xl':'sm'}" data-noscen style="border-color:var(--teal);color:var(--teal)">✋ אין תרחיש היום, לא נכנסתי (+2 🪙)</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-noscen]');if(!b||!state.plan)return;e.preventDefault();e.stopPropagation();
+  const d={...getDay(todayStr())};d.adhered=true;d.noSetup=true;d.reward='';d.punishment='';put('days',d);
+  if(view==='session')sub.phase=4;render();toast('יום של סבלנות נרשם: +2 נקודות לקופה 🪙');setTimeout(()=>{try{popQuote('close',true)}catch(_){}},900)},true);
 function pointsBalance(){return pointsEvents().reduce((s,e)=>s+e.v,0)}
 function pointsCard(compact){const bal=pointsBalance(),g=pointsGoal();const inGoal=((bal%g)+g)%g;const ready=Math.floor(bal/g);const r=40,C=2*Math.PI*r,o=C*(1-Math.min(1,(bal>=g?1:inGoal/g)));
   const ev=pointsEvents().slice(0,6);
@@ -2608,7 +2613,7 @@ function pointsCard(compact){const bal=pointsBalance(),g=pointsGoal();const inGo
     <div class="stack" style="gap:4px;flex:1"><h3 style="margin:0">קופת התגמול שלי 🪙</h3>
       <div class="small">${bal>=g?`<b class="goldc">יש לך ${ready} ${ready===1?'פינוק גדול':'פינוקים גדולים'} לממש!</b>`:`עוד <b class="goldc">${g-inGoal}</b> נקודות לפינוק הגדול (${g} נקודות)`}</div>
       <div class="small muted">יום לפי התכנית = נקודה · יום בלי עסקה כי לא היה תרחיש = 2 נקודות</div>
-      <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn sm" data-pts="1">+1 נקודה</button>${bal>=g?`<button class="btn sm primary" data-pts-redeem>מימוש פינוק גדול (−${g})</button>`:''}</div></div></div>
+      <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">${noScenBtn(false)}<button class="btn sm" data-pts="1">+1 נקודה</button>${bal>=g?`<button class="btn sm primary" data-pts-redeem>מימוש פינוק גדול (−${g})</button>`:''}</div></div></div>
     ${compact?'':`<div class="row" style="gap:8px;margin-top:10px"><label class="f" style="flex-direction:row;align-items:center;gap:8px;font-size:13px">כמה נקודות לפינוק גדול<input type="number" min="1" data-pk="pointsGoal" value="${g}" style="width:70px"></label></div>
     ${ev.length?`<details class="ph-rules"><summary>היסטוריה</summary><div class="stack" style="gap:6px;margin-top:6px">${ev.map(e=>`<div class="row small"><b class="num ${e.v<0?'neg':'goldc'}" style="min-width:34px">${e.v>0?'+':''}${e.v}</b><span>${esc(e.t)}</span><span class="spacer"></span><span class="muted num">${fmtDate(e.d)}</span>${e.id?`<button class="btn sm ghost danger" data-pts-del="${e.id}" aria-label="מחיקה">✕</button>`:''}</div>`).join('')}</div></details>`:''}`}</div>`}
 document.addEventListener('click',e=>{const p=state.plan;if(!p)return;
