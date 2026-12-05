@@ -47,6 +47,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
     const email = String(d.email || '').trim().toLowerCase();
+    if (d.a === 'news') return news_();
     if (d.a === 'feedback') return feedback_(d, email);
     if (SYNC_ACTIONS.indexOf(d.a) >= 0) return sync_(d, email);
     if (!email || email.indexOf('@') < 1) return out_({ ok: false, err: 'email' });
@@ -155,6 +156,20 @@ function sync_(d, email) {
   return out_({ ok: false, err: 'action' });
 }
 
+/* ============ חדשות כלכליות (פרוקסי ללוח של ForexFactory, מטמון חצי שעה) ============ */
+function news_() {
+  const c = CacheService.getScriptCache(), hit = c.get('news_v1');
+  if (hit) return out_(JSON.parse(hit));
+  let items = [];
+  ['thisweek', 'nextweek'].forEach(function (w) {
+    try { const r = UrlFetchApp.fetch('https://nfs.faireconomy.media/ff_calendar_' + w + '.json', { muteHttpExceptions: true });
+      if (r.getResponseCode() === 200) items = items.concat(JSON.parse(r.getContentText())); } catch (e) {}
+  });
+  items = items.filter(function (x) { return x.impact === 'High' || x.impact === 'Medium'; });
+  const res = { ok: true, at: Date.now(), items: items };
+  try { c.put('news_v1', JSON.stringify(res), 1800); } catch (e) {}
+  return out_(res);
+}
 function doGet() { return out_({ ok: true, app: 'THE EDGE' }); }
 
 function color_(s, r, st) {

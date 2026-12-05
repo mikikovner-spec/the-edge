@@ -530,6 +530,15 @@ body.reg-on .fb-fab{display:none}
 @keyframes qpbar{to{width:0}}
 .pnl-sign{display:flex;gap:6px;margin:4px 0 6px}.pnl-sign button{flex:1;border:1px solid #3A3570;background:#221F4A;color:#F2F2F7;border-radius:10px;padding:8px 6px;font-weight:800;cursor:pointer}.pnl-sign button.on[data-sign="1"]{background:#5ED3C3;color:#141230;border-color:#5ED3C3}.pnl-sign button.on[data-sign="-1"]{background:#FF4F7B;color:#fff;border-color:#FF4F7B}.pnl-sign button.on[data-sign="0"]{background:#8A8AA0;color:#141230}
 .need{outline:2px solid #FF4F7B!important;outline-offset:3px;border-radius:10px;animation:needp .6s 2}@keyframes needp{50%{outline-color:transparent}}
+.news-strip{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(255,79,123,.16),rgba(255,194,74,.12));border-bottom:1px solid #FF4F7B55;padding:6px 12px;font-size:13px}
+.news-strip .ns-in{flex:1;display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;color:inherit;text-decoration:none;scrollbar-width:none}.news-strip .ns-in::-webkit-scrollbar{display:none}
+.ns-it{background:#1D1A42;border:1px solid #3A3570;border-radius:999px;padding:2px 10px}.ns-it.hi{border-color:#FF4F7B88}.ns-it.next{background:#FF4F7B;color:#fff;border-color:#FF4F7B;font-weight:800}.ns-it.past{opacity:.45;text-decoration:line-through}
+.ns-cd{color:#FFC24A;font-weight:800}.ns-x{background:none;border:0;color:#b9b9cc;cursor:pointer;font-size:14px;padding:4px}
+.news-alert{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(10,8,30,.55);opacity:0;transition:.3s;padding:16px}.news-alert.on{opacity:1}
+.na-card{width:min(520px,100%);background:linear-gradient(160deg,#3A1838,#1D1A42);border:2px solid #FF4F7B;border-radius:24px;padding:22px;text-align:center;box-shadow:0 20px 60px #000a,0 0 40px rgba(255,79,123,.35);transform:scale(.92);transition:.3s}.news-alert.on .na-card{transform:none}
+.na-k{font-size:15px;font-weight:900;color:#FF8FA8;letter-spacing:.5px}.na-t{font-size:24px;font-weight:900;line-height:1.4;margin:8px 0;color:#fff}.na-c{font-size:13px;background:#FF4F7B;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}.na-s{color:#FFC24A;font-weight:700}.na-m{color:#d8d8e6;font-size:14px;line-height:1.6;margin-top:8px}
+.news-day.today{border-color:#FF4F7B88}.news-row{display:grid;grid-template-columns:52px 40px 42px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #2A2654}.news-row:first-of-type{border-top:0}.news-row.past{opacity:.5}
+.nr-time{font-weight:800}.nr-imp.hi{color:#FF4F7B;letter-spacing:-2px}.nr-imp.md{color:#FFC24A;letter-spacing:-2px}.nr-cur{font-weight:800;font-size:12px;background:#221F4A;border-radius:6px;padding:2px 6px;text-align:center}.nr-t b{display:block}.nr-t small{color:#8A8AA0;font-size:11px}.nr-v{grid-column:2/-1}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
@@ -547,11 +556,12 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12e</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12f</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
       <a href="#session" data-v="session">סשן מסחר</a>
+      <a href="#news" data-v="news">חדשות 📰</a>
       <a href="#mind" data-v="mind">מנטליות</a>
       <a href="#journal" data-v="journal">יומן מסחר</a>
       <a href="#leaks" data-v="leaks">נקודות חולשה</a>
@@ -841,7 +851,7 @@ function calButtons(kind){const g=gcalLink(kind);if(!g)return `<span class="hint
 
 /* ============ routing / render ============ */
 let view='home';let sub={meet:'weekly',journalFilter:'all',quoteIdx:null,financeTab:'accounts'};
-function route(){const h=(location.hash||'#home').slice(1);view=['home','session','mind','journal','leaks','growth','meetings','finance','plan'].includes(h)?h:'home';render()}
+function route(){const h=(location.hash||'#home').slice(1);view=['home','session','news','mind','journal','leaks','growth','meetings','finance','plan'].includes(h)?h:'home';render()}
 window.addEventListener('hashchange',route);
 
 function softRender(){const a=document.activeElement;if(a&&$('#app').contains(a)&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!['range','checkbox','file'].includes(a.type))))return;render()}
@@ -855,7 +865,7 @@ function render(){
   const dk=$('#dock');if(dk){dk.hidden=!p;if(p)dk.innerHTML=dockHTML()}
   if(!p){$('#tabs').style.display='none';app.innerHTML=viewWizard();bindCommon();return}
   $('#tabs').style.display='';{const cp=$('#coinPill');if(cp)cp.style.display=''}
-  app.innerHTML=({home:viewHome,session:viewSession,mind:viewMind,journal:viewJournal,leaks:viewLeaks,growth:viewGrowth,meetings:viewMeetings,finance:viewFinance,plan:viewPlan})[view]();
+  app.innerHTML=({home:viewHome,session:viewSession,news:viewNews,mind:viewMind,journal:viewJournal,leaks:viewLeaks,growth:viewGrowth,meetings:viewMeetings,finance:viewFinance,plan:viewPlan})[view]();
   bindCommon();
 }
 
@@ -2334,7 +2344,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12e';
+const APPV='26.12f';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2379,7 +2389,7 @@ function phOpen(){
   const L=liveDraft;const a=state.accounts.find(x=>x.id===L.accountId);const plannedStop=a?acctStats(a).stop:0;
   const opt=(arr,v)=>`<option value="">בחירה…</option>`+arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
   const chips=(key,arr)=>`<div class="chips">${arr.map(x=>`<span class="chip ${L[key].includes(x)?'on':''}" data-lv-chip="${key}" data-v="${esc(x)}">${esc(x)}</span>`).join('')}<span class="lv-addchip"><input type="text" data-lv-new="${key}" placeholder="${arr.length?'+ אחר':'+ הקלדה'}" enterkeyhint="done"><button type="button" class="btn sm" data-lv-newgo="${key}">הוספה</button></span></div>`;
-  return phHead(2,'<button class="btn sm ghost" data-pretrade>בדיקה של 60 שניות</button>')+`
+  return phHead(2,'<button class="btn sm ghost" data-pretrade>בדיקה של 60 שניות</button>')+newsWarnHTML()+`
   <div class="ph-callout"><span class="ph-ic">👂</span><div><b>מקשיבים לטריגר. לא נוקשים, לא קופצים.</b><div class="small">מחכים לסגירת הנר ולאישור מלא לפי התכנית. אין טריגר, אין עסקה.</div></div></div>
   <div class="grid g2 ph-open">
     <div class="card"><div class="card-h"><h3>הכללים מול העיניים</h3></div>
@@ -2948,6 +2958,77 @@ function popQuote(ctx,force){if(!state.plan)return;const now=Date.now();if(!forc
 let qpView=null;
 setInterval(()=>{if(view!==qpView){const prev=qpView;qpView=view;if(prev!==null&&({session:1,meetings:1,mind:1})[view])setTimeout(()=>{if(view==='meetings')popQuote('meet');else if(view==='mind')popQuote('mind');else popQuote(findLive()?'during':'open')},700)}},400);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-phase]');if(!b)return;const ph=+b.dataset.phase;setTimeout(()=>popQuote(ph===2?'open':ph===3?'during':ph===4?'close':'any',true),600)},true);
+/* ============ news: לוח אירועים כלכליים (ForexFactory feed, אותם אירועים ורמות השפעה כמו ב-Investing) ============ */
+const NEWS_HE={'Non-Farm Employment Change':'משרות חדשות בשכר (NFP)','Unemployment Rate':'שיעור אבטלה','Average Hourly Earnings m/m':'שכר שעתי ממוצע','CPI m/m':'מדד המחירים לצרכן (CPI) חודשי','CPI y/y':'מדד המחירים לצרכן (CPI) שנתי','Core CPI m/m':'CPI ליבה חודשי','Core CPI y/y':'CPI ליבה שנתי','PPI m/m':'מדד המחירים ליצרן (PPI)','Core PPI m/m':'PPI ליבה','Federal Funds Rate':'החלטת ריבית הפד','FOMC Statement':'הודעת הפד (FOMC)','FOMC Press Conference':'מסיבת עיתונאים של הפד','FOMC Meeting Minutes':'פרוטוקול ישיבת הפד','Fed Chair Powell Speaks':'נאום יו״ר הפד','Retail Sales m/m':'מכירות קמעונאיות','Core Retail Sales m/m':'מכירות קמעונאיות ליבה','Advance GDP q/q':'תמ״ג ראשוני','Prelim GDP q/q':'תמ״ג מקדים','Final GDP q/q':'תמ״ג סופי','Unemployment Claims':'דמי אבטלה שבועיים','ISM Manufacturing PMI':'מדד מנהלי הרכש בתעשייה (ISM)','ISM Services PMI':'מדד מנהלי הרכש בשירותים (ISM)','JOLTS Job Openings':'משרות פנויות (JOLTS)','Core PCE Price Index m/m':'PCE ליבה (מדד האינפלציה של הפד)','ADP Non-Farm Employment Change':'משרות במגזר הפרטי (ADP)','Crude Oil Inventories':'מלאי נפט גולמי','Prelim UoM Consumer Sentiment':'אמון הצרכנים (מישיגן)','CB Consumer Confidence':'אמון הצרכנים (CB)','Main Refinancing Rate':'החלטת ריבית האירופי (ECB)','Monetary Policy Statement':'הודעת מדיניות מוניטרית','Official Bank Rate':'החלטת ריבית בנק אנגליה','BOJ Policy Rate':'החלטת ריבית בנק יפן','Empire State Manufacturing Index':'מדד הייצור של ניו יורק','Philly Fed Manufacturing Index':'מדד הייצור של פילדלפיה','Building Permits':'היתרי בנייה','Durable Goods Orders m/m':'הזמנות מוצרים בני קיימא'};
+const NEWS_CUR=['USD','EUR','GBP','JPY','CAD','AUD','CHF','CNY','NZD'];
+const NEWS={items:[],at:0,src:'',err:''};
+try{const c=JSON.parse(localStorage.getItem('edge_news')||'null');if(c&&c.items)Object.assign(NEWS,c)}catch(_){}
+function newsCfg(){const p=state.plan||{};return{cur:p.newsCur&&p.newsCur.length?p.newsCur:['USD'],med:!!p.newsMed,lead:has(p.newsLead)?Math.max(5,num(p.newsLead)):30,on:p.newsOn!==false}}
+function newsHe(t){return NEWS_HE[t]||t}
+async function newsFetch(force){
+  if(!force&&NEWS.items.length&&Date.now()-NEWS.at<30*60000)return;
+  const norm=a=>(a||[]).filter(x=>x&&x.date&&x.title).map(x=>({t:x.title,c:x.country,d:x.date,i:x.impact,f:x.forecast||'',p:x.previous||'',a:x.actual||''}));
+  let items=null,src='';
+  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+    const [a,b]=await Promise.all(['thisweek','nextweek'].map(w=>fetch('https://nfs.faireconomy.media/ff_calendar_'+w+'.json',{signal:ctl.signal,cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])));
+    if((a&&a.length)||(b&&b.length)){items=norm([...(a||[]),...(b||[])]);src='direct'}}catch(_){}
+  if(!items&&EDGE_REG_URL){try{const r=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify({a:'news'})}).then(r=>r.json());if(r&&r.ok&&r.items){items=norm(r.items);src='proxy'}}catch(_){}}
+  if(items){const seen={};NEWS.items=items.filter(x=>{const k=x.t+x.c+x.d;if(seen[k])return false;seen[k]=1;return true}).sort((x,y)=>new Date(x.d)-new Date(y.d));NEWS.at=Date.now();NEWS.src=src;NEWS.err='';
+    try{localStorage.setItem('edge_news',JSON.stringify({items:NEWS.items,at:NEWS.at,src}))}catch(_){} newsStrip();if(view==='news')render()}
+  else NEWS.err='לא הצלחנו לטעון את לוח החדשות כרגע. ננסה שוב בעוד כמה דקות.'}
+function newsList(){const c=newsCfg();return NEWS.items.filter(x=>c.cur.includes(x.c)&&(x.i==='High'||(c.med&&x.i==='Medium')))}
+const dayKey=dt=>{const d=new Date(dt);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hhmm=dt=>new Date(dt).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false});
+function newsToday(){const k=todayStr();return newsList().filter(x=>dayKey(x.d)===k)}
+function newsNear(minBefore,minAfter){const now=Date.now();return newsList().filter(x=>x.i==='High'&&new Date(x.d)-now<=minBefore*60000&&now-new Date(x.d)<=minAfter*60000)}
+function newsStrip(){let el=document.getElementById('newsStrip');const c=state.plan?newsCfg():null;
+  const hide=(()=>{try{return localStorage.getItem('edge_news_hide')===todayStr()}catch(_){return false}})();
+  const T=c&&c.on&&state.plan?newsToday():[];
+  if(!T.length||hide||(IS_STANDALONE&&!regGet())){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='newsStrip';el.className='news-strip';const hdr=document.querySelector('header.top');if(hdr)hdr.insertAdjacentElement('afterend',el);else document.body.prepend(el)}
+  const now=Date.now();const next=T.find(x=>new Date(x.d)>now);
+  el.innerHTML=`<a href="#news" class="ns-in"><b>📰 חדשות היום:</b> ${T.map(x=>{const past=new Date(x.d)<now-5*60000;return `<span class="ns-it ${past?'past':''} ${x===next?'next':''} ${x.i==='High'?'hi':'md'}">${hhmm(x.d)} ${esc(newsHe(x.t))}${c.cur.length>1?' · '+x.c:''}</span>`}).join('')}${next?`<span class="ns-cd">הבאה בעוד ${fmtLeft(new Date(next.d)-now)}</span>`:''}</a><button class="ns-x" aria-label="הסתרה להיום" title="הסתרה להיום">✕</button>`;
+  el.querySelector('.ns-x').onclick=e=>{e.preventDefault();try{localStorage.setItem('edge_news_hide',todayStr())}catch(_){}el.remove()}}
+function fmtLeft(ms){const m=Math.max(0,Math.round(ms/60000));if(m<60)return m+' דק׳';const h=Math.floor(m/60);return h+' ש׳'+(m%60?' ו־'+(m%60)+' דק׳':'')}
+function newsAlertCheck(){if(!state.plan||(IS_STANDALONE&&!regGet()))return;const c=newsCfg();if(!c.on)return;const now=Date.now();
+  let done={};try{done=JSON.parse(localStorage.getItem('edge_news_alerted')||'{}')}catch(_){}
+  const due=newsList().filter(x=>{const dt=new Date(x.d)-now;return x.i==='High'&&dt>0&&dt<=c.lead*60000&&!done[x.t+x.d]});
+  if(!due.length)return;due.forEach(x=>done[x.t+x.d]=now);
+  Object.keys(done).forEach(k=>{if(now-done[k]>8*864e5)delete done[k]});try{localStorage.setItem('edge_news_alerted',JSON.stringify(done))}catch(_){}
+  const first=due[0];const mins=Math.round((new Date(first.d)-now)/60000);
+  let el=document.getElementById('newsAlert');if(el)el.remove();el=document.createElement('div');el.id='newsAlert';el.className='news-alert';
+  el.innerHTML=`<div class="na-card"><div class="na-k">⚠️ חדשות בעוד ${mins} דקות</div><div class="na-t">${due.map(x=>`${hhmm(x.d)} · ${esc(newsHe(x.t))} <span class="na-c">${x.c}</span>`).join('<br>')}</div>${first.f||first.p?`<div class="na-s">צפי: ${esc(first.f||'–')} · קודם: ${esc(first.p||'–')}</div>`:''}<div class="na-m">חדשה חזקה מזיזה את הגרף בחדות ומרחיבה מרווחים. כדאי לסגור או להגן על עסקאות פתוחות, ולא לפתוח עסקה חדשה סביב השעה הזאת, אלא אם זה חלק מהתכנית שלך.</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn primary" data-na-ok>הבנתי</button><a class="btn" href="#news" data-na-ok>ללוח החדשות</a></div></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));el.querySelectorAll('[data-na-ok]').forEach(b=>b.addEventListener('click',()=>{el.classList.remove('on');setTimeout(()=>el.remove(),300)}));
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(_){} try{const A=new (window.AudioContext||window.webkitAudioContext)();const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start();setTimeout(()=>{o.frequency.value=660},180);setTimeout(()=>{o.stop();A.close()},420)}catch(_){}}
+function newsWarnHTML(){const N=newsNear(newsCfg().lead,10);if(!N.length)return '';const x=N[0];const dt=new Date(x.d)-Date.now();
+  return `<div class="note bad" style="margin-bottom:12px"><b>📰 ${dt>0?'בעוד '+fmtLeft(dt):'לפני '+fmtLeft(-dt)}: ${esc(newsHe(x.t))} (${x.c}).</b> סביב חדשה חזקה הגרף קופץ והסטופ עלול להיתפס בהחלקה. שקלי לחכות שהשוק יירגע.</div>`}
+function viewNews(){const c=newsCfg();const L=newsList();const now=Date.now();
+  const byDay={};L.forEach(x=>{(byDay[dayKey(x.d)]=byDay[dayKey(x.d)]||[]).push(x)});
+  const days=Object.keys(byDay).sort().filter(k=>k>=addDays(todayStr(),-1));
+  const chip=(k,on)=>`<button type="button" class="fb-t ${on?'on':''}" data-ncur="${k}">${k}</button>`;
+  return `<section class="hero fade" style="padding-bottom:10px"><span class="eyebrow">לוח אירועים כלכליים</span><h1 class="h-hero" style="font-size:clamp(28px,5vw,44px)">החדשות <span class="hl">שמזיזות את הגרף.</span></h1>
+    <p class="hero-sub">רק האירועים בעלי ההשפעה הגבוהה, בשעון ישראל. ביום עם חדשות תופיע שורה קטנה למעלה, ו־${c.lead} דקות לפני כל חדשה חזקה תקפוץ התראה גדולה.</p></section>
+  ${NEWS.err&&!L.length?`<div class="note bad">${NEWS.err}</div>`:''}
+  ${days.length?days.map(k=>`<div class="card fade news-day ${k===todayStr()?'today':''}"><div class="card-h"><h3>${k===todayStr()?'היום · ':''}יום ${DAYS_HE[pdate(k).getDay()]} ${fmtDate(k)}</h3><span class="hint">${byDay[k].length} אירועים</span></div>
+    ${byDay[k].map(x=>{const past=new Date(x.d)<now;return `<div class="news-row ${past?'past':''}"><span class="nr-time num">${hhmm(x.d)}</span><span class="nr-imp ${x.i==='High'?'hi':'md'}" title="${x.i==='High'?'השפעה גבוהה':'השפעה בינונית'}">${x.i==='High'?'●●●':'●●'}</span><span class="nr-cur">${x.c}</span><span class="nr-t"><b>${esc(newsHe(x.t))}</b>${NEWS_HE[x.t]?`<small>${esc(x.t)}</small>`:''}</span><span class="nr-v small muted">${x.a?`בפועל <b>${esc(x.a)}</b> · `:''}צפי ${esc(x.f||'–')} · קודם ${esc(x.p||'–')}</span></div>`}).join('')}</div>`).join('')
+    :`<div class="empty">${NEWS.at?'אין חדשות בעלות השפעה גבוהה בימים הקרובים במטבעות שבחרת.':'טוען את לוח החדשות…'}</div>`}
+  <div class="card fade"><div class="card-h"><h3>הגדרות חדשות</h3></div>
+    <div class="small muted" style="margin-bottom:6px">אילו מטבעות משפיעים על מה שאת/ה סוחר/ת? לזהב, לנאסד״ק ולביטקוין: USD.</div>
+    <div class="fb-types">${NEWS_CUR.map(k=>chip(k,c.cur.includes(k))).join('')}</div>
+    <div class="row" style="margin-top:12px;gap:16px;flex-wrap:wrap"><label class="reg-ck" style="margin:0"><input type="checkbox" id="n_med" ${c.med?'checked':''}> להציג גם חדשות בהשפעה בינונית</label>
+      <label class="reg-ck" style="margin:0"><input type="checkbox" id="n_on" ${c.on?'checked':''}> התראות פעילות</label>
+      <label class="f" style="flex-direction:row;align-items:center;gap:8px;margin:0">התראה כמה דקות לפני<input type="number" min="5" max="120" id="n_lead" value="${c.lead}" style="width:70px"></label></div>
+    <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm" data-nrefresh>רענון עכשיו</button><a class="btn sm" href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">ללוח המלא ב-Investing ↗</a></div>
+    <div class="small muted" style="margin-top:8px">מקור הנתונים: לוח האירועים הכלכליים של ForexFactory, עם אותם אירועים ורמות השפעה כמו ב-Investing. מתעדכן כל חצי שעה${NEWS.at?' · עודכן לאחרונה '+new Date(NEWS.at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):''}.</div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ncur],[data-nrefresh]');if(!t||!state.plan)return;const p=state.plan;
+  if(t.dataset.ncur){const k=t.dataset.ncur;const cur=new Set(newsCfg().cur);cur.has(k)?cur.delete(k):cur.add(k);if(!cur.size)cur.add('USD');p.newsCur=[...cur];savePlan();render();newsStrip();return}
+  if(t.matches('[data-nrefresh]')){toast('מרעננים…');newsFetch(true).then(()=>render())}});
+document.addEventListener('change',e=>{const p=state.plan;if(!p)return;const id=e.target.id;
+  if(id==='n_med'){p.newsMed=e.target.checked;savePlan();render();newsStrip()}
+  if(id==='n_on'){p.newsOn=e.target.checked;savePlan();newsStrip()}
+  if(id==='n_lead'){p.newsLead=String(Math.max(5,Math.min(120,num(e.target.value)||30)));savePlan()}});
+setTimeout(()=>{newsFetch().then(()=>{newsStrip();newsAlertCheck()})},1500);
+setInterval(()=>{newsFetch();newsStrip();newsAlertCheck()},30000);
 /* ============ quote suggestions ============ */
 function qSugGet(){try{return JSON.parse(localStorage.getItem('edge_qsug')||'[]')}catch(_){return []}}
 async function sendQuoteSug(t,by){const list=qSugGet();list.push({t,by,at:Date.now()});try{localStorage.setItem('edge_qsug',JSON.stringify(list.slice(-30)))}catch(_){}
