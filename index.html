@@ -554,6 +554,7 @@ body.reg-on .fb-fab{display:none}
 .pc-wt{display:flex;align-items:center;justify-content:center;border-radius:12px;background:#120F2E;border:1px dashed #2A2654;font-weight:800;font-size:13px;direction:ltr}.pc-wt .pos{color:#5ED3C3}.pc-wt .neg{color:#FF4F7B}
 .pc-list{display:flex;flex-direction:column;gap:6px}.pc-tr{display:flex;align-items:center;gap:8px;background:#17153A;border-radius:12px;padding:8px 10px;flex-wrap:wrap}
 @media(max-width:480px){.pc-d{min-height:54px;border-radius:9px}.pc-p{font-size:11px}.pc-c{display:none}.pc-wh,.pc-w{gap:3px}.pc-wt{font-size:10px;border-radius:9px}.pc-sum>div{min-width:76px;padding:6px 8px}}
+.demo-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:linear-gradient(90deg,#9B5CFF,#4B8BFF);color:#fff;font-size:14px;text-align:center}.demo-bar .btn{background:#FFC24A;color:#141230;border:0;padding:4px 12px;min-height:0}@media(max-width:480px){.demo-bar{font-size:12.5px;flex-wrap:nowrap;text-align:right}.demo-bar span{flex:1}}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
@@ -571,7 +572,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12h</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12i</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -592,6 +593,12 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 <div class="dock" id="dock" hidden></div>
 
 <script>
+/* ============ DEMO MODE: ?demo=1 → in-memory storage, sample data, nothing persisted ============ */
+const IS_DEMO=/[?&]demo(=1|&|$)/.test(location.search);
+if(IS_DEMO){const mem={edge_reg:JSON.stringify({uid:'demo',email:'',name:'סוחרת לדוגמה',at:Date.now(),demo:true})};
+  const ls={getItem:k=>Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear:()=>{Object.keys(mem).forEach(k=>delete mem[k])},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
+  try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true,writable:false})}catch(e){}}
+
 /* ============ constants ============ */
 const DAYS_HE=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const DAYS_ICS=['SU','MO','TU','WE','TH','FR','SA'];
@@ -743,7 +750,7 @@ async function init(){
     });
   }else{
     S.localReason=(db&&id)?'no-permission':'signed-out';
-    state.mode='local';lsLoad();if(state.plan){state.plan={...newPlan(),qv:1,...state.plan};migrate()}state.ready=true;
+    state.mode='local';if(IS_DEMO)demoSeed();else lsLoad();if(state.plan){state.plan={...newPlan(),qv:1,...state.plan};migrate()}state.ready=true;
     setSync('warn','מצב דפדפן: נשמר במכשיר הזה');render();
   }
 }
@@ -759,8 +766,8 @@ function switchToLocal(reason){
   toast('אין הרשאה לשמור בענן, אז עברנו למצב דפדפן. הנתונים נשמרים במכשיר הזה.');render();
 }
 function localBanner(){
-  if(state.mode!=='local')return '';
-  const sy=IS_STANDALONE?syGet():{};const canSync=IS_STANDALONE&&EDGE_REG_URL&&window.crypto&&crypto.subtle;
+  if(state.mode!=='local'||IS_DEMO)return '';
+  const sy=IS_STANDALONE&&!IS_DEMO?syGet():{};const canSync=IS_STANDALONE&&!IS_DEMO&&EDGE_REG_URL&&window.crypto&&crypto.subtle;
   if(sy.on)return `<div class="note fade" style="border-color:var(--teal);background:var(--teal-soft)"><div class="row"><div class="stack" style="gap:2px;flex:1;min-width:240px"><b>☁️ הסנכרון פעיל</b><span class="small">היומן נשמר מוצפן בענן ומתעדכן בכל מכשיר שמתחברים ממנו עם <span dir="ltr">${esc(sy.email||'')}</span> וסיסמת היומן.</span></div>
     <div class="row"><button class="btn sm" id="syNowBtn">סנכרון עכשיו</button><button class="btn sm" id="copyBackup">העתקת גיבוי</button></div></div></div>`;
   return `<div class="note fade" style="border-color:var(--teal);background:var(--teal-soft)"><div class="row"><div class="stack" style="gap:2px;flex:1;min-width:240px"><b>מצב דפדפן</b><span class="small">הנתונים נשמרים כרגע בדפדפן הזה בלבד.${canSync?' כדי שהיומן יהיה זמין גם בטלפון, במחשב ובאייקון, מפעילים סנכרון מוצפן.':' כדאי לשמור גיבוי פעם בשבוע.'}</span></div>
@@ -2359,7 +2366,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12h';
+const APPV='26.12i';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2802,7 +2809,7 @@ const IS_STANDALONE=!(window.claude&&typeof window.claude.use==='function');
 function regGet(){try{return JSON.parse(localStorage.getItem('edge_reg')||'null')}catch(e){return null}}
 function regSet(r){try{localStorage.setItem('edge_reg',JSON.stringify(r))}catch(e){}}
 function regDevice(){return /Mobi|Android|iPhone/i.test(navigator.userAgent)?'טלפון':'מחשב'}
-async function regSend(payload){if(!EDGE_REG_URL)return false;try{const r=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();return !!j.ok}catch(e){return false}}
+async function regSend(payload){if(!EDGE_REG_URL)return false;if(IS_DEMO&&payload&&payload.a!=='feedback')return false;if(IS_DEMO)payload={...payload,name:'(דמו) '+(payload.name||''),email:''};try{const r=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify(payload)});const j=await r.json();return !!j.ok}catch(e){return false}}
 function regStats(){return{trades:state.trades.length,days:Object.values(state.days).filter(d=>d&&(d.adhered!==null&&d.adhered!==undefined||d.mind)).length}}
 async function regHeartbeat(){const r=regGet();if(!r||!r.email)return;
   if(r.pending){const ok=await regSend({...r.pending,...regStats()});if(ok){delete r.pending;regSet(r)}return}
@@ -2936,6 +2943,37 @@ function openSync(mode){/* mode: 'setup' (after register / from banner) | 'login
     wire();
   })}
 
+/* ============ demo seed ============ */
+function demoSeed(){const t=todayStr();const P=newPlan();
+  Object.assign(P,{name:'התכנית של דנה (דמו)',type:'both',rules:['נכנסת רק לסטאפ שכתוב בתכנית','סטופ נכנס עם הכניסה, לא מזיזים אותו אחורה','מקסימום 2 עסקאות ביום','אחרי 2 הפסדים ברצף: סוגרת את המחשב','לא נכנסת 5 דקות לפני ואחרי חדשה חזקה'],
+    assets:['NQ','GC','BTC'],sessions:['ניו יורק am'],strategies:['פריצת טווח פתיחה','חזרה לממוצע','המשך מגמה'],triggers:['פריצה עם נר סגירה מעל הטווח','דחייה מרמת VWAP'],
+    personalRisk:'1',nostroRiskPct:'0.5',maxLossesDay:'2',maxTradesDay:'2',dailyLossLimit:'300',dailyTarget:'600',minReadiness:'6',
+    meetings:{weekly:{day:'5',time:'20:00'},monthly:{dom:'1',time:'20:30'},quarterly:{dom:'1',time:'21:00'}},newsCur:['USD']});
+  const A1={id:uid(),name:'תיק אישי',kind:'personal',firm:'',start:'10000',dd:'',trailing:false,riskPct:'1',opened:addDays(t,-60),closed:'',status:'active',cost:''};
+  const A2={id:uid(),name:'Topstep 50K',kind:'nostro',firm:'Topstep',start:'50000',dd:'2000',trailing:true,riskPct:'0.5',opened:addDays(t,-40),closed:'',status:'active',cost:'49'};
+  let sd=11;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const notesW=['חיכיתי לנר סגירה מעל הטווח ורק אז נכנסתי. הרגשתי רגועה, הכול לפי התכנית.','זיהיתי את הסטאפ מראש, הכניסה הייתה נקייה. הזזתי סטופ לאיזון אחרי 1R.','המתנתי בסבלנות לאישור. היה קשה לא להיכנס מוקדם, אבל חיכיתי.'];
+  const notesL=['הסטאפ היה תקין, השוק פשוט הסתובב. הפסד טוב, נשארתי בכללים.','נכנסתי מוקדם מדי מתוך פחד לפספס. לא חיכיתי לנר סגירה.','אחרי הפסד ראשון רציתי להחזיר מהר. העסקה השנייה הייתה עסקת נקמה.'];
+  const trades=[],days={};
+  for(let i=34;i>=0;i--){const d=addDays(t,-i);const dw=pdate(d).getDay();if(dw===6)continue;
+    const day={id:d,tasks:{},readiness:5+Math.floor(r()*5),adhered:null,reward:'',punishment:'',note:''};
+    const roll=r();
+    if(roll<.13){day.adhered=true;day.noSetup=true;days[d]=day;continue}
+    const n=roll<.55?1:2;let dayGood=true;
+    for(let k=0;k<n;k++){const strat=P.strategies[Math.floor(r()*3)];const good=r()<(strat==='פריצת טווח פתיחה'?.85:.65);const win=r()<(good?.55:.38);const risk=A2&&r()<.5?250:100;
+      const pnl=win?Math.round(risk*(1.4+r()*1.4)):-Math.round(risk*(.7+r()*.35));const tag=win?(good?'good_win':'bad_win'):(good?'good_loss':'bad_loss');if(!good)dayGood=false;
+      trades.push({id:uid(),date:d,time:'16:'+String(31+Math.floor(r()*25)).padStart(2,'0'),accountId:risk===250?A2.id:A1.id,asset:P.assets[Math.floor(r()*2)],dir:r()<.5?'long':'short',pnl:String(pnl),risk:String(risk),rrActual:win?(pnl/risk).toFixed(2):'',tag,strategies:[strat],mistakes:good?[]:['כניסה מוקדמת'],emotion:good?'רגועה':'פחד לפספס',notes:(win?notesW:notesL)[Math.floor(r()*3)]})}
+    day.adhered=dayGood;if(i===1)day.note='לחכות לנר סגירה מעל הטווח. לא לרדוף.';
+    if(r()<.6)day.mind={feel:['רגועה','מרוכזת','לחוצה קצת'][Math.floor(r()*3)],lvl:6+Math.floor(r()*4),commit:'לחכות לטריגר',at:Date.now()};
+    days[d]=day}
+  const W={id:uid(),kind:'weekly',date:addDays(t,-2),from:addDays(t,-8),to:addDays(t,-2),items:{},notes:'השבוע נכנסתי פעמיים מוקדם מדי, ושתיהן הפסדים רעים. הפריצות עם נר סגירה עובדות. מסקנה: לחכות לסגירה, תמיד.'};
+  Object.assign(state,{plan:{...P,qv:1},accounts:[A1,A2],trades,days,meetings:[W],ledger:[{id:uid(),date:A2.opened,kind:'purchase',amount:'49',note:'רכישת Topstep 50K',accountId:A2.id}]});
+  try{migrate()}catch(_){}
+}
+function demoBar(){if(!IS_DEMO)return;let el=document.getElementById('demoBar');if(el)return;el=document.createElement('div');el.id='demoBar';el.className='demo-bar';
+  el.innerHTML=`<span>🎬 <b>מצב דמו:</b> נתונים לדוגמה, אפשר ללחוץ על הכול. שום דבר לא נשמר.</span><a class="btn sm primary" href="${location.pathname}">להרשמה חינם ←</a>`;
+  document.body.prepend(el)}
+setTimeout(()=>{demoBar();if(IS_DEMO)setSync('ok','🎬 מצב דמו')},300);
 /* ============ install guide on the registration screen ============ */
 function regEnv(){const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const android=/Android/.test(ua);
   const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
