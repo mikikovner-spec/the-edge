@@ -539,6 +539,11 @@ body.reg-on .fb-fab{display:none}
 .na-k{font-size:15px;font-weight:900;color:#FF8FA8;letter-spacing:.5px}.na-t{font-size:24px;font-weight:900;line-height:1.4;margin:8px 0;color:#fff}.na-c{font-size:13px;background:#FF4F7B;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}.na-s{color:#FFC24A;font-weight:700}.na-m{color:#d8d8e6;font-size:14px;line-height:1.6;margin-top:8px}
 .news-day.today{border-color:#FF4F7B88}.news-row{display:grid;grid-template-columns:52px 40px 42px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #2A2654}.news-row:first-of-type{border-top:0}.news-row.past{opacity:.5}
 .nr-time{font-weight:800}.nr-imp.hi{color:#FF4F7B;letter-spacing:-2px}.nr-imp.md{color:#FFC24A;letter-spacing:-2px}.nr-cur{font-weight:800;font-size:12px;background:#221F4A;border-radius:6px;padding:2px 6px;text-align:center}.nr-t b{display:block}.nr-t small{color:#8A8AA0;font-size:11px}.nr-v{grid-column:2/-1}
+.sc-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.sc-card{background:#17153A;border:1px solid #2A2654;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}.sc-card.empty-s{opacity:.7}
+.sc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.sc-h b{font-size:17px}.sc-spark{width:100%;height:44px}
+.sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sc-grid>div{background:#120F2E;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:1px}.sc-grid small{font-size:10.5px;color:#8A8AA0}.sc-grid b{font-size:15px;direction:ltr;text-align:right}
+.sc-disc{display:flex;align-items:center;gap:8px}.sc-bar{flex:1;height:8px;border-radius:99px;background:#2A2654;overflow:hidden}.sc-bar i{display:block;margin-inline-start:0;margin-left:auto;height:100%;background:linear-gradient(90deg,#5ED3C3,#9B5CFF);border-radius:99px}
+.sc-edge{background:rgba(255,194,74,.08);border:1px solid #FFC24A44;border-radius:10px;padding:6px 8px}.sc-v{font-weight:800;font-size:14px;border-radius:10px;padding:8px 10px;background:#120F2E}.sc-v.pos{color:#5ED3C3}.sc-v.neg{color:#FF4F7B}.sc-v.warn{color:#FFC24A}.sc-v.muted{color:#b9b9cc}
 .pc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pc-head h3{margin:0;font-size:20px;min-width:120px;text-align:center}.pc-acc{max-width:160px}
 .pc-sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.pc-sum>div{background:#17153A;border:1px solid #2A2654;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:92px}.pc-sum small{color:#8A8AA0;font-size:11px}
 .pc-grid{display:flex;flex-direction:column;gap:6px}.pc-wh,.pc-w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.9fr);gap:6px}.pc-wh span{text-align:center;font-size:12px;color:#8A8AA0;font-weight:700}
@@ -566,7 +571,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12g</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12h</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1095,8 +1100,7 @@ function viewJournal(){
     ${list.length?tradesTable(list,true):`<div class="empty">${all.length?'אין עסקאות בתגית הזאת.':'עדיין אין עסקאות ביומן.'}</div>`}
   </div>
   ${milestoneCard()}
-  ${Object.keys(byStrat).length?`<div class="card"><div class="card-h"><h2>ביצועים לפי אסטרטגיה</h2></div><div class="tbl-wrap"><table><thead><tr><th>אסטרטגיה</th><th>עסקאות</th><th>הצלחה</th><th>RR ממוצע</th><th>תוצאה</th></tr></thead><tbody>
-  ${Object.entries(byStrat).map(([s,l])=>{const x=tradeStats(l);return `<tr><td>${esc(s)}</td><td class="num">${x.n}</td><td>${pct(x.winRate)}</td><td class="num">${x.avgRR?'1:'+x.avgRR.toFixed(2):'–'}</td><td>${money(x.pnl,true)}</td></tr>`}).join('')}</tbody></table></div></div>`:''}`;
+  ${stratCards()}`;
 }
 
 /* trade modal */
@@ -2355,7 +2359,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12g';
+const APPV='26.12h';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -3040,6 +3044,48 @@ document.addEventListener('change',e=>{const p=state.plan;if(!p)return;const id=
   if(id==='n_lead'){p.newsLead=String(Math.max(5,Math.min(120,num(e.target.value)||30)));savePlan()}});
 setTimeout(()=>{newsFetch().then(()=>{newsStrip();newsAlertCheck()})},1500);
 setInterval(()=>{newsFetch();newsStrip();newsAlertCheck()},30000);
+/* ============ strategy performance cards ============ */
+function stratSpark(list,id){const L=[...list].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));if(L.length<2)return '';let c=0;const pts=L.map(t=>c+=num(t.pnl));const mn=Math.min(0,...pts),mx=Math.max(0,...pts),W=220,H=44,r=(mx-mn)||1;
+  const xy=pts.map((v,i)=>[(i/(pts.length-1))*W,H-((v-mn)/r)*H]);const z=H-((0-mn)/r)*H;const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" class="sc-spark" preserveAspectRatio="none" aria-label="עקומת הון"><line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="#3A3570" stroke-dasharray="3 3"/><polyline fill="none" stroke="${last>=0?'#5ED3C3':'#FF4F7B'}" stroke-width="2.2" stroke-linejoin="round" points="${xy.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}"/></svg>`}
+function stratEval(list){const n=list.length;const W=list.filter(t=>num(t.pnl)>0),L=list.filter(t=>num(t.pnl)<0);
+  const avgW=W.length?W.reduce((a,t)=>a+num(t.pnl),0)/W.length:0,avgL=L.length?L.reduce((a,t)=>a+num(t.pnl),0)/L.length:0;
+  const st=tradeStats(list);const exp=n?st.pnl/n:0;
+  const rs=list.filter(t=>num(t.risk)>0);const expR=rs.length?rs.reduce((a,t)=>a+num(t.pnl)/num(t.risk),0)/rs.length:null;
+  const good=list.filter(t=>t.tag==='good_win'||t.tag==='good_loss'),bad=list.filter(t=>t.tag==='bad_win'||t.tag==='bad_loss');
+  const gP=good.reduce((a,t)=>a+num(t.pnl),0),bP=bad.reduce((a,t)=>a+num(t.pnl),0);
+  const dow={};list.forEach(t=>{if(!t.date)return;const k=pdate(t.date).getDay();dow[k]=(dow[k]||0)+num(t.pnl)});const bd=Object.entries(dow).sort((a,b)=>b[1]-a[1]);
+  let verdict,vc;
+  if(n<30){verdict=`מוקדם לשפוט: עוד ${30-n} עסקאות עד שתתחיל להסתמן מגמה.`;vc='muted'}
+  else if(n<100){verdict=exp>0?'מסתמנת מגמה חיובית. ממשיכים לאסוף נתונים עד 100 עסקאות.':'מסתמנת מגמה שלילית. כדאי לבדוק בישיבת ההנהלה מה לא עובד.';vc=exp>0?'pos':'neg'}
+  else if(exp>0&&st.pf>=1.2&&st.goodPct>=70){verdict='אסטרטגיה מוכחת. אפשר לשקול להגדיל סיכון בהדרגה.';vc='pos'}
+  else if(exp>0){verdict='רווחית, אבל יש מקום לשיפור: '+(st.goodPct<70?'רק '+Math.round(st.goodPct)+'% מהעסקאות לפי התכנית.':'יחס הרווח להפסד נמוך.');vc='warn'}
+  else {verdict='לא רווחית אחרי 100 עסקאות. זה הזמן להחליט בישיבת ההנהלה: לשנות, להשהות או לוותר.';vc='neg'}
+  return{n,st,avgW,avgL,exp,expR,good,bad,gP,bP,bestDay:bd.length?bd[0]:null,worstDay:bd.length>1?bd[bd.length-1]:null,verdict,vc}}
+function stratCards(){const p=state.plan;const all=state.trades;
+  const names=[...new Set([...(p.strategies||[]),...all.flatMap(t=>t.strategies||[])])];
+  if(!names.length)return '';
+  const none=all.filter(t=>!(t.strategies||[]).length);
+  const card=(name,list,isNone)=>{const E=stratEval(list);const st=E.st;const prog=Math.min(100,E.n);const r=22,C=2*Math.PI*r;
+    if(!E.n)return `<div class="sc-card empty-s"><div class="sc-h"><b>${esc(name)}</b></div><div class="small muted">עוד אין עסקאות באסטרטגיה הזאת. כשרושמים עסקה, מסמנים בה את האסטרטגיה.</div></div>`;
+    return `<div class="sc-card"><div class="sc-h"><div><b>${esc(name)}</b><div class="small muted">${E.n} עסקאות · ${money(st.pnl,true)}</div></div>
+      <svg width="56" height="56" viewBox="0 0 56 56" class="sc-ring" aria-label="${E.n} מתוך 100 עסקאות"><circle cx="28" cy="28" r="${r}" fill="none" stroke="#2A2654" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="url(#scg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C*prog/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="27" text-anchor="middle" font-size="13" font-weight="900" fill="#F2F2F7">${E.n}</text><text x="28" y="39" text-anchor="middle" font-size="8" fill="#8A8AA0">מתוך 100</text></svg></div>
+      ${stratSpark(list)}
+      <div class="sc-grid">
+        <div><small>אחוז הצלחה</small><b>${pct(st.winRate)}</b></div>
+        <div><small>תוחלת לעסקה</small><b class="${E.exp>0?'pos':E.exp<0?'neg':''}">${kmoney(E.exp)}</b></div>
+        <div><small>${E.expR!==null?'תוחלת ב-R':'יחס רווח/הפסד'}</small><b>${E.expR!==null?(E.expR>=0?'+':'')+E.expR.toFixed(2)+'R':(st.pf===Infinity?'∞':st.pf.toFixed(2))}</b></div>
+        <div><small>רווח ממוצע</small><b class="pos">${kmoney(E.avgW)}</b></div>
+        <div><small>הפסד ממוצע</small><b class="neg">${kmoney(E.avgL)}</b></div>
+        <div><small>RR בפועל</small><b>${st.avgRR?'1:'+st.avgRR.toFixed(2):'–'}</b></div>
+      </div>
+      <div class="sc-disc"><div class="sc-bar"><i style="width:${st.goodPct.toFixed(0)}%"></i></div><div class="small"><b>${Math.round(st.goodPct)}%</b> מהעסקאות לפי התכנית</div></div>
+      ${E.good.length&&E.bad.length?`<div class="small sc-edge">📐 <b>היתרון האמיתי:</b> בעסקאות לפי התכנית ${money(E.gP,true)} (${E.good.length}), בעסקאות שלא לפי התכנית ${money(E.bP,true)} (${E.bad.length}).</div>`:''}
+      ${E.bestDay?`<div class="small muted">היום החזק: ${DAYS_HE[E.bestDay[0]]} (${kmoney(E.bestDay[1])})${E.worstDay&&E.worstDay[1]<0?` · החלש: ${DAYS_HE[E.worstDay[0]]} (${kmoney(E.worstDay[1])})`:''}</div>`:''}
+      <div class="sc-v ${E.vc}">${E.verdict}</div></div>`};
+  return `<div class="card fade"><div class="card-h"><h2>ביצועים לפי אסטרטגיה</h2><span class="hint">100 עסקאות נותנות מספיק נתונים לשפוט</span></div>
+    <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="scg" x1="0" x2="1"><stop offset="0" stop-color="#5ED3C3"/><stop offset="1" stop-color="#9B5CFF"/></linearGradient></defs></svg>
+    <div class="sc-wrap">${names.map(n=>card(n,all.filter(t=>(t.strategies||[]).includes(n)))).join('')}${none.length?card('בלי אסטרטגיה מסומנת',none,true):''}</div></div>`}
 /* ============ P&L calendar (לוח שנה של רווח והפסד) ============ */
 const DOW_SHORT=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳'];
 function kmoney(n){const a=Math.abs(n);const v=a>=10000?(a/1000).toFixed(0)+'K':a>=1000?(a/1000).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(a));return (n<0?'-':n>0?'+':'')+'$'+v}
