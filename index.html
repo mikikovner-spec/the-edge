@@ -539,6 +539,16 @@ body.reg-on .fb-fab{display:none}
 .na-k{font-size:15px;font-weight:900;color:#FF8FA8;letter-spacing:.5px}.na-t{font-size:24px;font-weight:900;line-height:1.4;margin:8px 0;color:#fff}.na-c{font-size:13px;background:#FF4F7B;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}.na-s{color:#FFC24A;font-weight:700}.na-m{color:#d8d8e6;font-size:14px;line-height:1.6;margin-top:8px}
 .news-day.today{border-color:#FF4F7B88}.news-row{display:grid;grid-template-columns:52px 40px 42px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #2A2654}.news-row:first-of-type{border-top:0}.news-row.past{opacity:.5}
 .nr-time{font-weight:800}.nr-imp.hi{color:#FF4F7B;letter-spacing:-2px}.nr-imp.md{color:#FFC24A;letter-spacing:-2px}.nr-cur{font-weight:800;font-size:12px;background:#221F4A;border-radius:6px;padding:2px 6px;text-align:center}.nr-t b{display:block}.nr-t small{color:#8A8AA0;font-size:11px}.nr-v{grid-column:2/-1}
+.pc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pc-head h3{margin:0;font-size:20px;min-width:120px;text-align:center}.pc-acc{max-width:160px}
+.pc-sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.pc-sum>div{background:#17153A;border:1px solid #2A2654;border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:92px}.pc-sum small{color:#8A8AA0;font-size:11px}
+.pc-grid{display:flex;flex-direction:column;gap:6px}.pc-wh,.pc-w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,.9fr);gap:6px}.pc-wh span{text-align:center;font-size:12px;color:#8A8AA0;font-weight:700}
+.pc-d{position:relative;min-height:64px;border-radius:12px;border:1px solid #2A2654;background:#17153A;color:#F2F2F7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;cursor:pointer;font:inherit}
+.pc-d.out{opacity:.25;cursor:default}.pc-d.g{background:rgba(94,211,195,calc(var(--i)*.55));border-color:#5ED3C3aa}.pc-d.r{background:rgba(255,79,123,calc(var(--i)*.55));border-color:#FF4F7Baa}.pc-d.z{background:#221F4A}.pc-d.ns{border-color:#5ED3C3;border-style:dashed}
+.pc-d.today{outline:2px solid #FFC24A;outline-offset:1px}.pc-n{position:absolute;top:4px;right:7px;font-size:11px;color:#b9b9cc}.pc-p{font-size:14px;font-weight:900;direction:ltr;margin-top:8px}.pc-c{font-size:10px;color:#d8d8e6}.pc-ns{font-size:18px;margin-top:6px}
+.pc-dot{position:absolute;top:6px;left:7px;width:6px;height:6px;border-radius:50%}.pc-dot.ok{background:#5ED3C3}.pc-dot.bad{background:#FF4F7B}
+.pc-wt{display:flex;align-items:center;justify-content:center;border-radius:12px;background:#120F2E;border:1px dashed #2A2654;font-weight:800;font-size:13px;direction:ltr}.pc-wt .pos{color:#5ED3C3}.pc-wt .neg{color:#FF4F7B}
+.pc-list{display:flex;flex-direction:column;gap:6px}.pc-tr{display:flex;align-items:center;gap:8px;background:#17153A;border-radius:12px;padding:8px 10px;flex-wrap:wrap}
+@media(max-width:480px){.pc-d{min-height:54px;border-radius:9px}.pc-p{font-size:11px}.pc-c{display:none}.pc-wh,.pc-w{gap:3px}.pc-wt{font-size:10px;border-radius:9px}.pc-sum>div{min-width:76px;padding:6px 8px}}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
@@ -556,7 +566,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12f</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12g</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1069,6 +1079,7 @@ function viewJournal(){
   const byStrat={};all.forEach(t=>(t.strategies||[]).forEach(s=>{(byStrat[s]=byStrat[s]||[]).push(t)}));
   return `
   <div class="card-h" style="margin:0"><h2>יומן מסחר</h2><div class="toolbar"><button class="btn" data-import>ייבוא מקובץ</button><button class="btn primary" data-new-trade>עסקה חדשה</button></div></div>
+  ${pnlCalendar()}
   ${reviewSection()}
   <div class="grid g4">
     ${Object.entries(TAGS).map(([k,v])=>`<div class="tile" style="cursor:pointer;${f===k?'border-color:var(--gold)':''}" data-jf="${k}"><span class="lbl"><span class="pill ${v.cls}">${v.label}</span></span><span class="val">${ts.tags[k]}</span><span class="sub">${v.sub}</span></div>`).join('')}
@@ -2344,7 +2355,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12f';
+const APPV='26.12g';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -3029,6 +3040,50 @@ document.addEventListener('change',e=>{const p=state.plan;if(!p)return;const id=
   if(id==='n_lead'){p.newsLead=String(Math.max(5,Math.min(120,num(e.target.value)||30)));savePlan()}});
 setTimeout(()=>{newsFetch().then(()=>{newsStrip();newsAlertCheck()})},1500);
 setInterval(()=>{newsFetch();newsStrip();newsAlertCheck()},30000);
+/* ============ P&L calendar (לוח שנה של רווח והפסד) ============ */
+const DOW_SHORT=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳'];
+function kmoney(n){const a=Math.abs(n);const v=a>=10000?(a/1000).toFixed(0)+'K':a>=1000?(a/1000).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(a));return (n<0?'-':n>0?'+':'')+'$'+v}
+function calTrades(){const acc=sub.calAcc||'all';return state.trades.filter(t=>t.date&&(acc==='all'||t.accountId===acc))}
+function calDayData(k,T){const ts=T.filter(t=>t.date===k);const pnl=ts.reduce((a,t)=>a+num(t.pnl),0);const d=state.days[k]||{};return{ts,pnl,d}}
+function pnlCalendar(){
+  const today=todayStr();const ym=sub.calMonth||today.slice(0,7);const [Y,M]=ym.split('-').map(Number);
+  const first=new Date(Y,M-1,1),last=new Date(Y,M,0);const T=calTrades();
+  // weeks Sun..Fri (Saturday folded into Friday's week)
+  let start=new Date(first);start.setDate(1-first.getDay());
+  const weeks=[];for(let w=new Date(start);w<=last;w.setDate(w.getDate()+7)){const wk=[];for(let i=0;i<6;i++){const d=new Date(w);d.setDate(w.getDate()+i);wk.push(d)}const sat=new Date(w);sat.setDate(w.getDate()+6);weeks.push({days:wk,sat})}
+  const k=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const mT=T.filter(t=>t.date.startsWith(ym));const mP=mT.reduce((a,t)=>a+num(t.pnl),0);
+  const dayMap={};mT.forEach(t=>{dayMap[t.date]=(dayMap[t.date]||0)+num(t.pnl)});const dv=Object.values(dayMap);
+  const gD=dv.filter(v=>v>0).length,rD=dv.filter(v=>v<0).length;const best=dv.length?Math.max(...dv):0,worst=dv.length?Math.min(...dv):0;
+  const patient=Object.keys(state.days).filter(x=>x.startsWith(ym)&&state.days[x]&&state.days[x].noSetup).length;
+  const maxAbs=Math.max(1,...dv.map(Math.abs));
+  const cell=d=>{const key=k(d);const inM=d.getMonth()===M-1;const {ts,pnl,d:dd}=calDayData(key,T);
+    const sat=new Date(d);sat.setDate(d.getDate()+1);const satT=d.getDay()===5?calDayData(k(sat),T):null;
+    const allTs=satT?[...ts,...satT.ts]:ts;const P=satT?pnl+satT.pnl:pnl;
+    const inten=allTs.length?Math.min(1,.25+Math.abs(P)/maxAbs*.75):0;
+    const cls=!inM?'out':allTs.length?(P>0?'g':P<0?'r':'z'):(dd.noSetup?'ns':'');
+    return `<button type="button" class="pc-d ${cls} ${key===today?'today':''}" ${inM?`data-calday="${key}"`:'disabled'} style="--i:${inten.toFixed(2)}"><span class="pc-n">${d.getDate()}</span>${allTs.length?`<b class="pc-p">${kmoney(P)}</b><span class="pc-c">${allTs.length} עס׳</span>`:dd.noSetup&&inM?'<span class="pc-ns">✋</span>':''}${dd.adhered===false&&inM?'<i class="pc-dot bad" title="לא נצמדתי"></i>':dd.adhered===true&&!dd.noSetup&&inM?'<i class="pc-dot ok" title="לפי התכנית"></i>':''}</button>`};
+  const wkTotal=wk=>{const keys=[...wk.days.map(k),k(wk.sat)];const ts=T.filter(t=>keys.includes(t.date));const P=ts.reduce((a,t)=>a+num(t.pnl),0);return ts.length?`<span class="${P>0?'pos':P<0?'neg':''}">${kmoney(P)}</span>`:'<span class="muted">–</span>'};
+  const prev=new Date(Y,M-2,1),next=new Date(Y,M,1);const ymOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+  const accs=state.accounts.filter(a=>T.length||true);
+  return `<div class="card fade pc">
+    <div class="pc-head"><button type="button" class="btn sm ghost" data-calm="${ymOf(prev)}" aria-label="החודש הקודם">→</button><h3>${MONTHS_HE[M-1]} ${Y}</h3><button type="button" class="btn sm ghost" data-calm="${ymOf(next)}" aria-label="החודש הבא">←</button>${ym!==today.slice(0,7)?`<button type="button" class="btn sm" data-calm="${today.slice(0,7)}">היום</button>`:''}<span class="spacer"></span>
+      ${state.accounts.length>1?`<select id="calAcc" class="pc-acc"><option value="all">כל התיקים</option>${state.accounts.map(a=>`<option value="${a.id}" ${sub.calAcc===a.id?'selected':''}>${esc(a.name||'תיק')}</option>`).join('')}</select>`:''}</div>
+    <div class="pc-sum"><div><small>החודש</small>${money(mP,true)}</div><div><small>ימים ירוקים</small><b class="pos">${gD}</b></div><div><small>ימים אדומים</small><b class="neg">${rD}</b></div><div><small>ימי סבלנות ✋</small><b style="color:var(--teal)">${patient}</b></div>${dv.length?`<div><small>היום הטוב</small>${money(best,true)}</div><div><small>היום הקשה</small>${money(worst,true)}</div>`:''}</div>
+    <div class="pc-grid"><div class="pc-wh">${DOW_SHORT.map(x=>`<span>${x}</span>`).join('')}<span>שבוע</span></div>
+      ${weeks.map(wk=>`<div class="pc-w">${wk.days.map(cell).join('')}<div class="pc-wt">${wkTotal(wk)}</div></div>`).join('')}</div>
+    <div class="small muted" style="margin-top:8px">לוחצים על יום כדי לראות את העסקאות שלו. ✋ = יום בלי תרחיש · נקודה ירוקה = יום לפי התכנית · נקודה אדומה = לא נצמדתי. עסקאות של שבת נספרות ביום שישי.</div>
+  </div>`}
+function openCalDay(key){const T=calTrades();const sat=pdate(key).getDay()===5?addDays(key,1):null;
+  const ts=T.filter(t=>t.date===key||(sat&&t.date===sat)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));const P=ts.reduce((a,t)=>a+num(t.pnl),0);const d=state.days[key]||{};
+  modal(`<div class="row"><h2>יום ${DAYS_HE[pdate(key).getDay()]} ${fmtDate(key)}</h2><span class="spacer"></span><button class="btn ghost sm" data-close>סגירה</button></div>
+    <div class="pc-sum" style="margin-top:0"><div><small>תוצאת היום</small>${money(P,true)}</div><div><small>עסקאות</small><b>${ts.length}</b></div><div><small>מצב</small><b>${d.noSetup?'✋ אין תרחיש':d.adhered===true?'לפי התכנית':d.adhered===false?'לא נצמדתי':'–'}</b></div></div>
+    ${ts.length?`<div class="pc-list">${ts.map(t=>`<div class="pc-tr"><span class="num muted">${esc(t.time||'')}</span><b>${esc(t.asset||'–')}</b>${t.tag&&TAGS[t.tag]?`<span class="tag ${TAGS[t.tag].cls}">${TAGS[t.tag].label}</span>`:''}<span class="spacer"></span>${money(num(t.pnl),true)}<button class="btn sm ghost" data-open-trade="${t.id}">פתיחה</button></div>`).join('')}</div>`:`<div class="empty">${d.noSetup?'יום של סבלנות: לא היה תרחיש, ולא נכנסת. גם זה לפי התכנית.':'אין עסקאות ביום הזה.'}</div>`}
+    ${d.note?`<div class="note" style="margin-top:12px"><b>פתק למחר:</b> ${esc(d.note)}</div>`:''}`)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-calm],[data-calday]');if(!t)return;
+  if(t.dataset.calm){sub.calMonth=t.dataset.calm;render();return}
+  if(t.dataset.calday)openCalDay(t.dataset.calday)});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='calAcc'){sub.calAcc=e.target.value;render()}});
 /* ============ quote suggestions ============ */
 function qSugGet(){try{return JSON.parse(localStorage.getItem('edge_qsug')||'[]')}catch(_){return []}}
 async function sendQuoteSug(t,by){const list=qSugGet();list.push({t,by,at:Date.now()});try{localStorage.setItem('edge_qsug',JSON.stringify(list.slice(-30)))}catch(_){}
