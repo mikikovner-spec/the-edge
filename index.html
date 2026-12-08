@@ -581,7 +581,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12k</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12l</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1044,7 +1044,7 @@ function viewSessionBase(){
   <div class="grid g2">
     <div class="card">
       <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">לקרוא לפני כל סשן</span></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🛠️ לנסח בסדנת השיטה</a></div>`}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🧪 לנסח במעבדת הכללים</a></div>`}
       ${(has(p.maxLossesDay)||has(p.dailyLossLimit)||has(p.dailyTarget)||has(p.maxTradesDay))?`<div class="row small" style="margin-top:12px;gap:14px">
         ${has(p.maxTradesDay)?`<span class="pill gold">עד ${num(p.maxTradesDay)} עסקאות ביום</span>`:''}
         ${has(p.maxLossesDay)?`<span class="pill gold">עד ${num(p.maxLossesDay)} הפסדים ביום</span>`:''}
@@ -1457,7 +1457,7 @@ function viewPlan(){
   </div>
   <div class="card">
     <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">יוצגו מול העיניים לפני כל סשן</span></div>
-    <button type="button" class="coach-cta" data-coach><span class="cc-ico">🛠️</span><span><b>קשה לנסח כללים? סדנת השיטה תעזור</b><small>כותבים לו את האסטרטגיה במילים שלך, וביחד מגיעים לנקודת כניסה מדויקת, טריגרים, סטופ, יעד ומתי לא נכנסים.</small></span><span class="cc-go">לפתוח ←</span></button>
+    <button type="button" class="coach-cta" data-coach><span class="cc-ico">🧪</span><span><b>קשה לנסח כללים? מעבדת הכללים תעזור</b><small>כותבים לו את האסטרטגיה במילים שלך, וביחד מגיעים לנקודת כניסה מדויקת, טריגרים, סטופ, יעד ומתי לא נכנסים.</small></span><span class="cc-go">לפתוח ←</span></button>
     ${listEditor('rules','כלל חדש, לדוגמה: נכנסים רק אחרי אישור',true)}
   </div>
   ${autoRulesCard()}
@@ -2399,7 +2399,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12k';
+const APPV='26.12l';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2448,7 +2448,7 @@ function phOpen(){
   <div class="ph-callout"><span class="ph-ic">👂</span><div><b>מקשיבים לטריגר. לא נוקשים, לא קופצים.</b><div class="small">מחכים לסגירת הנר ולאישור מלא לפי התכנית. אין טריגר, אין עסקה.</div></div></div>
   <div class="grid g2 ph-open">
     <div class="card"><div class="card-h"><h3>הכללים מול העיניים</h3></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🛠️ לנסח בסדנת השיטה</a></div>'}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🧪 לנסח במעבדת הכללים</a></div>'}
       ${iftList(['before_entry'])}</div>
     <div class="card"><div class="card-h"><h3>פרטי העסקה</h3></div>
       <div class="grid g2">
@@ -3219,7 +3219,7 @@ function coachAIAvail(){if(S.coachOff)return false;if(S.sample)return true;retur
 function coachVague(t){const w=VAGUE.filter(v=>String(t).includes(v));return w.length?w:null}
 function coachPrompt(c,userText){const p=state.plan;const L=a=>JSON.stringify(a||[]);
  const hist=c.msgs.slice(-16).map(m=>(m.r==='u'?'סוחרת: ':'מאמן: ')+m.t).join('\n');
- return `את/ה "סדנת השיטה" של THE EDGE, אפליקציה למשמעת מסחר. התפקיד: לעזור לסוחרת להפוך את האסטרטגיה שהיא כבר למדה לכללים מדויקים, מדידים ובינאריים (כן/לא), שאפשר לבדוק לפני כל עסקה.
+ return `את/ה "מעבדת הכללים" של THE EDGE, אפליקציה למשמעת מסחר. התפקיד: לעזור לסוחרת להפוך את האסטרטגיה שהיא כבר למדה לכללים מדויקים, מדידים ובינאריים (כן/לא), שאפשר לבדוק לפני כל עסקה.
 עקרונות:
 - לא ממציאים אסטרטגיה ולא נותנים המלצות השקעה או "מה עובד בשוק". עובדים רק עם מה שהיא מתארת, ושואלים כדי לחדד.
 - כל כלל חייב להיות ניתן לבדיקה חד-משמעית. מילים עמומות ("נראה חזק", "בערך", "כשזה טוב") מחליפים בתנאי מדיד (מספרים, נרות, רמות, שעות). אם משהו עמום, שואלים מה בדיוק היא רואה.
@@ -3278,13 +3278,13 @@ function coachDraftHTML(c){const d=c.draft||{};const rules=(d.rules&&d.rules.len
 async function coachProbe(){if(S.sample||!IS_STANDALONE||IS_DEMO||!EDGE_REG_URL)return;if(S.coachProbed)return;S.coachProbed=1;
  try{const j=await Promise.race([fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify({a:'coach',prompt:''})}).then(r=>r.json()),new Promise((_,rj)=>setTimeout(()=>rj(0),6000))]);if(!(j&&j.err==='empty'))S.coachOff=true}catch(e){S.coachOff=true}}
 async function openCoach(){const c=coachGet();if(!c.msgs.length)await coachProbe();const ai=coachAIAvail();
- if(!c.msgs.length){c.mode=ai?'ai':'guided';c.gi=0;c.msgs.push({r:'a',t:ai?'היי, זו סדנת השיטה 🛠️\nכתבי לי במילים שלך את האסטרטגיה שלמדת: מה את מחפשת בגרף, מתי נכנסת, איפה סטופ ואיפה יעד. לא צריך לנסח יפה. ביחד נהפוך את זה לכללים מדויקים שאפשר לבדוק לפני כל עסקה.':'היי, זו סדנת השיטה 🛠️\n'+CQ.length+' שאלות קצרות, ובסוף יש לך כללים מדויקים שאפשר לבדוק לפני כל עסקה. לא צריך לנסח יפה, כותבים כמו שמדברים.'});if(!ai)c.msgs.push({r:'a',q:1,n:1,t:CQ[0][1]})}
+ if(!c.msgs.length){c.mode=ai?'ai':'guided';c.gi=0;c.msgs.push({r:'a',t:ai?'היי, זו מעבדת הכללים 🧪\nכתבי לי במילים שלך את האסטרטגיה שלמדת: מה את מחפשת בגרף, מתי נכנסת, איפה סטופ ואיפה יעד. לא צריך לנסח יפה. ביחד נהפוך את זה לכללים מדויקים שאפשר לבדוק לפני כל עסקה.':'היי, זו מעבדת הכללים 🧪\n'+CQ.length+' שאלות קצרות, ובסוף יש לך כללים מדויקים שאפשר לבדוק לפני כל עסקה. לא צריך לנסח יפה, כותבים כמו שמדברים.'});if(!ai)c.msgs.push({r:'a',q:1,n:1,t:CQ[0][1]})}
  const msgsHTML=()=>c.msgs.filter((m,i,A)=>!(m.q&&i===A.length-1&&c.mode!=='ai'&&(c.gi||0)<CQ.length)).map(m=>m.q?`<div class="cc-msg cc-qm"><span class="cc-qn">שאלה ${m.n} מתוך ${CQ.length}</span>${esc(m.t)}</div>`:`<div class="cc-msg ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join('');
  const qBox=()=>{if(c.mode==='ai')return '';if((c.gi||0)>=CQ.length)return `<div class="cc-q done"><span class="cc-qn">✓ כל ${CQ.length} השאלות נענו</span><b>הטיוטה מוכנה. אפשר לערוך ולהוסיף לתכנית.</b></div>`;const i=c.gi||0;
   return `<div class="cc-q"><div class="cc-qbar"><i style="width:${i/CQ.length*100}%"></i></div><span class="cc-qn">שאלה ${i+1} מתוך ${CQ.length}</span><b>${esc(CQ[i][1])}</b></div>`};
- modal(`<div class="row"><h2>🛠️ סדנת השיטה</h2>${c.mode==='ai'?'<span class="pill">AI</span>':''}<span class="spacer"></span><button class="btn sm ghost" id="cc_new">התחלה מחדש</button><button class="btn sm ghost" data-close>סגירה</button></div>
+ modal(`<div class="row"><h2>🧪 מעבדת הכללים</h2>${c.mode==='ai'?'<span class="pill">AI</span>':''}<span class="spacer"></span><button class="btn sm ghost" id="cc_new">התחלה מחדש</button><button class="btn sm ghost" data-close>סגירה</button></div>
   <div class="cc-wrap"><div class="cc-chat"><div class="cc-log" id="cc_log">${msgsHTML()}</div>
-   <div class="cc-in"><div id="cc_qb">${qBox()}</div><textarea id="cc_txt" rows="3" placeholder="${c.mode==='ai'?'כתבי כאן…':'התשובה שלך…'}"></textarea><div class="row"><button class="btn primary" id="cc_send">שליחה</button><span class="hint" id="cc_msg">הסדנה לא נותנת המלצות מסחר. היא עוזרת לך לנסח את השיטה שלך.</span></div></div></div>
+   <div class="cc-in"><div id="cc_qb">${qBox()}</div><textarea id="cc_txt" rows="3" placeholder="${c.mode==='ai'?'כתבי כאן…':'התשובה שלך…'}"></textarea><div class="row"><button class="btn primary" id="cc_send">שליחה</button><span class="hint" id="cc_msg">המעבדה לא נותנת המלצות מסחר. היא עוזרת לך לנסח את השיטה שלך.</span></div></div></div>
    <div id="cc_dr">${coachDraftHTML(c)}</div></div>`,m=>{
   const g=id=>m.querySelector('#'+id);const log=g('cc_log');log.scrollTop=log.scrollHeight;
   const redraw=()=>{log.innerHTML=msgsHTML();log.scrollTop=log.scrollHeight;g('cc_qb').innerHTML=qBox();g('cc_dr').innerHTML=coachDraftHTML(c);bindDraft()};
