@@ -555,6 +555,12 @@ body.reg-on .fb-fab{display:none}
 .pc-list{display:flex;flex-direction:column;gap:6px}.pc-tr{display:flex;align-items:center;gap:8px;background:#17153A;border-radius:12px;padding:8px 10px;flex-wrap:wrap}
 @media(max-width:480px){.pc-d{min-height:54px;border-radius:9px}.pc-p{font-size:11px}.pc-c{display:none}.pc-wh,.pc-w{gap:3px}.pc-wt{font-size:10px;border-radius:9px}.pc-sum>div{min-width:76px;padding:6px 8px}}
 .demo-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:linear-gradient(90deg,#9B5CFF,#4B8BFF);color:#fff;font-size:14px;text-align:center}.demo-bar .btn{background:#FFC24A;color:#141230;border:0;padding:4px 12px;min-height:0}@media(max-width:480px){.demo-bar{font-size:12.5px;flex-wrap:nowrap;text-align:right}.demo-bar span{flex:1}}
+.coach-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:right;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(0,229,200,.35);background:linear-gradient(90deg,rgba(0,229,200,.10),rgba(124,92,255,.10));color:inherit;cursor:pointer;font:inherit}.coach-cta:hover{border-color:#00E5C8}.coach-cta .cc-ico{font-size:26px}.coach-cta b{display:block}.coach-cta small{color:#A9A6C9;font-size:12.5px;line-height:1.4}.coach-cta .cc-go{margin-inline-start:auto;white-space:nowrap;color:#00E5C8;font-weight:700;font-size:13px}
+.cc-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.cc-chat{display:flex;flex-direction:column;gap:10px;min-width:0}.cc-log{max-height:52vh;min-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.cc-msg{background:#221F4A;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;line-height:1.55;max-width:92%;align-self:flex-start}.cc-msg.me{background:rgba(0,229,200,.14);border-radius:14px 14px 4px 14px;align-self:flex-end}
+.cc-in textarea{width:100%;box-sizing:border-box}.cc-draft{background:#16143A;border:1px solid #3A3566;border-radius:14px;padding:12px;max-height:62vh;overflow:auto}.cc-draft h3{margin:0 0 6px}.cc-it{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45}.cc-it input{width:auto;margin-top:3px}.cc-it [contenteditable]{outline:none;border-bottom:1px dashed transparent}.cc-it [contenteditable]:focus{border-bottom-color:#00E5C8}
+@media(max-width:760px){.cc-wrap{grid-template-columns:minmax(0,1fr)}.cc-log{max-height:40vh}.coach-cta .cc-go{display:none}}
+.fx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.fx-bar .hint{flex:1;min-width:180px}.cur-seg button{white-space:nowrap}.fx-eq{font-size:11px}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
 .reg-priv{border-top:1px solid #2A2654;padding-top:10px;margin:0}
@@ -572,7 +578,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12i</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12j</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -673,6 +679,20 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
 const has=v=>v!==''&&v!==null&&v!==undefined&&isFinite(parseFloat(v));
 function money(n,cls){n=+n||0;const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});const c=cls===true?(n>0?'pos':n<0?'neg':''):(cls||'');return `<bdi class="num ${c}">${n<0?'-':''}$${s}</bdi>`}
+/* ---------- currencies ($ / ₪) ---------- */
+const FX_DEF=3.65;
+function fxRate(){const p=state.plan||{};if(has(p.fxManual)&&num(p.fxManual)>0)return num(p.fxManual);const f=S.fx||{};return f.rate>0?f.rate:FX_DEF}
+function fxInfo(){const p=state.plan||{};if(has(p.fxManual)&&num(p.fxManual)>0)return 'שער ידני';const f=S.fx||{};return f.rate>0?('שער יציג '+(f.date?fmtDate(f.date):'')):'שער משוער'}
+async function fxLoad(force){try{const c=JSON.parse(localStorage.getItem('edge_fx')||'null');if(c&&c.rate>0){S.fx=c;if(!force&&Date.now()-c.t<6*3600e3)return}}catch(e){}
+  const tries=[['https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS',j=>({rate:j.rates&&j.rates.ILS,date:j.date})],['https://api.frankfurter.app/latest?from=USD&to=ILS',j=>({rate:j.rates&&j.rates.ILS,date:j.date})],['https://open.er-api.com/v6/latest/USD',j=>({rate:j.rates&&j.rates.ILS,date:(j.time_last_update_utc?new Date(j.time_last_update_utc).toISOString().slice(0,10):'')})]];
+  for(const [u,f] of tries){try{const j=await fetch(u).then(r=>r.json());const o=f(j);if(o.rate>0){S.fx={rate:+o.rate,date:o.date||todayStr(),t:Date.now()};try{localStorage.setItem('edge_fx',JSON.stringify(S.fx))}catch(e){}if(state.ready&&(view==='finance'||view==='meetings'))render();return}}catch(e){}}}
+function curOf(x){return x&&x.cur==='ILS'?'ILS':'USD'}
+function lusd(x){const a=num(x.amount);return curOf(x)==='ILS'?a/(num(x.rate)>0?num(x.rate):fxRate()):a}
+function dispCur(){return (state.plan&&state.plan.dispCur)==='ILS'?'ILS':'USD'}
+function moneyC(n,cur,cls){n=+n||0;const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:cur==='ILS'?0:2});const c=cls===true?(n>0?'pos':n<0?'neg':''):(cls||'');return `<bdi class="num ${c}">${n<0?'-':''}${cur==='ILS'?'₪':'$'}${s}</bdi>`}
+function fm(usd,cls){return dispCur()==='ILS'?moneyC(usd*fxRate(),'ILS',cls):money(usd,cls)}
+function curToggle(){const c=dispCur();return `<div class="seg cur-seg" title="מטבע התצוגה"><button type="button" data-dcur="USD" class="${c==='USD'?'on':''}">$ דולר</button><button type="button" data-dcur="ILS" class="${c==='ILS'?'on':''}">₪ שקל</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dcur],[data-fxre]');if(!b||!state.plan)return;if(b.dataset.dcur){state.plan.dispCur=b.dataset.dcur;savePlan();render()}else{fxLoad(true).then(()=>{render();toast('השער עודכן: '+fxRate().toFixed(3))})}});
 function pct(n){return `<bdi class="num">${(Math.round(n*10)/10)}%</bdi>`}
 function pad(n){return String(n).padStart(2,'0')}
 function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -801,7 +821,7 @@ function migrate(){const p=state.plan;if(!p||migrating||(p.qv||1)>=2)return;migr
 function tradesOf(accId){return state.trades.filter(t=>t.accountId===accId).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))}
 function acctStats(a,cutoff){
   const cf=a.cycleFrom||'';const start=has(a.cycleBal)?num(a.cycleBal):num(a.start);let bal=start,peak=start;const series=[start];
-  const ev=tradesOf(a.id).map(t=>({d:t.date+(t.time||''),v:num(t.pnl)})).concat(state.ledger.filter(x=>x.kind==='payout'&&x.accountId===a.id).map(x=>({d:x.date+'99',v:-num(x.amount),po:1}))).concat((a.adjustments||[]).map(x=>({d:(x.date||'')+'98',v:num(x.amount),adj:1}))).filter(e=>!cf||e.d>=cf);
+  const ev=tradesOf(a.id).map(t=>({d:t.date+(t.time||''),v:num(t.pnl)})).concat(state.ledger.filter(x=>x.kind==='payout'&&x.accountId===a.id).map(x=>({d:x.date+'99',v:-lusd(x),po:1}))).concat((a.adjustments||[]).map(x=>({d:(x.date||'')+'98',v:num(x.amount),adj:1}))).filter(e=>!cf||e.d>=cf);
   ev.sort((x,y)=>x.d.localeCompare(y.d));let paid=0,adj=0;
   (cutoff?ev.filter(e=>e.d<cutoff):ev).forEach(e=>{bal+=e.v;if(e.adj)adj+=e.v;if(e.po)paid-=e.v;else peak=Math.max(peak,bal);series.push(bal)});
   const out={start,bal,peak,series,paid,adj,pnl:bal-start+paid};
@@ -838,8 +858,8 @@ function adherence(){
 }
 function ledgerTotals(filter){
   const L=filter?state.ledger.filter(filter):state.ledger;
-  const exp=L.filter(x=>x.kind!=='payout').reduce((s,x)=>s+num(x.amount),0);
-  const inc=L.filter(x=>x.kind==='payout').reduce((s,x)=>s+num(x.amount),0);
+  const exp=L.filter(x=>x.kind!=='payout').reduce((s,x)=>s+lusd(x),0);
+  const inc=L.filter(x=>x.kind==='payout').reduce((s,x)=>s+lusd(x),0);
   return{exp,inc,net:inc-exp};
 }
 function nextMeeting(kind){
@@ -967,7 +987,7 @@ function viewHomeOld(){
     <div class="tile"><span class="lbl">רווח והפסד מסחר</span><span class="val">${money(ts.pnl,true)}</span><span class="sub">${ts.n} עסקאות · ${pct(ts.winRate)} הצלחה</span></div>
     <div class="tile"><span class="lbl">רצף ימים לפי התכנית</span><span class="val goldc">${ad.streak}</span><span class="sub">${ad.total?`${pct(ad.pct)} מהימים המתועדים`:'עדיין אין ימים מתועדים'}</span></div>
     <div class="tile"><span class="lbl">עסקאות לפי התכנית</span><span class="val">${pct(ts.goodPct)}</span><span class="sub">רווח טוב + הפסד טוב מכלל העסקאות</span></div>
-    <div class="tile"><span class="lbl">שורת רווח (משיכות פחות הוצאות)</span><span class="val">${money(lt.net,true)}</span><span class="sub">משיכות ${money(lt.inc)} · הוצאות ${money(lt.exp)}</span></div>
+    <div class="tile"><span class="lbl">שורת רווח (משיכות פחות הוצאות)</span><span class="val">${fm(lt.net,true)}</span><span class="sub">משיכות ${fm(lt.inc)} · הוצאות ${fm(lt.exp)}</span></div>
   </div>
   ${homeInsights()}
   <div class="grid g2">
@@ -1021,7 +1041,7 @@ function viewSessionBase(){
   <div class="grid g2">
     <div class="card">
       <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">לקרוא לפני כל סשן</span></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a></div>`}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🤖 לנסח עם מאמן הכללים</a></div>`}
       ${(has(p.maxLossesDay)||has(p.dailyLossLimit)||has(p.dailyTarget)||has(p.maxTradesDay))?`<div class="row small" style="margin-top:12px;gap:14px">
         ${has(p.maxTradesDay)?`<span class="pill gold">עד ${num(p.maxTradesDay)} עסקאות ביום</span>`:''}
         ${has(p.maxLossesDay)?`<span class="pill gold">עד ${num(p.maxLossesDay)} הפסדים ביום</span>`:''}
@@ -1278,7 +1298,7 @@ function viewQuarterly(){
       <div class="tile"><span class="lbl">עסקאות</span><span class="val">${qt.n}</span><span class="sub">${pct(qt.winRate)} הצלחה</span></div>
       <div class="tile"><span class="lbl">תוצאת מסחר</span><span class="val">${money(qt.pnl,true)}</span></div>
       <div class="tile"><span class="lbl">ימים לפי התכנית</span><span class="val">${pct(qad)}</span><span class="sub">${qdays.length} ימים מתועדים</span></div>
-      <div class="tile"><span class="lbl">משיכות פחות הוצאות</span><span class="val">${money(lt.net,true)}</span><span class="sub">הוצאות ${money(lt.exp)}</span></div>
+      <div class="tile"><span class="lbl">משיכות פחות הוצאות</span><span class="val">${fm(lt.net,true)}</span><span class="sub">הוצאות ${fm(lt.exp)}</span></div>
     </div>
     <h3 style="margin:18px 0 10px">כמה זמן התיקים חיו?</h3>
     ${accs.length?`<div class="tbl-wrap"><table><thead><tr><th>תיק</th><th>נפתח</th><th>נסגר</th><th>ימים</th><th>סטטוס</th><th>תוצאה</th></tr></thead><tbody>${accs.map(a=>{const s=acctStats(a);const st=ACCT_STATUS[a.status||'active'];return `<tr><td>${esc(a.name)}</td><td class="num">${fmtDate(a.opened)}</td><td class="num">${a.closed?fmtDate(a.closed):'פעיל'}</td><td class="num">${a.opened?life(a):'–'}</td><td><span class="pill ${st.c}">${st.l}</span></td><td>${money(s.pnl,true)}</td></tr>`}).join('')}</tbody></table></div>
@@ -1306,12 +1326,14 @@ function viewFinance(){
   const L=[...state.ledger].sort((a,b)=>b.date.localeCompare(a.date));
   const accName=id=>state.accounts.find(a=>a.id===id)?.name||'';
   const perAcc=state.accounts.map(a=>{const t=ledgerTotals(x=>x.accountId===a.id);return{a,...t}});
+  const hasIls=state.ledger.some(x=>curOf(x)==='ILS');
   return `
+  <div class="fx-bar">${curToggle()}<span class="hint">1$ = ₪${fxRate().toFixed(3)} · ${fxInfo()}${dispCur()==='ILS'||hasIls?' · רישומים בדולר מומרים לפי השער של היום, רישומים בשקל לפי השער ביום הרישום':''}</span><button type="button" class="btn sm ghost" data-fxre title="רענון השער">↻</button></div>
   <div class="grid g4">
-    <div class="tile"><span class="lbl">סך הוצאות</span><span class="val neg">${money(lt.exp)}</span><span class="sub">תיקים, ריסטים, מנויים ועוד</span></div>
-    <div class="tile"><span class="lbl">סך משיכות</span><span class="val pos">${money(lt.inc)}</span></div>
-    <div class="tile"><span class="lbl">שורת רווח בפועל</span><span class="val">${money(lt.net,true)}</span></div>
-    <div class="tile"><span class="lbl">תקציב קניית תיקים · ${MONTHS_HE[new Date().getMonth()]}</span><span class="val">${money(monthBuy)}${budget?` <span class="muted" style="font-size:15px">/ ${money(budget)}</span>`:''}</span>
+    <div class="tile"><span class="lbl">סך הוצאות</span><span class="val neg">${fm(lt.exp)}</span><span class="sub">תיקים, ריסטים, מנויים ועוד</span></div>
+    <div class="tile"><span class="lbl">סך משיכות</span><span class="val pos">${fm(lt.inc)}</span></div>
+    <div class="tile"><span class="lbl">שורת רווח בפועל</span><span class="val">${fm(lt.net,true)}</span></div>
+    <div class="tile"><span class="lbl">תקציב קניית תיקים · ${MONTHS_HE[new Date().getMonth()]}</span><span class="val">${fm(monthBuy)}${budget?` <span class="muted" style="font-size:15px">/ ${fm(budget)}</span>`:''}</span>
       ${budget?`<div class="bar ${monthBuy>budget?'bad':monthBuy>budget*.8?'warn':'good'}"><i style="width:${Math.min(100,monthBuy/budget*100)}%"></i></div>${monthBuy>budget?'<span class="sub neg">חריגה מהתקציב</span>':''}`:'<span class="sub">התקציב נקבע בישיבה הרבעונית</span>'}</div>
   </div>
   <div class="card-h" style="margin:0"><div class="subtabs"><button class="${tab==='accounts'?'on':''}" data-ftab="accounts">התיקים שלי (${state.accounts.length})</button><button class="${tab==='ledger'?'on':''}" data-ftab="ledger">מאזן הכנסות והוצאות (${state.ledger.length})</button><button class="${tab==='business'?'on':''}" data-ftab="business">דוח עסקי</button></div>
@@ -1319,10 +1341,10 @@ function viewFinance(){
   ${tab==='business'?viewBusiness():tab==='accounts'?`
     ${state.accounts.length?`<div class="grid g3">${state.accounts.map(a=>acctCard(a)).join('')}</div>
     <div class="card"><div class="card-h"><h2>עלות מול הכנסה לכל תיק</h2></div><div class="tbl-wrap"><table><thead><tr><th>תיק</th><th>חברה</th><th>נפתח</th><th>ימי חיים</th><th>הוצאות</th><th>משיכות</th><th>רווח בפועל</th></tr></thead><tbody>
-    ${perAcc.map(x=>`<tr><td>${esc(x.a.name)}</td><td>${esc(x.a.firm||'')}</td><td class="num">${fmtDate(x.a.opened)}</td><td class="num">${x.a.opened?daysBetween(x.a.opened,x.a.closed||todayStr()):'–'}</td><td>${money(x.exp)}</td><td>${money(x.inc)}</td><td>${money(x.net,true)}</td></tr>`).join('')}
+    ${perAcc.map(x=>`<tr><td>${esc(x.a.name)}</td><td>${esc(x.a.firm||'')}</td><td class="num">${fmtDate(x.a.opened)}</td><td class="num">${x.a.opened?daysBetween(x.a.opened,x.a.closed||todayStr()):'–'}</td><td>${fm(x.exp)}</td><td>${fm(x.inc)}</td><td>${fm(x.net,true)}</td></tr>`).join('')}
     </tbody></table></div></div>`:`<div class="empty">עדיין אין תיקים.</div>`}`
   :`<div class="card">${L.length?`<div class="tbl-wrap"><table><thead><tr><th>תאריך</th><th>סוג</th><th>תיק</th><th>סכום</th><th>הערה</th><th></th></tr></thead><tbody>
-    ${L.map(x=>`<tr><td class="num">${fmtDate(x.date)}</td><td><span class="pill ${x.kind==='payout'?'good':'bad'}">${LEDGER_KINDS[x.kind]||x.kind}</span></td><td>${esc(accName(x.accountId))}</td><td>${x.kind==='payout'?money(num(x.amount),'pos'):money(-num(x.amount),'neg')}</td><td class="small">${esc(x.note)}</td><td><button class="btn sm ghost" data-edit-ledger="${x.id}">עריכה</button></td></tr>`).join('')}
+    ${L.map(x=>`<tr><td class="num">${fmtDate(x.date)}</td><td><span class="pill ${x.kind==='payout'?'good':'bad'}">${LEDGER_KINDS[x.kind]||x.kind}</span></td><td>${esc(accName(x.accountId))}</td><td>${moneyC(x.kind==='payout'?num(x.amount):-num(x.amount),curOf(x),x.kind==='payout'?'pos':'neg')}${curOf(x)!==dispCur()?`<small class="muted fx-eq"> ≈ ${fm(x.kind==='payout'?lusd(x):-lusd(x))}</small>`:''}</td><td class="small">${esc(x.note)}</td><td><button class="btn sm ghost" data-edit-ledger="${x.id}">עריכה</button></td></tr>`).join('')}
     </tbody></table></div>`:'<div class="empty">המאזן ריק. כל רכישת תיק, ריסט, מנוי ומשיכה נרשמים כאן.</div>'}</div>`}`;
 }
 function openAccount(a){
@@ -1370,20 +1392,27 @@ function openAccount(a){
   render2();
 }
 function openLedger(x){
-  const isNew=!x;const d=x?{...x}:{id:uid(),date:todayStr(),kind:'purchase',accountId:'',amount:'',note:''};
+  const isNew=!x;const d=x?{...x}:{id:uid(),date:todayStr(),kind:'purchase',accountId:'',amount:'',note:'',cur:(state.plan&&state.plan.lastCur)||'USD'};d.cur=curOf(d);
   modal(`
     <div class="row"><h2>${isNew?'רישום במאזן':'עריכת רישום'}</h2><span class="spacer"></span><button class="btn sm ghost" data-close>סגירה</button></div>
     <div class="grid g2">
       <label class="f">סוג<select id="l_kind">${Object.entries(LEDGER_KINDS).map(([k,v])=>`<option value="${k}" ${d.kind===k?'selected':''}>${v}</option>`).join('')}</select></label>
       <label class="f">תאריך<input type="date" id="l_date" value="${d.date}"></label>
-      <label class="f">סכום ($)<input type="number" step="any" id="l_amt" value="${esc(d.amount)}"></label>
+      <div class="f"><span>סכום</span><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" step="any" id="l_amt" value="${esc(d.amount)}" style="flex:1;min-width:0"><div class="seg cur-seg" id="l_cur"><button type="button" data-c="USD" class="${d.cur==='USD'?'on':''}">$</button><button type="button" data-c="ILS" class="${d.cur==='ILS'?'on':''}">₪</button></div></div><small class="hint" id="l_eq"></small></div>
       <label class="f">תיק (לא חובה)<select id="l_acc"><option value="">ללא</option>${state.accounts.map(a=>`<option value="${a.id}" ${a.id===d.accountId?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>
     </div>
     <label class="f">הערה<input type="text" id="l_note" value="${esc(d.note)}"></label>
     <div class="row"><button class="btn primary" id="l_save">שמירה</button>${!isNew?`<button class="btn danger" id="l_del">מחיקה</button>`:''}<span class="hint" id="l_msg"></span></div>`,m=>{
     const g=id=>m.querySelector('#'+id);
+    const rt=()=>d.cur==='ILS'&&!isNew&&num(x.rate)>0&&x.cur==='ILS'?num(x.rate):fxRate();
+    const eq=()=>{const a=Math.abs(num(g('l_amt').value));g('l_eq').textContent=a?(d.cur==='ILS'?'≈ $'+(a/rt()).toLocaleString('en-US',{maximumFractionDigits:2}):'≈ ₪'+Math.round(a*fxRate()).toLocaleString('en-US'))+' · 1$ = ₪'+rt().toFixed(3):'אפשר לרשום בדולר או בשקל. הסיכום מומר אוטומטית.'};
+    m.querySelectorAll('#l_cur button').forEach(b=>b.onclick=()=>{d.cur=b.dataset.c;m.querySelectorAll('#l_cur button').forEach(o=>o.classList.toggle('on',o===b));eq()});
+    g('l_amt').oninput=eq;eq();
     g('l_save').onclick=async()=>{Object.assign(d,{kind:g('l_kind').value,date:g('l_date').value||todayStr(),amount:Math.abs(num(g('l_amt').value)),accountId:g('l_acc').value,note:g('l_note').value.trim()});
-      if(!d.amount){g('l_msg').textContent='יש להזין סכום';return}closeModal();await put('ledger',d);toast('נשמר במאזן')};
+      if(!d.amount){g('l_msg').textContent='יש להזין סכום';return}
+      if(d.cur==='ILS'){if(!(isNew===false&&x.cur==='ILS'&&num(x.rate)>0))d.rate=+fxRate().toFixed(4)}else delete d.rate;
+      if(state.plan&&state.plan.lastCur!==d.cur){state.plan.lastCur=d.cur;savePlan()}
+      closeModal();await put('ledger',d);toast('נשמר במאזן')};
     if(g('l_del'))g('l_del').onclick=()=>confirmBox('למחוק את הרישום?',async()=>{closeModal();await del('ledger',d.id)});
   });
 }
@@ -1425,6 +1454,7 @@ function viewPlan(){
   </div>
   <div class="card">
     <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">יוצגו מול העיניים לפני כל סשן</span></div>
+    <button type="button" class="coach-cta" data-coach><span class="cc-ico">🤖</span><span><b>קשה לנסח כללים? מאמן הכללים יעזור</b><small>כותבים לו את האסטרטגיה במילים שלך, וביחד מגיעים לנקודת כניסה מדויקת, טריגרים, סטופ, יעד ומתי לא נכנסים.</small></span><span class="cc-go">לפתוח ←</span></button>
     ${listEditor('rules','כלל חדש, לדוגמה: נכנסים רק אחרי אישור',true)}
   </div>
   ${autoRulesCard()}
@@ -1661,20 +1691,20 @@ function openCalc(){const a=activeAccounts()[0];const stop=a?acctStats(a).stop:0
 /* ---------- business P&L + funnel ---------- */
 function viewBusiness(){
   const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
-  let cum=0;const rows=months.map(m=>{const L=state.ledger.filter(x=>monthKey(x.date)===m);const s=k=>L.filter(x=>k.includes(x.kind)).reduce((a,x)=>a+num(x.amount),0);
+  let cum=0;const rows=months.map(m=>{const L=state.ledger.filter(x=>monthKey(x.date)===m);const s=k=>L.filter(x=>k.includes(x.kind)).reduce((a,x)=>a+lusd(x),0);
     const inc=s(['payout']),cogs=s(['purchase','reset']),opex=s(['fee','platform','education','other']);const net=inc-cogs-opex;cum+=net;
     const tr=state.trades.filter(t=>monthKey(t.date)===m).reduce((a,t)=>a+num(t.pnl),0);return{m,inc,cogs,opex,net,cum,tr}});
   const nos=state.accounts.filter(a=>a.kind==='nostro');const paidIds=new Set(state.ledger.filter(x=>x.kind==='payout').map(x=>x.accountId));
   const st=[['נקנו',nos.length],['עברו הערכה',nos.filter(a=>['passed','funded'].includes(a.status)||paidIds.has(a.id)).length],['קיבלו מימון',nos.filter(a=>a.status==='funded'||paidIds.has(a.id)).length],['משכו כסף',nos.filter(a=>paidIds.has(a.id)).length]];
-  const cost=state.ledger.filter(x=>['purchase','reset'].includes(x.kind)).reduce((a,x)=>a+num(x.amount),0);
-  const pay=state.ledger.filter(x=>x.kind==='payout'&&nos.some(a=>a.id===x.accountId)).reduce((a,x)=>a+num(x.amount),0);
+  const cost=state.ledger.filter(x=>['purchase','reset'].includes(x.kind)).reduce((a,x)=>a+lusd(x),0);
+  const pay=state.ledger.filter(x=>x.kind==='payout'&&nos.some(a=>a.id===x.accountId)).reduce((a,x)=>a+lusd(x),0);
   const ev=nos.length?(pay-cost)/nos.length:0;const burned=nos.filter(a=>a.status==='burned');
   const life=burned.length?Math.round(burned.reduce((s,a)=>s+daysBetween(a.opened||todayStr(),a.closed||todayStr()),0)/burned.length):null;
   const topLeak=leakStats(periodTrades('90')).rules[0];
   return `
   <div class="card"><div class="card-h"><h2>דוח רווח והפסד עסקי</h2><span class="hint">6 החודשים האחרונים, לפי המאזן</span></div>
     <div class="tbl-wrap"><table><thead><tr><th>חודש</th><th>הכנסות (משיכות)</th><th>תיקים וריסטים</th><th>הוצאות קבועות</th><th>רווח נקי</th><th>מצטבר</th><th>רווח מסחר בתיקים</th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td>${monthLabel(r.m)}</td><td>${money(r.inc,'pos')}</td><td>${money(-r.cogs,r.cogs?'neg':'')}</td><td>${money(-r.opex,r.opex?'neg':'')}</td><td><b>${money(r.net,true)}</b></td><td>${money(r.cum,true)}</td><td class="muted">${money(r.tr,true)}</td></tr>`).join('')}
+    ${rows.map(r=>`<tr><td>${monthLabel(r.m)}</td><td>${fm(r.inc,'pos')}</td><td>${fm(-r.cogs,r.cogs?'neg':'')}</td><td>${fm(-r.opex,r.opex?'neg':'')}</td><td><b>${fm(r.net,true)}</b></td><td>${fm(r.cum,true)}</td><td class="muted">${money(r.tr,true)}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="hint" style="margin:10px 0 0">"רווח מסחר בתיקים" הוא רווח על הנייר. רק משיכה הופכת אותו להכנסה.</p></div>
   <div class="grid g2">
@@ -2366,7 +2396,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12i';
+const APPV='26.12j';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2415,7 +2445,7 @@ function phOpen(){
   <div class="ph-callout"><span class="ph-ic">👂</span><div><b>מקשיבים לטריגר. לא נוקשים, לא קופצים.</b><div class="small">מחכים לסגירת הנר ולאישור מלא לפי התכנית. אין טריגר, אין עסקה.</div></div></div>
   <div class="grid g2 ph-open">
     <div class="card"><div class="card-h"><h3>הכללים מול העיניים</h3></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a></div>'}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🤖 לנסח עם מאמן הכללים</a></div>'}
       ${iftList(['before_entry'])}</div>
     <div class="card"><div class="card-h"><h3>פרטי העסקה</h3></div>
       <div class="grid g2">
@@ -2967,7 +2997,7 @@ function demoSeed(){const t=todayStr();const P=newPlan();
     if(r()<.6)day.mind={feel:['רגועה','מרוכזת','לחוצה קצת'][Math.floor(r()*3)],lvl:6+Math.floor(r()*4),commit:'לחכות לטריגר',at:Date.now()};
     days[d]=day}
   const W={id:uid(),kind:'weekly',date:addDays(t,-2),from:addDays(t,-8),to:addDays(t,-2),items:{},notes:'השבוע נכנסתי פעמיים מוקדם מדי, ושתיהן הפסדים רעים. הפריצות עם נר סגירה עובדות. מסקנה: לחכות לסגירה, תמיד.'};
-  Object.assign(state,{plan:{...P,qv:1},accounts:[A1,A2],trades,days,meetings:[W],ledger:[{id:uid(),date:A2.opened,kind:'purchase',amount:'49',note:'רכישת Topstep 50K',accountId:A2.id}]});
+  Object.assign(state,{plan:{...P,qv:1},accounts:[A1,A2],trades,days,meetings:[W],ledger:[{id:uid(),date:A2.opened,kind:'purchase',amount:'49',note:'רכישת Topstep 50K',accountId:A2.id},{id:uid(),date:A2.opened,kind:'education',amount:'350',cur:'ILS',rate:3.65,note:'סדנת פסיכולוגיה של מסחר'}]});
   try{migrate()}catch(_){}
 }
 function demoBar(){if(!IS_DEMO)return;let el=document.getElementById('demoBar');if(el)return;el=document.createElement('div');el.id='demoBar';el.className='demo-bar';
@@ -3081,6 +3111,7 @@ document.addEventListener('change',e=>{const p=state.plan;if(!p)return;const id=
   if(id==='n_on'){p.newsOn=e.target.checked;savePlan();newsStrip()}
   if(id==='n_lead'){p.newsLead=String(Math.max(5,Math.min(120,num(e.target.value)||30)));savePlan()}});
 setTimeout(()=>{newsFetch().then(()=>{newsStrip();newsAlertCheck()})},1500);
+setTimeout(()=>fxLoad(),900);
 setInterval(()=>{newsFetch();newsStrip();newsAlertCheck()},30000);
 /* ============ strategy performance cards ============ */
 function stratSpark(list,id){const L=[...list].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));if(L.length<2)return '';let c=0;const pts=L.map(t=>c+=num(t.pnl));const mn=Math.min(0,...pts),mx=Math.max(0,...pts),W=220,H=44,r=(mx-mn)||1;
@@ -3168,6 +3199,114 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.calm){sub.calMonth=t.dataset.calm;render();return}
   if(t.dataset.calday)openCalDay(t.dataset.calday)});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='calAcc'){sub.calAcc=e.target.value;render()}});
+/* ============ rules coach (AI + guided) ============ */
+const CQ=[
+ ['name','איך קוראים לאסטרטגיה? ובקצרה, מה הרעיון שלה במשפט או שניים, כמו שלמדת אותה.'],
+ ['market','על איזה נכס ובאיזה טיימפריים את עובדת איתה? (לדוגמה: NQ, גרף 5 דקות לכניסה ו-1 שעה לכיוון)'],
+ ['context','מה צריך לקרות בגרף לפני שבכלל מסתכלים על כניסה? כלומר מה הכיוון או המצב בשוק שמכשיר את העסקה.'],
+ ['entry','מה בדיוק הטריגר לכניסה? נסי לתאר את זה כך שמישהי אחרת תוכל לזהות את אותה נקודה בדיוק בגרף.'],
+ ['stop','איפה בדיוק שמים את הסטופ? מה נקודת הייחוס בגרף?'],
+ ['target','איפה לוקחים רווח, ומה יחס הסיכון-סיכוי המינימלי שאת מוכנה לקחת? (לדוגמה 1:2)'],
+ ['manage','איך מנהלים את העסקה אחרי הכניסה? (סטופ לאיזון, חלוקה, יציאה מוקדמת וכו׳)'],
+ ['notrade','מתי לא נכנסים, גם אם יש טריגר? (חדשות, שעות, אחרי הפסד, תנאי שוק מסוימים)'],
+ ['times','באילו שעות את סוחרת עם האסטרטגיה הזו? (לדוגמה 16:30–18:30)']];
+const VAGUE=['נראה','בערך','מרגיש','מרגישה','תחושה','חזק','טוב','יפה','ברור','משהו כזה','איכשהו','כשזה','לפעמים','אולי','די '];
+function coachGet(){const p=state.plan;if(!p.coach||typeof p.coach!=='object')p.coach={msgs:[],draft:{},gi:0};p.coach.msgs=p.coach.msgs||[];p.coach.draft=p.coach.draft||{};return p.coach}
+function coachAIAvail(){if(S.coachOff)return false;if(S.sample)return true;return IS_STANDALONE&&!IS_DEMO&&!!EDGE_REG_URL}
+function coachVague(t){const w=VAGUE.filter(v=>String(t).includes(v));return w.length?w:null}
+function coachPrompt(c,userText){const p=state.plan;const L=a=>JSON.stringify(a||[]);
+ const hist=c.msgs.slice(-16).map(m=>(m.r==='u'?'סוחרת: ':'מאמן: ')+m.t).join('\n');
+ return `את/ה "מאמן הכללים" של THE EDGE, אפליקציה למשמעת מסחר. התפקיד: לעזור לסוחרת להפוך את האסטרטגיה שהיא כבר למדה לכללים מדויקים, מדידים ובינאריים (כן/לא), שאפשר לבדוק לפני כל עסקה.
+עקרונות:
+- לא ממציאים אסטרטגיה ולא נותנים המלצות השקעה או "מה עובד בשוק". עובדים רק עם מה שהיא מתארת, ושואלים כדי לחדד.
+- כל כלל חייב להיות ניתן לבדיקה חד-משמעית. מילים עמומות ("נראה חזק", "בערך", "כשזה טוב") מחליפים בתנאי מדיד (מספרים, נרות, רמות, שעות). אם משהו עמום, שואלים מה בדיוק היא רואה.
+- מכסים: הקשר/כיוון, טריגר כניסה מדויק, מיקום סטופ, יעד ויחס סיכון-סיכוי מינימלי, ניהול, מתי לא נכנסים, שעות מסחר.
+- שואלים לכל היותר 2 שאלות בכל תגובה, קצר וחם, בעברית, בלשון נקבה (אלא אם המשתמש כותב בלשון זכר).
+- אם היא כותבת משהו שנשמע מסוכן (בלי סטופ, הגדלת סיכון אחרי הפסד), אומרים את זה בעדינות וממשיכים.
+ידוע מהתכנית שלה: נכסים ${L(p.assets)}, אסטרטגיות קיימות ${L(p.strategies)}, טריגרים קיימים ${L(p.triggers)}, כללים קיימים ${L(p.rules)}.
+הטיוטה הנוכחית: ${JSON.stringify(c.draft)}
+השיחה עד עכשיו:
+${hist}
+סוחרת: ${userText}
+
+החזר/י JSON בלבד במבנה:
+{"reply":"התגובה שלך אליה, עד 90 מילים, כולל השאלות הבאות","draft":{"name":"שם האסטרטגיה או null","market":"נכס וטיימפריים או null","context":["תנאי הקשר מדידים"],"entry":["תנאי כניסה מדויקים"],"triggers":["שמות קצרים לאישורי כניסה, 2-4 מילים כל אחד"],"stop":"כלל סטופ מדויק או null","target":"כלל יעד או null","minRR":"מספר X מתוך 1:X או null","manage":["כללי ניהול"],"notrade":["מתי לא נכנסים"],"from":"HH:MM או null","to":"HH:MM או null","rules":["רשימת הכללים הסופית לתכנית: משפטים קצרים, מדידים, בגוף ראשון או ציווי, 5-10 כללים"]},"missing":["מה עוד לא ברור"],"ready":false}
+ready=true רק כשיש לפחות טריגר כניסה מדויק, סטופ ויעד/יחס. שמור/י בטיוטה כל מה שכבר נאמר, ועדכן/י אותה בכל תגובה.`}
+async function coachAI(prompt){
+ if(S.sample)return S.sample.json(prompt,{modelTier:'default'});
+ const r=regGet()||{};const res=await fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify({a:'coach',prompt,uid:r.uid||'',email:r.email||''})}).then(x=>x.json());
+ if(res&&res.ok&&res.data)return res.data;const e=new Error('coach');e.code=res&&res.err||'fail';throw e}
+function coachCompose(d){const R=[];const j=a=>(a||[]).filter(Boolean);
+ if(d.context&&j([].concat(d.context)).length)R.push('נכנסים רק כש: '+j([].concat(d.context)).join(' + '));
+ if(d.entry&&j([].concat(d.entry)).length)R.push('טריגר הכניסה: '+j([].concat(d.entry)).join(' + ')+'. בלי טריגר, אין עסקה.');
+ if(d.stop)R.push('מיקום הסטופ: '+String(d.stop).replace(/[.\s]+$/,'')+'. לא מרחיקים סטופ אחרי הכניסה.');
+ if(has(d.minRR))R.push('לא נכנסים לעסקה עם יחס סיכון-סיכוי נמוך מ-1:'+d.minRR+'.');
+ if(d.target)R.push('יעד: '+String(d.target).replace(/^יעד\s*:?\s*/,''));
+ j([].concat(d.manage||[])).forEach(x=>R.push('ניהול: '+x));
+ j([].concat(d.notrade||[])).forEach(x=>R.push('לא נכנסים כש: '+x));
+ if(d.from&&d.to)R.push('סוחרים עם '+(d.name||'האסטרטגיה')+' רק בין '+d.from+' ל-'+d.to+'.');
+ return R}
+function coachGuided(c,txt){const k=CQ[c.gi]&&CQ[c.gi][0];const d=c.draft;
+ if(k){const v=txt.trim();
+  if(k==='name'){d.name=v.split(/[.,\n:–-]/)[0].trim().slice(0,40);d.idea=v}
+  else if(['context','entry','manage','notrade'].includes(k))d[k]=v.split(/\n|;|\s\+\s|\sוגם\s/).map(x=>x.trim()).filter(Boolean);
+  else if(k==='target'){d.target=v;const m=v.match(/1\s*[:：]\s*(\d+(?:\.\d+)?)/)||v.match(/(\d+(?:\.\d+)?)\s*R\b/i);if(m)d.minRR=m[1]}
+  else if(k==='times'){const t=v.match(/(\d{1,2}:\d{2})\D+(\d{1,2}:\d{2})/);if(t){d.from=t[1].padStart(5,'0');d.to=t[2].padStart(5,'0')}d.timesTxt=v}
+  else d[k]=v;
+  if(k==='entry')d.triggers=(d.entry||[]).map(x=>x.split(/\s+/).slice(0,7).join(' '));
+  c.gi++}
+ const vg=k&&['context','entry','stop','target'].includes(k)?coachVague(txt):null;
+ let reply=vg?`רגע לפני שממשיכים: המילה "${vg[0]}" קצת פתוחה לפרשנות. ברגע אמת, איך תדעי בוודאות שזה קרה? אם אפשר, תוסיפי מספר, נר, רמה או שעה. אם תרצי, תעני כאן שוב ואעדכן. אחרת ממשיכים:\n\n`:'';
+ if(c.gi<CQ.length)reply+=`(${c.gi+1}/${CQ.length}) `+CQ[c.gi][1];
+ else{d.rules=coachCompose(d);reply+='מעולה, יש טיוטה מלאה. עברי על הכללים בצד, תקני מה שצריך, וסמני מה להוסיף לתכנית.'}
+ return{reply,ready:c.gi>=CQ.length}}
+function coachDraftHTML(c){const d=c.draft||{};const rules=(d.rules&&d.rules.length?d.rules:coachCompose(d));const sel=c.sel||(c.sel={});
+ const ck=(k,label,val)=>`<label class="cc-it"><input type="checkbox" data-csel="${k}" ${sel[k]!==false?'checked':''}> <span><b>${label}</b> ${esc(val)}</span></label>`;
+ const rows=[];
+ if(d.name)rows.push(ck('strat','אסטרטגיה:',d.name));
+ (d.triggers||[]).forEach((t,i)=>rows.push(ck('trg'+i,'טריגר:',t)));
+ if(has(d.minRR))rows.push(ck('rr','יחס מינימלי:','1:'+d.minRR));
+ if(d.from&&d.to)rows.push(ck('time','שעות מסחר:',d.from+'–'+d.to));
+ return `<div class="cc-draft"><h3>הטיוטה שלך</h3>${d.market?`<div class="small muted">${esc(d.market)}</div>`:''}
+  ${rules.length?`<div class="stack" style="gap:6px"><b class="small">כללים</b>${rules.map((r,i)=>`<label class="cc-it"><input type="checkbox" data-csel="r${i}" ${sel['r'+i]!==false?'checked':''}> <span contenteditable="true" data-cedit="${i}">${esc(r)}</span></label>`).join('')}</div>`:'<div class="hint">הכללים יופיעו כאן תוך כדי השיחה.</div>'}
+  ${rows.length?`<div class="stack" style="gap:6px;margin-top:8px"><b class="small">גם לתכנית</b>${rows.join('')}</div>`:''}
+  ${rules.length||rows.length?`<button type="button" class="btn primary" id="cc_apply" style="margin-top:10px">הוספת המסומנים לתכנית</button><div class="hint">אפשר לערוך כלל בלחיצה עליו.</div>`:''}</div>`}
+async function coachProbe(){if(S.sample||!IS_STANDALONE||IS_DEMO||!EDGE_REG_URL)return;if(S.coachProbed)return;S.coachProbed=1;
+ try{const j=await Promise.race([fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify({a:'coach',prompt:''})}).then(r=>r.json()),new Promise((_,rj)=>setTimeout(()=>rj(0),6000))]);if(!(j&&j.err==='empty'))S.coachOff=true}catch(e){S.coachOff=true}}
+async function openCoach(){const c=coachGet();if(!c.msgs.length)await coachProbe();const ai=coachAIAvail();
+ if(!c.msgs.length){c.mode=ai?'ai':'guided';c.gi=0;c.msgs.push({r:'a',t:'היי, אני מאמן הכללים 🤖\nכתבי לי במילים שלך את האסטרטגיה שלמדת: מה את מחפשת בגרף, מתי נכנסת, איפה סטופ ואיפה יעד. לא צריך לנסח יפה. ביחד נהפוך את זה לכללים מדויקים שאפשר לבדוק לפני כל עסקה.'+(ai?'':'\n\n(1/'+CQ.length+') '+CQ[0][1])})}
+ const msgsHTML=()=>c.msgs.map(m=>`<div class="cc-msg ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join('');
+ modal(`<div class="row"><h2>🤖 מאמן הכללים</h2><span class="pill">${c.mode==='ai'?'AI':'שאלון מודרך'}</span><span class="spacer"></span><button class="btn sm ghost" id="cc_new">התחלה מחדש</button><button class="btn sm ghost" data-close>סגירה</button></div>
+  <div class="cc-wrap"><div class="cc-chat"><div class="cc-log" id="cc_log">${msgsHTML()}</div>
+   <div class="cc-in"><textarea id="cc_txt" rows="3" placeholder="כתבי כאן…"></textarea><div class="row"><button class="btn primary" id="cc_send">שליחה</button><span class="hint" id="cc_msg">המאמן לא נותן המלצות מסחר. הוא עוזר לך לנסח את השיטה שלך.</span></div></div></div>
+   <div id="cc_dr">${coachDraftHTML(c)}</div></div>`,m=>{
+  const g=id=>m.querySelector('#'+id);const log=g('cc_log');log.scrollTop=log.scrollHeight;
+  const redraw=()=>{log.innerHTML=msgsHTML();log.scrollTop=log.scrollHeight;g('cc_dr').innerHTML=coachDraftHTML(c);bindDraft()};
+  const bindDraft=()=>{m.querySelectorAll('[data-csel]').forEach(b=>b.onchange=()=>{c.sel[b.dataset.csel]=b.checked;savePlan()});
+   m.querySelectorAll('[data-cedit]').forEach(el=>el.onblur=()=>{const d=c.draft;if(!d.rules||!d.rules.length)d.rules=coachCompose(d);d.rules[+el.dataset.cedit]=el.textContent.trim();savePlan()});
+   const ap=g('cc_apply');if(ap)ap.onclick=()=>coachApply(c)};
+  bindDraft();
+  g('cc_new').onclick=()=>confirmBox('להתחיל שיחה חדשה? הטיוטה הנוכחית תימחק.',()=>{state.plan.coach=null;savePlan();openCoach()});
+  const send=async()=>{const txt=g('cc_txt').value.trim();if(!txt)return;g('cc_txt').value='';c.msgs.push({r:'u',t:txt});redraw();
+   const btn=g('cc_send');btn.disabled=true;g('cc_msg').textContent='חושב…';
+   let out=null;
+   if(c.mode==='ai'){try{const r=await coachAI(coachPrompt(c,txt));if(r&&typeof r==='object'){if(r.draft&&typeof r.draft==='object'){const nd={...c.draft};for(const[k,v]of Object.entries(r.draft)){if(v!==null&&v!==undefined&&!(Array.isArray(v)&&!v.length)&&v!=='')nd[k]=v}c.draft=nd}out={reply:String(r.reply||'').slice(0,1500)||'קיבלתי. ספרי עוד.',ready:!!r.ready}}}
+    catch(e){diag('coach',e&&e.code);S.coachOff=true;c.mode='guided';c.gi=c.gi||0;
+     c.msgs.push({r:'a',t:(e&&e.code==='limit'?'הגעת למכסת השיחות של היום.':'החיבור למאמן ה-AI לא זמין כרגע.')+' ממשיכים עם השאלון המודרך, וזה עובד מצוין גם ככה.'})}}
+   if(!out)out=coachGuided(c,txt);
+   c.msgs.push({r:'a',t:out.reply});if(c.msgs.length>60)c.msgs=c.msgs.slice(-60);savePlan();redraw();btn.disabled=false;g('cc_msg').textContent=out.ready?'הטיוטה מוכנה. אפשר להוסיף לתכנית.':'';if(out.ready&&window.innerWidth<760){const dr=g('cc_dr');dr&&dr.scrollIntoView({behavior:'smooth',block:'start'})}else g('cc_txt').focus()};
+  g('cc_send').onclick=send;g('cc_txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}};
+ })}
+function coachApply(c){const p=state.plan,d=c.draft,sel=c.sel||{};const rules=(d.rules&&d.rules.length?d.rules:coachCompose(d));let n=0;
+ rules.forEach((r,i)=>{if(sel['r'+i]!==false&&r&&!p.rules.includes(r)){p.rules.push(r);n++}});
+ if(d.name&&sel.strat!==false&&!p.strategies.includes(d.name)){p.strategies.push(d.name);n++}
+ (d.triggers||[]).forEach((t,i)=>{if(sel['trg'+i]!==false&&t&&!p.triggers.includes(t)){p.triggers.push(t);n++}});
+ p.autoRules=p.autoRules||{};
+ if(has(d.minRR)&&sel.rr!==false){p.autoRules.minRR=String(d.minRR);n++}
+ if(d.from&&d.to&&sel.time!==false){p.autoRules.sessionFrom=d.from;p.autoRules.sessionTo=d.to;n++}
+ savePlan();closeModal();render();toast(n?`נוספו ${n} פריטים לתכנית`:'הכול כבר נמצא בתכנית')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-coach]');if(!b||!state.plan)return;e.preventDefault();openCoach()});
+
 /* ============ quote suggestions ============ */
 function qSugGet(){try{return JSON.parse(localStorage.getItem('edge_qsug')||'[]')}catch(_){return []}}
 async function sendQuoteSug(t,by){const list=qSugGet();list.push({t,by,at:Date.now()});try{localStorage.setItem('edge_qsug',JSON.stringify(list.slice(-30)))}catch(_){}

@@ -43,6 +43,7 @@ function status_(row, now) {
   return 'פעיל/ה';
 }
 function doPost(e) {
+  try { const q = JSON.parse(e.postData.contents || '{}'); if (q.a === 'coach') return coach_(q); } catch (err) {}
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents || '{}');
@@ -201,4 +202,35 @@ function sendWelcome_(email, name) {
     + '<p style="color:#a9a9c0;font-size:13px;line-height:1.6">יש הערה, באג או תובנה? לוחצים על כפתור 💬 הערות בכל מסך במערכת, או פשוט עונים למייל הזה.<br>הפרטים שלך נשמרים אצלנו בלבד ולא מועברים לאף אחד. תוכן היומן שלך נשאר רק במכשיר שלך. כדי להסיר את הפרטים או להפסיק לקבל מיילים, עונים למייל ומבקשים.</p>'
     + '<p style="color:#8A8AA0;font-size:12px">THE EDGE · לכולם יש אסטרטגיה. למעטים יש סיסטם.</p></div>';
   MailApp.sendEmail({ to: email, subject: 'ברוכים הבאים ל־THE EDGE · מתחילים את הפיילוט', htmlBody: html, name: 'THE EDGE' });
+}
+
+
+/* ============ AI rules coach (proxy to Claude API) ============
+   One-time setup: Project Settings → Script Properties → add ANTHROPIC_KEY = your key.
+   Without the key the app falls back to the guided (no-AI) coach. */
+const COACH_MODEL = 'claude-sonnet-5-5';
+const COACH_DAILY = 40; // calls per user per day
+function coach_(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_KEY');
+  if (!key) return out_({ ok: false, err: 'nokey' });
+  const prompt = String(d.prompt || '').slice(0, 24000);
+  if (prompt.length < 20) return out_({ ok: false, err: 'empty' });
+  const who = String(d.uid || d.email || 'anon').slice(0, 80);
+  const c = CacheService.getScriptCache(), ck = 'coach|' + who + '|' + day_(new Date());
+  const used = Number(c.get(ck) || 0);
+  if (used >= COACH_DAILY) return out_({ ok: false, err: 'limit' });
+  c.put(ck, String(used + 1), 6 * 3600);
+  const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    payload: JSON.stringify({ model: COACH_MODEL, max_tokens: 1800,
+      system: 'You return a single valid JSON object and nothing else. No markdown fences.',
+      messages: [{ role: 'user', content: prompt }] })
+  });
+  if (res.getResponseCode() !== 200) return out_({ ok: false, err: 'api', code: res.getResponseCode() });
+  const j = JSON.parse(res.getContentText());
+  const txt = (j.content || []).map(function (b) { return b.text || ''; }).join('');
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  try { return out_({ ok: true, data: JSON.parse(txt.slice(a, b + 1)) }); }
+  catch (err) { return out_({ ok: false, err: 'parse' }); }
 }
