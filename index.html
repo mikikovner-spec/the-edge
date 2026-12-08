@@ -560,6 +560,9 @@ body.reg-on .fb-fab{display:none}
 .cc-msg{background:#221F4A;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;line-height:1.55;max-width:92%;align-self:flex-start}.cc-msg.me{background:rgba(0,229,200,.14);border-radius:14px 14px 4px 14px;align-self:flex-end}
 .cc-in textarea{width:100%;box-sizing:border-box}.cc-draft{background:#16143A;border:1px solid #3A3566;border-radius:14px;padding:12px;max-height:62vh;overflow:auto}.cc-draft h3{margin:0 0 6px}.cc-it{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45}.cc-it input{width:auto;margin-top:3px}.cc-it [contenteditable]{outline:none;border-bottom:1px dashed transparent}.cc-it [contenteditable]:focus{border-bottom-color:#00E5C8}
 @media(max-width:760px){.cc-wrap{grid-template-columns:minmax(0,1fr)}.cc-log{max-height:40vh}.coach-cta .cc-go{display:none}}
+.cc-q{background:linear-gradient(135deg,rgba(255,194,74,.16),rgba(255,79,160,.12));border:2px solid #FFC24A;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px;box-shadow:0 0 0 4px rgba(255,194,74,.08)}.cc-q b{font-size:19px;line-height:1.45;color:#FFF}.cc-q.done{border-color:#00E5C8;background:rgba(0,229,200,.1)}.cc-qn{font-size:12px;font-weight:800;color:#FFC24A;letter-spacing:.3px}.cc-q.done .cc-qn{color:#00E5C8}.cc-qbar{height:5px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}.cc-qbar i{display:block;height:100%;background:linear-gradient(90deg,#FFC24A,#FF4FA0);border-radius:9px}
+.cc-msg.cc-qm{background:rgba(255,194,74,.1);border:1px solid rgba(255,194,74,.35);font-weight:700}.cc-msg.cc-qm .cc-qn{display:block;margin-bottom:2px}
+@media(max-width:760px){.cc-q b{font-size:17px}}
 .fx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.fx-bar .hint{flex:1;min-width:180px}.cur-seg button{white-space:nowrap}.fx-eq{font-size:11px}
 .qsug{margin-top:14px;border:1px dashed #FFC24A66;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .reg-ck{display:flex;gap:8px;align-items:center;font-size:14px}.reg-ck input{width:auto}
@@ -578,7 +581,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12j</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12k</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1041,7 +1044,7 @@ function viewSessionBase(){
   <div class="grid g2">
     <div class="card">
       <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">לקרוא לפני כל סשן</span></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🤖 לנסח עם מאמן הכללים</a></div>`}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🛠️ לנסח בסדנת השיטה</a></div>`}
       ${(has(p.maxLossesDay)||has(p.dailyLossLimit)||has(p.dailyTarget)||has(p.maxTradesDay))?`<div class="row small" style="margin-top:12px;gap:14px">
         ${has(p.maxTradesDay)?`<span class="pill gold">עד ${num(p.maxTradesDay)} עסקאות ביום</span>`:''}
         ${has(p.maxLossesDay)?`<span class="pill gold">עד ${num(p.maxLossesDay)} הפסדים ביום</span>`:''}
@@ -1454,7 +1457,7 @@ function viewPlan(){
   </div>
   <div class="card">
     <div class="card-h"><h2>כללי המסחר שלי</h2><span class="hint">יוצגו מול העיניים לפני כל סשן</span></div>
-    <button type="button" class="coach-cta" data-coach><span class="cc-ico">🤖</span><span><b>קשה לנסח כללים? מאמן הכללים יעזור</b><small>כותבים לו את האסטרטגיה במילים שלך, וביחד מגיעים לנקודת כניסה מדויקת, טריגרים, סטופ, יעד ומתי לא נכנסים.</small></span><span class="cc-go">לפתוח ←</span></button>
+    <button type="button" class="coach-cta" data-coach><span class="cc-ico">🛠️</span><span><b>קשה לנסח כללים? סדנת השיטה תעזור</b><small>כותבים לו את האסטרטגיה במילים שלך, וביחד מגיעים לנקודת כניסה מדויקת, טריגרים, סטופ, יעד ומתי לא נכנסים.</small></span><span class="cc-go">לפתוח ←</span></button>
     ${listEditor('rules','כלל חדש, לדוגמה: נכנסים רק אחרי אישור',true)}
   </div>
   ${autoRulesCard()}
@@ -2396,7 +2399,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12j';
+const APPV='26.12k';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -2445,7 +2448,7 @@ function phOpen(){
   <div class="ph-callout"><span class="ph-ic">👂</span><div><b>מקשיבים לטריגר. לא נוקשים, לא קופצים.</b><div class="small">מחכים לסגירת הנר ולאישור מלא לפי התכנית. אין טריגר, אין עסקה.</div></div></div>
   <div class="grid g2 ph-open">
     <div class="card"><div class="card-h"><h3>הכללים מול העיניים</h3></div>
-      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🤖 לנסח עם מאמן הכללים</a></div>'}
+      ${p.rules.length?`<ol class="rules">${p.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<div class="empty">עדיין לא נכתבו כללים. <a href="#plan">לכתיבת הכללים</a> · <a href="#" data-coach>🛠️ לנסח בסדנת השיטה</a></div>'}
       ${iftList(['before_entry'])}</div>
     <div class="card"><div class="card-h"><h3>פרטי העסקה</h3></div>
       <div class="grid g2">
@@ -3216,7 +3219,7 @@ function coachAIAvail(){if(S.coachOff)return false;if(S.sample)return true;retur
 function coachVague(t){const w=VAGUE.filter(v=>String(t).includes(v));return w.length?w:null}
 function coachPrompt(c,userText){const p=state.plan;const L=a=>JSON.stringify(a||[]);
  const hist=c.msgs.slice(-16).map(m=>(m.r==='u'?'סוחרת: ':'מאמן: ')+m.t).join('\n');
- return `את/ה "מאמן הכללים" של THE EDGE, אפליקציה למשמעת מסחר. התפקיד: לעזור לסוחרת להפוך את האסטרטגיה שהיא כבר למדה לכללים מדויקים, מדידים ובינאריים (כן/לא), שאפשר לבדוק לפני כל עסקה.
+ return `את/ה "סדנת השיטה" של THE EDGE, אפליקציה למשמעת מסחר. התפקיד: לעזור לסוחרת להפוך את האסטרטגיה שהיא כבר למדה לכללים מדויקים, מדידים ובינאריים (כן/לא), שאפשר לבדוק לפני כל עסקה.
 עקרונות:
 - לא ממציאים אסטרטגיה ולא נותנים המלצות השקעה או "מה עובד בשוק". עובדים רק עם מה שהיא מתארת, ושואלים כדי לחדד.
 - כל כלל חייב להיות ניתן לבדיקה חד-משמעית. מילים עמומות ("נראה חזק", "בערך", "כשזה טוב") מחליפים בתנאי מדיד (מספרים, נרות, רמות, שעות). אם משהו עמום, שואלים מה בדיוק היא רואה.
@@ -3253,13 +3256,14 @@ function coachGuided(c,txt){const k=CQ[c.gi]&&CQ[c.gi][0];const d=c.draft;
   else if(k==='target'){d.target=v;const m=v.match(/1\s*[:：]\s*(\d+(?:\.\d+)?)/)||v.match(/(\d+(?:\.\d+)?)\s*R\b/i);if(m)d.minRR=m[1]}
   else if(k==='times'){const t=v.match(/(\d{1,2}:\d{2})\D+(\d{1,2}:\d{2})/);if(t){d.from=t[1].padStart(5,'0');d.to=t[2].padStart(5,'0')}d.timesTxt=v}
   else d[k]=v;
-  if(k==='entry')d.triggers=(d.entry||[]).map(x=>x.split(/\s+/).slice(0,7).join(' '));
+  if(k==='entry')d.triggers=(d.entry||[]).map(x=>{const w=x.split(/\s+/);return w.length<=10?x:w.slice(0,9).join(' ')+'…'});
   c.gi++}
  const vg=k&&['context','entry','stop','target'].includes(k)?coachVague(txt):null;
- let reply=vg?`רגע לפני שממשיכים: המילה "${vg[0]}" קצת פתוחה לפרשנות. ברגע אמת, איך תדעי בוודאות שזה קרה? אם אפשר, תוסיפי מספר, נר, רמה או שעה. אם תרצי, תעני כאן שוב ואעדכן. אחרת ממשיכים:\n\n`:'';
- if(c.gi<CQ.length)reply+=`(${c.gi+1}/${CQ.length}) `+CQ[c.gi][1];
- else{d.rules=coachCompose(d);reply+='מעולה, יש טיוטה מלאה. עברי על הכללים בצד, תקני מה שצריך, וסמני מה להוסיף לתכנית.'}
- return{reply,ready:c.gi>=CQ.length}}
+ let reply=vg?`💡 שימי לב: המילה "${vg[0]}" קצת פתוחה לפרשנות. ברגע אמת, איך תדעי בוודאות שזה קרה? כדאי לתקן בטיוטה ולהוסיף מספר, נר, רמה או שעה.`:'';
+ let q=null;
+ if(c.gi<CQ.length)q=CQ[c.gi][1];
+ else{d.rules=coachCompose(d);reply=(reply?reply+'\n\n':'')+'מעולה, יש טיוטה מלאה ✨ עברי על הכללים, תקני מה שצריך, וסמני מה להוסיף לתכנית.'}
+ return{reply,q,ready:c.gi>=CQ.length}}
 function coachDraftHTML(c){const d=c.draft||{};const rules=(d.rules&&d.rules.length?d.rules:coachCompose(d));const sel=c.sel||(c.sel={});
  const ck=(k,label,val)=>`<label class="cc-it"><input type="checkbox" data-csel="${k}" ${sel[k]!==false?'checked':''}> <span><b>${label}</b> ${esc(val)}</span></label>`;
  const rows=[];
@@ -3274,14 +3278,16 @@ function coachDraftHTML(c){const d=c.draft||{};const rules=(d.rules&&d.rules.len
 async function coachProbe(){if(S.sample||!IS_STANDALONE||IS_DEMO||!EDGE_REG_URL)return;if(S.coachProbed)return;S.coachProbed=1;
  try{const j=await Promise.race([fetch(EDGE_REG_URL,{method:'POST',body:JSON.stringify({a:'coach',prompt:''})}).then(r=>r.json()),new Promise((_,rj)=>setTimeout(()=>rj(0),6000))]);if(!(j&&j.err==='empty'))S.coachOff=true}catch(e){S.coachOff=true}}
 async function openCoach(){const c=coachGet();if(!c.msgs.length)await coachProbe();const ai=coachAIAvail();
- if(!c.msgs.length){c.mode=ai?'ai':'guided';c.gi=0;c.msgs.push({r:'a',t:'היי, אני מאמן הכללים 🤖\nכתבי לי במילים שלך את האסטרטגיה שלמדת: מה את מחפשת בגרף, מתי נכנסת, איפה סטופ ואיפה יעד. לא צריך לנסח יפה. ביחד נהפוך את זה לכללים מדויקים שאפשר לבדוק לפני כל עסקה.'+(ai?'':'\n\n(1/'+CQ.length+') '+CQ[0][1])})}
- const msgsHTML=()=>c.msgs.map(m=>`<div class="cc-msg ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join('');
- modal(`<div class="row"><h2>🤖 מאמן הכללים</h2><span class="pill">${c.mode==='ai'?'AI':'שאלון מודרך'}</span><span class="spacer"></span><button class="btn sm ghost" id="cc_new">התחלה מחדש</button><button class="btn sm ghost" data-close>סגירה</button></div>
+ if(!c.msgs.length){c.mode=ai?'ai':'guided';c.gi=0;c.msgs.push({r:'a',t:ai?'היי, זו סדנת השיטה 🛠️\nכתבי לי במילים שלך את האסטרטגיה שלמדת: מה את מחפשת בגרף, מתי נכנסת, איפה סטופ ואיפה יעד. לא צריך לנסח יפה. ביחד נהפוך את זה לכללים מדויקים שאפשר לבדוק לפני כל עסקה.':'היי, זו סדנת השיטה 🛠️\n'+CQ.length+' שאלות קצרות, ובסוף יש לך כללים מדויקים שאפשר לבדוק לפני כל עסקה. לא צריך לנסח יפה, כותבים כמו שמדברים.'});if(!ai)c.msgs.push({r:'a',q:1,n:1,t:CQ[0][1]})}
+ const msgsHTML=()=>c.msgs.filter((m,i,A)=>!(m.q&&i===A.length-1&&c.mode!=='ai'&&(c.gi||0)<CQ.length)).map(m=>m.q?`<div class="cc-msg cc-qm"><span class="cc-qn">שאלה ${m.n} מתוך ${CQ.length}</span>${esc(m.t)}</div>`:`<div class="cc-msg ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join('');
+ const qBox=()=>{if(c.mode==='ai')return '';if((c.gi||0)>=CQ.length)return `<div class="cc-q done"><span class="cc-qn">✓ כל ${CQ.length} השאלות נענו</span><b>הטיוטה מוכנה. אפשר לערוך ולהוסיף לתכנית.</b></div>`;const i=c.gi||0;
+  return `<div class="cc-q"><div class="cc-qbar"><i style="width:${i/CQ.length*100}%"></i></div><span class="cc-qn">שאלה ${i+1} מתוך ${CQ.length}</span><b>${esc(CQ[i][1])}</b></div>`};
+ modal(`<div class="row"><h2>🛠️ סדנת השיטה</h2>${c.mode==='ai'?'<span class="pill">AI</span>':''}<span class="spacer"></span><button class="btn sm ghost" id="cc_new">התחלה מחדש</button><button class="btn sm ghost" data-close>סגירה</button></div>
   <div class="cc-wrap"><div class="cc-chat"><div class="cc-log" id="cc_log">${msgsHTML()}</div>
-   <div class="cc-in"><textarea id="cc_txt" rows="3" placeholder="כתבי כאן…"></textarea><div class="row"><button class="btn primary" id="cc_send">שליחה</button><span class="hint" id="cc_msg">המאמן לא נותן המלצות מסחר. הוא עוזר לך לנסח את השיטה שלך.</span></div></div></div>
+   <div class="cc-in"><div id="cc_qb">${qBox()}</div><textarea id="cc_txt" rows="3" placeholder="${c.mode==='ai'?'כתבי כאן…':'התשובה שלך…'}"></textarea><div class="row"><button class="btn primary" id="cc_send">שליחה</button><span class="hint" id="cc_msg">הסדנה לא נותנת המלצות מסחר. היא עוזרת לך לנסח את השיטה שלך.</span></div></div></div>
    <div id="cc_dr">${coachDraftHTML(c)}</div></div>`,m=>{
   const g=id=>m.querySelector('#'+id);const log=g('cc_log');log.scrollTop=log.scrollHeight;
-  const redraw=()=>{log.innerHTML=msgsHTML();log.scrollTop=log.scrollHeight;g('cc_dr').innerHTML=coachDraftHTML(c);bindDraft()};
+  const redraw=()=>{log.innerHTML=msgsHTML();log.scrollTop=log.scrollHeight;g('cc_qb').innerHTML=qBox();g('cc_dr').innerHTML=coachDraftHTML(c);bindDraft()};
   const bindDraft=()=>{m.querySelectorAll('[data-csel]').forEach(b=>b.onchange=()=>{c.sel[b.dataset.csel]=b.checked;savePlan()});
    m.querySelectorAll('[data-cedit]').forEach(el=>el.onblur=()=>{const d=c.draft;if(!d.rules||!d.rules.length)d.rules=coachCompose(d);d.rules[+el.dataset.cedit]=el.textContent.trim();savePlan()});
    const ap=g('cc_apply');if(ap)ap.onclick=()=>coachApply(c)};
@@ -3292,9 +3298,9 @@ async function openCoach(){const c=coachGet();if(!c.msgs.length)await coachProbe
    let out=null;
    if(c.mode==='ai'){try{const r=await coachAI(coachPrompt(c,txt));if(r&&typeof r==='object'){if(r.draft&&typeof r.draft==='object'){const nd={...c.draft};for(const[k,v]of Object.entries(r.draft)){if(v!==null&&v!==undefined&&!(Array.isArray(v)&&!v.length)&&v!=='')nd[k]=v}c.draft=nd}out={reply:String(r.reply||'').slice(0,1500)||'קיבלתי. ספרי עוד.',ready:!!r.ready}}}
     catch(e){diag('coach',e&&e.code);S.coachOff=true;c.mode='guided';c.gi=c.gi||0;
-     c.msgs.push({r:'a',t:(e&&e.code==='limit'?'הגעת למכסת השיחות של היום.':'החיבור למאמן ה-AI לא זמין כרגע.')+' ממשיכים עם השאלון המודרך, וזה עובד מצוין גם ככה.'})}}
+     c.msgs.push({r:'a',t:(e&&e.code==='limit'?'הגעת למכסת השיחות של היום.':'החיבור ל-AI לא זמין כרגע.')+' ממשיכים עם השאלון המודרך, וזה עובד מצוין גם ככה.'})}}
    if(!out)out=coachGuided(c,txt);
-   c.msgs.push({r:'a',t:out.reply});if(c.msgs.length>60)c.msgs=c.msgs.slice(-60);savePlan();redraw();btn.disabled=false;g('cc_msg').textContent=out.ready?'הטיוטה מוכנה. אפשר להוסיף לתכנית.':'';if(out.ready&&window.innerWidth<760){const dr=g('cc_dr');dr&&dr.scrollIntoView({behavior:'smooth',block:'start'})}else g('cc_txt').focus()};
+   if(out.reply)c.msgs.push({r:'a',t:out.reply});if(out.q)c.msgs.push({r:'a',q:1,n:c.gi+1,t:out.q});if(c.msgs.length>60)c.msgs=c.msgs.slice(-60);savePlan();redraw();btn.disabled=false;g('cc_msg').textContent=out.ready?'הטיוטה מוכנה. אפשר להוסיף לתכנית.':'';if(out.ready&&window.innerWidth<760){const dr=g('cc_dr');dr&&dr.scrollIntoView({behavior:'smooth',block:'start'})}else g('cc_txt').focus()};
   g('cc_send').onclick=send;g('cc_txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}};
  })}
 function coachApply(c){const p=state.plan,d=c.draft,sel=c.sel||{};const rules=(d.rules&&d.rules.length?d.rules:coachCompose(d));let n=0;
