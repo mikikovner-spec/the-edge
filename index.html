@@ -588,7 +588,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12o</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12p</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1740,9 +1740,10 @@ const ar=()=>({sessionFrom:'',sessionTo:'',minRR:'',riskCap:true,cooldown:true,l
 const reviewQs=()=>state.plan.reviewQs||DEFAULT_REVIEWQ;
 const OLD_OPENQ=['מה ראיתי בגרף שגרם לי להיכנס?','מה עשיתי טוב בעסקה הזו?','מה הייתי עושה אחרת בפעם הבאה?'];
 const DEFAULT_OPENQ=['מה ראיתי בגרף שגרם לי להיכנס? זה תואם את התכנית?','איפה פעלתי לפי התכנית, ואיפה סטיתי ממנה?','מה הייתי עושה אחרת בפעם הבאה?'];
-const DEFAULT_OPENQM=['מה הרגשתי לפני הכניסה, במהלך העסקה ואחרי היציאה?','מה עבר לי בראש ברגע שבו רציתי לסטות מהתכנית, או כשבחרתי לעמוד בה?','איך המצב המנטלי שלי היום השפיע על ההחלטות?'];
+const OLD_OPENQM=['מה הרגשתי לפני הכניסה, במהלך העסקה ואחרי היציאה?','מה עבר לי בראש ברגע שבו רציתי לסטות מהתכנית, או כשבחרתי לעמוד בה?','איך המצב המנטלי שלי היום השפיע על ההחלטות?'];
+const DEFAULT_OPENQM=[...OLD_OPENQM,'מה למדתי על עצמי מהעסקה הזו?'];
 const OQ_GROUPS=[['openQs','📋 היצמדות לתכנית'],['openQsMind','🧠 מנטלי']];
-function openQs(){const p=state.plan;if(!Array.isArray(p.openQs)||JSON.stringify(p.openQs)===JSON.stringify(OLD_OPENQ))p.openQs=[...DEFAULT_OPENQ];if(!Array.isArray(p.openQsMind))p.openQsMind=[...DEFAULT_OPENQM];return p.openQs}
+function openQs(){const p=state.plan;if(!Array.isArray(p.openQs)||JSON.stringify(p.openQs)===JSON.stringify(OLD_OPENQ))p.openQs=[...DEFAULT_OPENQ];if(!Array.isArray(p.openQsMind)||JSON.stringify(p.openQsMind)===JSON.stringify(OLD_OPENQM))p.openQsMind=[...DEFAULT_OPENQM];return p.openQs}
 function openQsAll(){openQs();return [...state.plan.openQs,...state.plan.openQsMind]}
 function openAnsList(t){const a=t&&t.openAns;if(!a||typeof a!=='object')return[];return Object.entries(a).filter(([,v])=>v&&String(v).trim())}
 function openAnsHTML(t,cls){const L=openAnsList(t);if(!L.length)return '';openQs();const used=new Set();
@@ -2424,7 +2425,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12o';
+const APPV='26.12p';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
