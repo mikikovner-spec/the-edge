@@ -567,6 +567,7 @@ body.reg-on .fb-fab{display:none}
 .shot-res{background:#16143A;border:1px solid #3A3566;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.shot-res.warn{border-color:rgba(255,194,74,.5);color:#FFD98A;font-size:13.5px;line-height:1.5}
 .shot-vals{display:flex;flex-wrap:wrap;gap:8px}.shot-vals span{background:#221F4A;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;min-width:64px}.shot-vals small{font-size:11px;color:#A9A6C9}.shot-vals b{font-size:16px}.shot-vals .miss b{color:#FFC24A;font-size:13px}
 input.shot-fill{border-color:#00E5C8!important;box-shadow:0 0 0 3px rgba(0,229,200,.15)}.shot-wait{padding:4px 0}
+.oq-g{font-weight:800;font-size:13.5px;color:#00E5C8;margin-top:4px}
 .oq-box{border-top:1px solid #3A3566;padding-top:10px}.oq-q{font-weight:700;color:#FFD98A}.oq-f textarea{min-height:54px}
 .oq-sum{display:flex;flex-direction:column;gap:6px;background:rgba(255,194,74,.06);border-inline-start:3px solid #FFC24A;border-radius:10px;padding:8px 10px;margin-top:4px}.oq-i{display:flex;flex-direction:column;gap:1px;font-size:13.5px;line-height:1.5}.oq-i b{color:#FFD98A;font-size:12.5px}
 .fx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.fx-bar .hint{flex:1;min-width:180px}.cur-seg button{white-space:nowrap}.fx-eq{font-size:11px}
@@ -587,7 +588,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12n</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12o</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1737,10 +1738,17 @@ const DEFAULT_REVIEWQ=['נכנסתי רק אחרי כל אישורי הכניס�
 const VOICE_GUIDE=['על איזה נכס, באיזה כיוון ובאיזו שעה נכנסת?','לפי איזו אסטרטגיה, ואילו אישורים קיבלת?','איך ניהלת את העסקה? הזזת סטופ?','מה היה הסיכון, ומה התוצאה בדולרים?','עמדת בכל הכללים? אם לא, באיזה?','איך הרגשת לפני, תוך כדי ואחרי?'];
 const ar=()=>({sessionFrom:'',sessionTo:'',minRR:'',riskCap:true,cooldown:true,limits:true,...(state.plan.autoRules||{})});
 const reviewQs=()=>state.plan.reviewQs||DEFAULT_REVIEWQ;
-const DEFAULT_OPENQ=['מה ראיתי בגרף שגרם לי להיכנס?','מה עשיתי טוב בעסקה הזו?','מה הייתי עושה אחרת בפעם הבאה?'];
-function openQs(){const p=state.plan;if(!Array.isArray(p.openQs))p.openQs=[...DEFAULT_OPENQ];return p.openQs}
+const OLD_OPENQ=['מה ראיתי בגרף שגרם לי להיכנס?','מה עשיתי טוב בעסקה הזו?','מה הייתי עושה אחרת בפעם הבאה?'];
+const DEFAULT_OPENQ=['מה ראיתי בגרף שגרם לי להיכנס? זה תואם את התכנית?','איפה פעלתי לפי התכנית, ואיפה סטיתי ממנה?','מה הייתי עושה אחרת בפעם הבאה?'];
+const DEFAULT_OPENQM=['מה הרגשתי לפני הכניסה, במהלך העסקה ואחרי היציאה?','מה עבר לי בראש ברגע שבו רציתי לסטות מהתכנית, או כשבחרתי לעמוד בה?','איך המצב המנטלי שלי היום השפיע על ההחלטות?'];
+const OQ_GROUPS=[['openQs','📋 היצמדות לתכנית'],['openQsMind','🧠 מנטלי']];
+function openQs(){const p=state.plan;if(!Array.isArray(p.openQs)||JSON.stringify(p.openQs)===JSON.stringify(OLD_OPENQ))p.openQs=[...DEFAULT_OPENQ];if(!Array.isArray(p.openQsMind))p.openQsMind=[...DEFAULT_OPENQM];return p.openQs}
+function openQsAll(){openQs();return [...state.plan.openQs,...state.plan.openQsMind]}
 function openAnsList(t){const a=t&&t.openAns;if(!a||typeof a!=='object')return[];return Object.entries(a).filter(([,v])=>v&&String(v).trim())}
-function openAnsHTML(t,cls){const L=openAnsList(t);return L.length?`<div class="oq-sum ${cls||''}">${L.map(([q,v])=>`<div class="oq-i"><b>${esc(q)}</b><span>${esc(v).replace(/\n/g,'<br>')}</span></div>`).join('')}</div>`:''}
+function openAnsHTML(t,cls){const L=openAnsList(t);if(!L.length)return '';openQs();const used=new Set();
+ const grp=OQ_GROUPS.map(([k,lbl])=>{const it=L.filter(([q])=>(state.plan[k]||[]).includes(q)&&!used.has(q));it.forEach(([q])=>used.add(q));return[lbl,it]});
+ const rest=L.filter(([q])=>!used.has(q));if(rest.length)grp.push(['✍️ שאלות נוספות',rest]);
+ return `<div class="oq-sum ${cls||''}">${grp.filter(([,it])=>it.length).map(([lbl,it])=>`<div class="oq-g">${lbl}</div>${it.map(([q,v])=>`<div class="oq-i"><b>${esc(q)}</b><span>${esc(v).replace(/\n/g,'<br>')}</span></div>`).join('')}`).join('')}</div>`}
 const tkey=t=>t.date+(t.time||'');
 function allBroken(t){return [...new Set([...(t.brokenRules||[]),...(t.autoBroken||[]),...(t.reviewNo||[])])]}
 
@@ -1774,7 +1782,7 @@ function hybridBlock(){
     <div class="stack" style="gap:6px"><b>בדיקה אוטומטית של כללים מדידים</b><div id="t_auto"></div></div>
     <div class="stack" style="gap:6px"><b>עמדת בכללים האלה?</b>${judgeHTML('t',tdraft.review)}</div>
     <div class="stack" style="gap:6px"><b>מה הרגשת?</b>${emoHTML('t',tdraft.emotions)}</div>
-    ${openQs().length?`<div class="stack oq-box" style="gap:8px"><div><b>שאלות שיפוט</b> <span class="hint">התשובות שלך יופיעו בסיכום העסקה בישיבת ההנהלה</span></div>${openQs().map((q,i)=>`<label class="f oq-f"><span class="oq-q">${esc(q)}</span><textarea data-oq="${i}" rows="2" placeholder="כמה מילים בכנות…">${esc((tdraft.openAns||{})[q]||'')}</textarea></label>`).join('')}</div>`:''}
+    ${openQsAll().length?`<div class="stack oq-box" style="gap:8px"><div><b>שאלות סיכום</b> <span class="hint">התשובות שלך יופיעו בסיכום העסקה בישיבת ההנהלה</span></div>${OQ_GROUPS.map(([k,lbl])=>(state.plan[k]||[]).length?`<div class="oq-g">${lbl}</div>`+state.plan[k].map((q,i)=>`<label class="f oq-f"><span class="oq-q">${esc(q)}</span><textarea data-oq="${k}:${i}" rows="2" placeholder="כמה מילים בכנות…">${esc((tdraft.openAns||{})[q]||'')}</textarea></label>`).join(''):'').join('')}</div>`:''}
     <div class="row" id="t_sugg"></div>
     <div id="t_ovrw" style="display:none"><label class="f">בחרת תגית טובה, אבל נשבר כלל. למה?<input type="text" id="t_ovr" value="${esc(tdraft.overrideReason||'')}" placeholder="סיבה קצרה. גם עקיפות נספרות בישיבה השבועית"></label></div>
   </div>`;
@@ -1791,7 +1799,7 @@ function voiceBlock(){
     </div></div>`;
 }
 function readForm(m){const g=id=>m.querySelector('#'+id);
-  return {date:g('t_date').value||todayStr(),time:g('t_time').value,asset:g('t_asset').value,session:g('t_session').value,timeframe:g('t_tf').value.trim(),mgmt:g('t_mgmt').value.trim(),risk:g('t_risk').value,rrPlan:g('t_rrp').value,rrActual:g('t_rra').value,pnl:pnlSigned(m),notes:g('t_notes').value.trim(),accountId:g('t_acc').value,entryPx:g('t_pxe')?g('t_pxe').value:(tdraft.entryPx||''),stopPx:g('t_pxs')?g('t_pxs').value:(tdraft.stopPx||''),tpPx:g('t_pxt')?g('t_pxt').value:(tdraft.tpPx||''),openAns:(()=>{const o={...(tdraft.openAns||{})};m.querySelectorAll('[data-oq]').forEach(x=>{const q=openQs()[+x.dataset.oq];if(q)o[q]=x.value.trim()});return o})(),voice:g('t_voice')?g('t_voice').value:tdraft.voice,overrideReason:g('t_ovr')?g('t_ovr').value.trim():''}}
+  return {date:g('t_date').value||todayStr(),time:g('t_time').value,asset:g('t_asset').value,session:g('t_session').value,timeframe:g('t_tf').value.trim(),mgmt:g('t_mgmt').value.trim(),risk:g('t_risk').value,rrPlan:g('t_rrp').value,rrActual:g('t_rra').value,pnl:pnlSigned(m),notes:g('t_notes').value.trim(),accountId:g('t_acc').value,entryPx:g('t_pxe')?g('t_pxe').value:(tdraft.entryPx||''),stopPx:g('t_pxs')?g('t_pxs').value:(tdraft.stopPx||''),tpPx:g('t_pxt')?g('t_pxt').value:(tdraft.tpPx||''),openAns:(()=>{const o={...(tdraft.openAns||{})};m.querySelectorAll('[data-oq]').forEach(x=>{const[k,i]=x.dataset.oq.split(':');const q=(state.plan[k]||[])[+i];if(q)o[q]=x.value.trim()});return o})(),voice:g('t_voice')?g('t_voice').value:tdraft.voice,overrideReason:g('t_ovr')?g('t_ovr').value.trim():''}}
 function bindHybrid(m){
   const g=id=>m.querySelector('#'+id);
   const refresh=()=>{const cur={...tdraft,...readForm(m)};const list=autoChecks(cur);g('t_auto').innerHTML=checksHTML(list);
@@ -1949,8 +1957,9 @@ function autoRulesCard(){const A=ar();
     <div class="stack" style="margin-top:12px;gap:8px">
       ${[['riskCap','הסיכון בעסקה לא עולה על הסטופ המותר לתיק'],['cooldown',`הפסקה אחרי הפסד (${planX().cooldown} דקות, לפי "עצירה אחרי הפסד")`],['limits','מכסות יומיות: עסקאות, הפסדים ומגבלת הפסד']].map(([k,l])=>`<label class="row" style="gap:10px;cursor:pointer"><input type="checkbox" data-ar="${k}" id="ar_${k}" ${A[k]?'checked':''} style="width:18px;height:18px;accent-color:var(--gold)"><span>${l}</span></label>`).join('')}
     </div>
-    <h3 style="margin:18px 0 8px">שאלות שיפוט פתוחות אחרי כל עסקה</h3><p class="hint" style="margin:0 0 8px">עונים במילים, והתשובות מופיעות בסיכום העסקה בישיבת ההנהלה. כדאי 2–4 שאלות.</p>
-    ${(openQs(),listEditor('openQs','שאלה פתוחה חדשה'))}
+    <h3 style="margin:18px 0 8px">שאלות סיכום אחרי כל עסקה</h3><p class="hint" style="margin:0 0 8px">עונים במילים, והתשובות מופיעות בסיכום העסקה בישיבת ההנהלה. כדאי 2–4 שאלות בכל חלק.</p>
+    <h4 class="oq-g" style="margin:10px 0 6px">📋 היצמדות לתכנית</h4>${(openQs(),listEditor('openQs','שאלה חדשה על התכנית'))}
+    <h4 class="oq-g" style="margin:14px 0 6px">🧠 מנטלי</h4>${listEditor('openQsMind','שאלה מנטלית חדשה')}
     <h3 style="margin:18px 0 8px">צ׳קליסט כן/לא אחרי כל עסקה</h3><p class="hint" style="margin:0 0 8px">בדיקה מהירה של כללים שהמערכת לא יכולה לראות לבד. משמשת להצעת התגית.</p>
     ${listEditor('reviewQs','שאלה חדשה')}</div>`}
 
@@ -2415,7 +2424,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12n';
+const APPV='26.12o';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
