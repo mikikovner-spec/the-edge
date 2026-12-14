@@ -567,6 +567,7 @@ body.reg-on .fb-fab{display:none}
 .shot-res{background:#16143A;border:1px solid #3A3566;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.shot-res.warn{border-color:rgba(255,194,74,.5);color:#FFD98A;font-size:13.5px;line-height:1.5}
 .shot-vals{display:flex;flex-wrap:wrap;gap:8px}.shot-vals span{background:#221F4A;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;min-width:64px}.shot-vals small{font-size:11px;color:#A9A6C9}.shot-vals b{font-size:16px}.shot-vals .miss b{color:#FFC24A;font-size:13px}
 input.shot-fill{border-color:#00E5C8!important;box-shadow:0 0 0 3px rgba(0,229,200,.15)}.shot-wait{padding:4px 0}
+.ift-lbl{font-weight:800;color:#FFC24A;white-space:nowrap}.ift-add,.ift-ed{flex-wrap:wrap;align-items:center}.ift-add input,.ift-ed input{flex:1;min-width:150px}
 .oq-g{font-weight:800;font-size:13.5px;color:#00E5C8;margin-top:4px}
 .oq-box{border-top:1px solid #3A3566;padding-top:10px}.oq-q{font-weight:700;color:#FFD98A}.oq-f textarea{min-height:54px}
 .oq-sum{display:flex;flex-direction:column;gap:6px;background:rgba(255,194,74,.06);border-inline-start:3px solid #FFC24A;border-radius:10px;padding:8px 10px;margin-top:4px}.oq-i{display:flex;flex-direction:column;gap:1px;font-size:13.5px;line-height:1.5}.oq-i b{color:#FFD98A;font-size:12.5px}
@@ -588,7 +589,7 @@ html,body{max-width:100%;overflow-x:clip}.brand{flex-wrap:wrap;min-width:0;row-g
 </div>
         <h1 id="planTitle">THE EDGE<small id="planSub">טוען…</small></h1>
       </div>
-      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12p</div>
+      <div class="sync" id="sync"><i></i><span>מתחבר…</span></div><a href="#home" class="coinpill" id="coinPill" title="קופת התגמול">🪙 <b id="coinN"></b></a><div class="appver" style="font-size:11px;color:#8A8AA0;opacity:.8">גרסה 26.12q</div>
     </div>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">לוח בקרה</a>
@@ -1973,6 +1974,8 @@ const DEFAULT_IFT=[{tr:'after_loss',a:'לקום מהמחשב ל־10 דקות, ו
 const DEFAULT_AGAME=['סבלנות לתרחיש מלא','רק סטאפים שכתובים בתכנית','לא מסתכלים על הרווח וההפסד בזמן העסקה','מסיימים את היום כשמגיעים למכסה'];
 const DEFAULT_CGAME=['בדיקת הגרף כל דקה וחיפוש עסקה','הזזת סטופ "רק הפעם"','כניסה כדי להחזיר הפסד','הגדלת פוזיציה בלי סיבה'];
 const ifts=()=>state.plan.ifThen||DEFAULT_IFT;
+function iftKey(txt){txt=String(txt||'').trim().replace(/^אם\s+/,'');const k=Object.keys(IFT_TRIGGERS).find(k=>IFT_TRIGGERS[k]===txt);return k||txt}
+const iftDL=()=>`<datalist id="iftl">${Object.values(IFT_TRIGGERS).map(l=>`<option value="${esc(l)}">`).join('')}</datalist>`;
 const plansFor=tr=>ifts().filter(x=>x.tr===tr&&x.a);
 function iftList(trs,title){const L=trs.flatMap(tr=>plansFor(tr).map(x=>({...x})));if(!L.length)return '';
   return `<div class="ift">${title?`<div class="small muted">${title}</div>`:''}${L.map(x=>`<div class="ift-row"><span class="ift-if">אם ${esc(IFT_TRIGGERS[x.tr]||x.tr)}</span><span class="ift-then">אז ${esc(x.a)}</span></div>`).join('')}</div>`}
@@ -2034,7 +2037,7 @@ function whatWorksCard(){const R=whatWorks();
 function iftEditor(){const L=ifts();
   return `<div class="card"><div class="card-h"><h2>תכניות "אם... אז..."</h2><span class="hint">ההחלטה מתקבלת עכשיו, כשהראש צלול. המערכת תזכיר אותה ברגע האמת.</span></div>
     <div class="stack">${L.map((x,i)=>iftRow(x,i)).join('')}
-    <div class="add-row" role="group" id="iftAdd"><select id="iftTr" style="max-width:260px">${Object.entries(IFT_TRIGGERS).map(([k,l])=>`<option value="${k}">אם ${l}</option>`).join('')}</select><input type="text" id="iftA" placeholder="אז אני…"><button type="button" class="btn sm" data-addgo>הוספה</button></div></div></div>
+    <div class="add-row ift-add" role="group" id="iftAdd"><span class="ift-lbl">אם</span><input type="text" id="iftTr" list="iftl" placeholder="מה קורה? בוחרים מהרשימה או כותבים חופשי" style="max-width:300px"><span class="ift-lbl">אז</span><input type="text" id="iftA" placeholder="אני…">${iftDL()}<button type="button" class="btn sm" data-addgo>הוספה</button></div></div></div>
   <div class="grid g2">
     <div class="card"><div class="card-h"><h3>ה־A-game שלי</h3><span class="hint">איך אני נראה/ית במיטבי</span></div>${listEditor('aGame','תיאור חדש')}</div>
     <div class="card"><div class="card-h"><h3>ה־C-game שלי</h3><span class="hint">איך אני נראה/ית כשאני בשפל</span></div>${listEditor('cGame','תיאור חדש')}</div>
@@ -2378,7 +2381,7 @@ async function renameRefs(k,oldV,newV){
   return n}
 async function plSave(){if(!plEd)return;const p=state.plan;const {k,i}=plEd;
   if(k==='__q'){const t=$('#ed_t').value.trim();if(!t)return;p.quotes[i]={t,by:$('#ed_by').value.trim()};plEd=null;render();return savePlan()}
-  if(k==='__ift'){const a=$('#ed_t').value.trim();if(!a)return;p.ifThen=ifts().slice();p.ifThen[i]={tr:$('#ed_tr').value,a};plEd=null;render();return savePlan()}
+  if(k==='__ift'){const a=$('#ed_t').value.trim();if(!a)return;p.ifThen=ifts().slice();const tr=iftKey($('#ed_tr').value);if(!tr)return;p.ifThen[i]={tr,a};plEd=null;render();return savePlan()}
   const v=$('#ed_t').value.trim();if(!v)return;const old=p[k][i];
   if(v!==old&&p[k].includes(v)){toast('הפריט הזה כבר קיים ברשימה');return}
   p[k][i]=v;plEd=null;render();await savePlan();const n=await renameRefs(k,old,v);if(n&&k==='strategies')await savePlan();render();
@@ -2400,8 +2403,8 @@ function quoteRow(q,i){
   if(plEd&&plEd.k==='__q'&&plEd.i===i)return `<div class="li editing"><div class="ed-row"><input type="text" id="ed_t" class="ed-in" value="${esc(q.t)}"><input type="text" id="ed_by" class="ed-in" style="max-width:200px" value="${esc(q.by||'')}" placeholder="מקור"><button type="button" class="btn sm primary" data-edsave>שמירה</button><button type="button" class="btn sm ghost" data-edcancel>ביטול</button></div></div>`;
   return `<div class="li"><span class="t ed-t" data-ed="__q:${i}" title="לחיצה לעריכה">${esc(q.t)}${q.by?` <span class="muted small">· ${esc(q.by)}</span>`:''}</span><button class="btn sm ghost ed-b" data-ed="__q:${i}" aria-label="עריכה">✎</button><button class="btn sm ghost danger" data-rmq="${i}" aria-label="מחיקה">✕</button></div>`}
 function iftRow(x,i){
-  if(plEd&&plEd.k==='__ift'&&plEd.i===i)return `<div class="li editing"><div class="ed-row"><select id="ed_tr" style="max-width:260px">${Object.entries(IFT_TRIGGERS).map(([k,l])=>`<option value="${k}" ${k===x.tr?'selected':''}>אם ${l}</option>`).join('')}</select><input type="text" id="ed_t" class="ed-in" value="${esc(x.a)}"><button type="button" class="btn sm primary" data-edsave>שמירה</button><button type="button" class="btn sm ghost" data-edcancel>ביטול</button></div></div>`;
-  return `<div class="li" style="align-items:center"><span class="pill gold" style="white-space:nowrap">אם ${esc(IFT_TRIGGERS[x.tr]||x.tr)}</span><span class="t ed-t" data-ed="__ift:${i}" title="לחיצה לעריכה">אז ${esc(x.a)}</span><button class="btn sm ghost ed-b" data-ed="__ift:${i}" aria-label="עריכה">✎</button><button class="btn sm ghost danger" data-iftrm="${i}" aria-label="מחיקה">✕</button></div>`}
+  if(plEd&&plEd.k==='__ift'&&plEd.i===i)return `<div class="li editing"><div class="ed-row ift-ed"><span class="ift-lbl">אם</span><input type="text" id="ed_tr" class="ed-in" list="iftl" value="${esc(IFT_TRIGGERS[x.tr]||x.tr)}" style="max-width:300px"><span class="ift-lbl">אז</span><input type="text" id="ed_t" class="ed-in" value="${esc(x.a)}">${iftDL()}<button type="button" class="btn sm primary" data-edsave>שמירה</button><button type="button" class="btn sm ghost" data-edcancel>ביטול</button></div></div>`;
+  return `<div class="li" style="align-items:center"><span class="pill gold ed-t" data-ed="__ift:${i}" title="לחיצה לעריכה" style="cursor:pointer">אם ${esc(IFT_TRIGGERS[x.tr]||x.tr)}</span><span class="t ed-t" data-ed="__ift:${i}" title="לחיצה לעריכה">אז ${esc(x.a)}</span><button class="btn sm ghost ed-b" data-ed="__ift:${i}" aria-label="עריכה">✎</button><button class="btn sm ghost danger" data-iftrm="${i}" aria-label="מחיקה">✕</button></div>`}
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-edsave]');if(s){e.preventDefault();e.stopPropagation();plSave();return}
   const c=e.target.closest('[data-edcancel]');if(c){e.preventDefault();e.stopPropagation();plEd=null;render();return}
@@ -2425,7 +2428,7 @@ function listEditor(key,ph,numbered){
 function chipEditor(key,ph){return listEditor(key,ph,false)}
 
 /* ============ diagnostics ============ */
-const APPV='26.12p';
+const APPV='26.12q';
 function diag(kind,info){try{const d={t:new Date().toISOString(),kind,info:String(info||'').slice(0,800),v:APPV,ua:navigator.userAgent.slice(0,160),mode:state.mode,view};
   if(S.base)S.base.collection('diag').doc(uid()).set(d).catch(()=>{});
   if(IS_STANDALONE&&/^(error|reject|trade-save-blocked)$/.test(kind)){S.diagSent=S.diagSent||{};const k=kind+d.info.slice(0,60);if(!S.diagSent[k]&&Object.keys(S.diagSent).length<4){S.diagSent[k]=1;const r=regGet()||{};regSend({a:'feedback',email:r.email||'',name:r.name||'',uid:r.uid||'',ftype:kind==='trade-save-blocked'?'⚠️ עסקה לא נשמרה (אוטומטי)':'⚠️ שגיאה טכנית (אוטומטי)',text:d.info,screen:String(location.hash||view||''),device:regDevice()+' · '+d.ua.slice(0,90),ver:APPV})}}}catch(e){}}
@@ -3495,7 +3498,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-task]')){e.preventDefault();e.target.click()}});
 function formAct(f){const p=state.plan;if(!p||!f)return;const e={target:f};
   if(e.target.matches('[data-add]')){const k=e.target.dataset.add;const inp=e.target.querySelector('input');const v=inp.value.trim();if(!v)return;if(p[k].includes(v)){toast('כבר קיים ברשימה');return}p[k].push(v);inp.value='';render();const ni=$('#add_'+k);if(ni)ni.focus();Promise.resolve(savePlan()).then(r=>{if(r!==false)toast('נוסף ונשמר ✓ '+v)});return}
-  if(e.target.id==='iftAdd'){const a=$('#iftA').value.trim();if(!a)return;p.ifThen=[...ifts(),{tr:$('#iftTr').value,a}];render();savePlan();return}
+  if(e.target.id==='iftAdd'){const a=$('#iftA').value.trim(),tr=iftKey($('#iftTr').value);if(!a||!tr){toast('צריך למלא גם "אם" וגם "אז"');return}p.ifThen=[...ifts(),{tr,a}];render();savePlan();return}
   if(e.target.id==='addQuote'){const v=$('#q_t').value.trim();if(!v)return;sendQuoteSug(v,$('#q_by').value.trim())}
 }
 /* sandboxed frames may block form submission, so forms are driven by click/Enter */
